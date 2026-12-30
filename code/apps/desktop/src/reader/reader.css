@@ -1,0 +1,57 @@
+/* The page nobody sees, on which a resume is drawn (reader.ts). */
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: #ffffff !important;
+}
+/* Word's pages are laid out here first. */
+#desk {
+  height: 1400px;
+  overflow: auto;
+}
+/* And then printed, one sheet a page, with nothing on them that a reader of the paper would not see. */
+#print {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: #ffffff !important;
+}
+#print .docx-page {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+/* Word joins no letters unless it is told to. */
+#print .layout-run {
+  font-variant-ligatures: none;
+}
+#print
+  :is(
+    [class*='docx-content-control'],
+    .docx-paragraph-boundary,
+    .docx-paragraph-mark,
+    .docx-table-furniture,
+    .docx-table-select-layer,
+    .docx-comment-overlay,
+    .docx-bookmark-overlay,
+    .docx-text-highlight-overlay,
+    .docx-remote-selection-overlay,
+    .docx-selection-overlay,
+    .docx-drop-overlay,
+    .docx-hf-chrome,
+    .docx-hf-edit-hint,
+    .docx-hf-hover,
+    .docx-drawing-placeholder,
+    .docx-shape-placeholder,
+    .docx-editor-sr-only,
+    .docx-text-form-status
+  ) {
+  display: none !important;
+}

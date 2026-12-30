@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'"
+    />
+    <title>ACED Dashboard</title>
+    <link rel="stylesheet" href="page.css" />
+    <script type="module" src="page.js"></script>
+  </head>
+  <body>
+    <header>
+      <span class="brand"
+        ><svg class="lockup" viewBox="0 0 103.1 26" fill="currentColor" aria-hidden="true">
+          <path
+            transform="translate(.125) scale(.5)"
+            d="M0 52 26 0H38L12 52ZM22 52 40.5 15 59 52H45L34.85 31.7Z"
+          />
+          <path
+            transform="translate(38.5 6) scale(.14)"
+            d="M0 100 44.9 0H56.8L101.7 100H86.8L50.85 17.3 14.9 100ZM224.32 24.2C215.89 8.4 199.6 -1.69 179.74 -1.69C151.05 -1.69 129.93 20.22 129.93 50C129.93 79.78 151.05 101.69 179.74 101.69C199.6 101.69 215.89 91.6 224.32 75.8L213.52 69.14C206.66 80.93 193.72 88.95 179.03 88.95C159.14 88.95 142.76 71.36 142.76 50C142.76 28.64 159.14 11.05 179.03 11.05C193.72 11.05 206.66 19.07 213.52 30.86ZM263.38 0H332.71V11.9H276.38V43.1H326.19V55H276.38V88.1H332.71V100H263.38ZM374.62 0H408.94C439.68 0 461.42 20.71 461.42 50C461.42 79.29 439.68 100 408.94 100H374.62ZM387.62 11.9V88.1H406.82C432.31 88.1 448.26 73.43 448.26 50C448.26 26.57 432.31 11.9 406.82 11.9Z"
+          />
+        </svg>
+        <h1>Dashboard</h1></span
+      >
+      <nav class="seg">
+        <button type="button" data-tab="customers" aria-current="page">Customers</button>
+        <button type="button" data-tab="keys">Keys</button>
+      </nav>
+      <p id="saved" role="status">One moment…</p>
+      <button class="btn" id="again" type="button">Refresh</button>
+    </header>
+    <main>
+      <div class="notice" id="notice" role="alert" hidden>
+        <p></p>
+        <button class="btn btn-ink" type="button"></button>
+      </div>
+      <div id="customers" data-state="loading">
+        <div class="card" id="totals">
+          <div>
+            <h3>Accounts</h3>
+            <b></b>
+            <p></p>
+          </div>
+          <div>
+            <h3>Paying now</h3>
+            <b></b>
+            <p></p>
+          </div>
+          <div>
+            <h3>Received</h3>
+            <b></b>
+            <p></p>
+          </div>
+          <div id="abroad">
+            <h3>Buyers abroad</h3>
+            <b></b>
+            <p></p>
+            <button class="quiet" type="button" hidden></button>
+            <p class="problem" role="alert"></p>
+            <button class="quiet" type="button" hidden></button>
+            <p class="problem" role="alert"></p>
+          </div>
+        </div>
+        <div class="tools">
+          <div class="seg" id="kinds" role="group" aria-label="Which accounts"></div>
+          <input
+            class="field"
+            id="find"
+            type="search"
+            placeholder="Search"
+            aria-label="Search an email or a name"
+            spellcheck="false"
+          />
+        </div>
+        <div class="card" id="list">
+          <table id="people">
+            <thead>
+              <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Email</th>
+                <th scope="col">Plan</th>
+                <th scope="col">Paid</th>
+                <th scope="col">Joined</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="nobody"></p>
+          <button class="quiet" id="more" type="button" hidden></button>
+        </div>
+      </div>
+      <div id="keys" data-state="loading" hidden>
+        <section aria-labelledby="answers">
+          <h2 id="answers">Answers</h2>
+          <div class="plans" id="plans">
+            <article class="card backup" id="backup">
+              <div class="about">
+                <h3>Backup</h3>
+                <span class="state"></span>
+                <p></p>
+              </div>
+              <div class="model">
+                <b></b>
+                <p></p>
+              </div>
+              <div class="does">
+                <button class="btn" type="button" data-do="pick">Change</button>
+                <button class="btn" type="button" data-do="try">Test</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <div class="pair">
+          <section aria-labelledby="hears">
+            <h2 id="hears">Hearing</h2>
+            <div class="card" id="hearing"></div>
+          </section>
+          <section aria-labelledby="costs">
+            <h2 id="costs">Money used</h2>
+            <p id="since"></p>
+            <div class="card" id="money">
+              <div class="spend" data-of="all">
+                <h3>Everything</h3>
+                <b></b>
+                <div class="bar" role="meter" aria-label="Everything" aria-valuemin="0">
+                  <i></i>
+                </div>
+              </div>
+              <div class="spend" data-of="free">
+                <h3>Free</h3>
+                <b></b>
+                <div class="bar" role="meter" aria-label="Free" aria-valuemin="0"><i></i></div>
+              </div>
+              <div class="spend" data-of="deepgram">
+                <h3>Deepgram</h3>
+                <b></b>
+                <div class="bar" role="meter" aria-label="Deepgram" aria-valuemin="0">
+                  <i></i><i></i>
+                </div>
+                <p id="other"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <form id="limits" autocomplete="off">
+          <h2>Daily limit</h2>
+          <button class="btn btn-ink" type="submit">Save</button>
+          <div class="limit">
+            <label for="limit-day">All plans</label>
+            <span class="sum"
+              ><input id="limit-day" inputmode="decimal" maxlength="6" /><small>a day</small></span
+            >
+            <input class="slide" type="range" min="0" step="1" aria-label="All plans, a day" />
+            <p></p>
+          </div>
+          <div class="limit">
+            <label for="limit-free">Free</label>
+            <span class="sum"
+              ><input id="limit-free" inputmode="decimal" maxlength="6" /><small>a day</small></span
+            >
+            <input class="slide" type="range" min="0" step="1" aria-label="Free, a day" />
+            <p></p>
+          </div>
+          <p class="full"></p>
+          <p class="problem" role="alert"></p>
+        </form>
+      </div>
+    </main>
+    <template id="customer">
+      <tr>
+        <td></td>
+        <td><b></b><small></small></td>
+        <td><b></b><small></small></td>
+        <td><b></b><small></small></td>
+        <td><b></b><small></small></td>
+      </tr>
+    </template>
+    <template id="payment">
+      <li>
+        <b></b>
+        <b></b>
+        <span></span>
+        <span></span>
+      </li>
+    </template>
+    <template id="plan">
+      <article class="card plan">
+        <div class="top">
+          <h3></h3>
+          <span class="state"></span>
+        </div>
+        <div class="model">
+          <b></b>
+          <p></p>
+        </div>
+        <div class="does">
+          <button class="btn" type="button" data-do="pick">Change model</button>
+          <button class="btn" type="button" data-do="try">Test</button>
+        </div>
+      </article>
+    </template>
+    <template id="ear">
+      <article class="ear">
+        <h3></h3>
+        <span class="state"></span>
+      </article>
+    </template>
+    <template id="key">
+      <div class="key" data-mode="empty">
+        <p class="has"><b></b><small></small></p>
+        <button class="quiet" type="button" data-do="replace">Replace</button>
+        <form autocomplete="off">
+          <input class="field" type="password" autocomplete="off" spellcheck="false" />
+          <button class="btn btn-ink" type="submit">Save</button>
+        </form>
+        <p class="hint"></p>
+        <p class="more">
+          <button class="quiet" type="button" data-do="cancel">Cancel</button>
+          <button class="quiet" type="button" data-do="remove"></button>
+        </p>
+        <p class="problem" role="alert"></p>
+      </div>
+    </template>
+    <dialog id="one" aria-labelledby="one-title">
+      <h2 id="one-title"></h2>
+      <p class="lede"></p>
+      <ul></ul>
+      <div class="ends">
+        <button class="quiet" type="button" data-link="razorpay">Open Razorpay</button>
+        <button class="btn close" type="button">Close</button>
+      </div>
+    </dialog>
+    <dialog id="pick" aria-labelledby="pick-title">
+      <h2 id="pick-title"></h2>
+      <p class="lede"></p>
+      <input class="field" type="search" placeholder="Search" aria-label="Search the models" />
+      <ul></ul>
+      <button class="btn close" type="button">Close</button>
+    </dialog>
+    <dialog id="whose" aria-labelledby="whose-title">
+      <h2 id="whose-title">Whose key is this?</h2>
+      <p class="lede">It goes only to the company you pick.</p>
+      <ul class="companies"></ul>
+      <form autocomplete="off">
+        <p>Another one that works like OpenAI</p>
+        <input
+          class="field"
+          name="url"
+          placeholder="https://api.example.com/v1"
+          aria-label="Address"
+          spellcheck="false"
+        />
+        <input
+          class="field"
+          name="model"
+          placeholder="Model"
+          aria-label="Model"
+          spellcheck="false"
+        />
+        <button class="btn btn-ink" type="submit">Use it</button>
+      </form>
+      <p class="problem" role="alert"></p>
+      <button class="btn close" type="button">Cancel</button>
+    </dialog>
+    <dialog id="try" aria-labelledby="try-title">
+      <h2 id="try-title"></h2>
+      <p class="lede"></p>
+      <form autocomplete="off">
+        <textarea class="field" rows="2" aria-label="Question"></textarea>
+        <button class="btn btn-ink" type="submit">Ask</button>
+      </form>
+      <p class="answer" aria-live="polite"></p>
+      <p class="fine"></p>
+      <p class="problem" role="alert"></p>
+      <button class="btn close" type="button">Close</button>
+    </dialog>
+  </body>
+</html>

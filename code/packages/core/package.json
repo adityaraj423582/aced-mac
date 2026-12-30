@@ -1,0 +1,17 @@
+{
+  "name": "@aced/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ai": "./src/ai/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --outDir dist --declaration"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

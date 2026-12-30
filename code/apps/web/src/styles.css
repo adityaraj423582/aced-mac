@@ -1,0 +1,8694 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Computer Modern, the typeface of LaTeX: only for the sample resume. */
+@font-face {
+  font-family: 'ACED Paper';
+  src: url('fonts/paper-regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ACED Paper';
+  src: url('fonts/paper-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ACED Paper';
+  src: url('fonts/paper-italic.woff2') format('woff2');
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --ink: #101c31;
+  --ink-2: #16253f;
+  --text: #eef3fb;
+  --muted: #a7b5cc;
+  --faint: #8a99b3;
+  --line: rgba(190, 212, 250, 0.13);
+  --line-2: rgba(190, 212, 250, 0.22);
+  --glass: rgba(190, 212, 250, 0.06);
+  --glass-2: rgba(190, 212, 250, 0.1);
+  /* The app's mist blue is the one brand colour, always a flat fill. */
+  --accent: #a8c6f0;
+  --accent-strong: #bcd4f5;
+  --accent-ink: #0a1322;
+  --accent-soft: rgba(168, 198, 240, 0.14);
+  /* The flat colour behind whatever a section is about. */
+  --field: #182842;
+  --card: #1a2b47;
+  --radius: 22px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font: 400 17px/1.6 var(--sans);
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection {
+  background: rgba(168, 198, 240, 0.3);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+img {
+  display: block;
+}
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+/* The accented words in a heading: the heading's own type, in the brand colour. */
+em {
+  font-style: normal;
+  color: var(--accent);
+}
+mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px dashed rgba(168, 198, 240, 0.45);
+  border-radius: 6px;
+  padding: 0 4px;
+}
+.wrap {
+  width: min(1180px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* ---------- Draft notice ---------- */
+.draft {
+  position: relative;
+  z-index: 60;
+  background: #f2c94c;
+  color: #1d1600;
+  font-size: 13px;
+  text-align: center;
+  padding: 7px 16px;
+}
+.draft mark,
+.legal mark {
+  background: #f2c94c;
+  color: #1d1600;
+  border: 0;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  position: sticky;
+  top: 14px;
+  z-index: 50;
+  /* As wide as the page content plus the pill's own padding, so the logo and the download boxes
+     line up with the content's edges. */
+  width: min(1216px, 100% - 12px);
+  margin: 14px auto 0;
+  /* Logo on the left, the links in the middle of the bar, the actions on the right. */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #17263f;
+  box-shadow: 0 10px 30px -22px #000;
+}
+.logo {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+}
+/* The symbol and the name are one drawing. */
+.aced-lockup {
+  display: block;
+  flex: none;
+  width: auto;
+  height: 26px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  transition:
+    color 0.3s,
+    background 0.3s;
+}
+.nav-offer {
+  margin-left: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.nav-links a:hover,
+.nav-links a[aria-current='true'] {
+  color: var(--text);
+  background: var(--glass-2);
+}
+.nav-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav .button {
+  gap: 8px;
+  padding: 10px 20px 10px 17px;
+  font-size: 15px;
+}
+.nav-download svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border-radius: 999px;
+  font: 600 16px/1 var(--sans);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--accent-ink);
+  background: var(--accent);
+  transition:
+    transform 0.4s var(--ease),
+    background-color 0.25s ease;
+  cursor: pointer;
+}
+.button:hover {
+  transform: translateY(-2px);
+  background: var(--accent-strong);
+}
+.button:active {
+  transform: scale(0.98);
+  transition-duration: 0.12s;
+}
+.button.quiet {
+  color: var(--text);
+  background: var(--glass-2);
+  box-shadow: 0 0 0 1px var(--line-2) inset;
+}
+.button.quiet:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+/* Flat colour behind the closing section. */
+.final {
+  background: var(--ink-2);
+}
+
+.lead {
+  max-width: 560px;
+  margin: 28px 0 0;
+  color: #c3ccd9;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.55;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+.actions.center {
+  justify-content: center;
+}
+
+/* ---------- Glass ---------- */
+.glass {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 44px -35px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Sections ---------- */
+.section {
+  position: relative;
+  padding: 92px 0;
+}
+/* A visit that starts at the top shows the first screen before the browser lays out the parts far
+   below it: they follow one by one (app.js), and until then hold about the room they need. */
+.js.from-top main > section:nth-of-type(n + 3):not(.is-laid) {
+  content-visibility: auto;
+  contain-intrinsic-height: 1100px;
+}
+/* Two parts on the same plain page need less between them. */
+:is(#mac, #questions) {
+  padding-block: 68px;
+}
+/* A jump to a section lands below the floating menu, not under it. */
+section[id],
+details[id] {
+  scroll-margin-top: 84px;
+}
+.section-head {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font: 500 13px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+:is(.section h2, .feature h3) {
+  font-size: clamp(38px, 4.6vw, 64px);
+  letter-spacing: -0.045em;
+}
+.sub {
+  text-wrap: balance;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+/* ---------- Bento ---------- */
+.bento {
+  display: grid;
+  gap: 18px;
+}
+.card {
+  padding: 30px;
+  overflow: hidden;
+}
+.card h3 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+pre {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid var(--line);
+  overflow-x: auto;
+  font: 13.5px/1.7 var(--mono);
+  color: #d0d9e6;
+}
+pre .c {
+  color: #6f7c90;
+}
+pre .n {
+  color: #ffc98b;
+}
+kbd {
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  color: var(--text);
+  font: 500 12px var(--mono);
+}
+
+/* ---------- Pricing ---------- */
+/* Every choice is on the page: the currency, a month or a year, and the offer or what follows it.
+   Only the picked ones show. */
+[data-currency='inr'] .in-usd,
+[data-currency='usd'] .in-inr,
+[data-period='month'] .in-year,
+[data-period='year'] .in-month,
+body[data-offer] .off-offer,
+body:not([data-offer]) .on-offer {
+  display: none;
+}
+.pricing {
+  --sky: #182945;
+  --paper: #15233d;
+  --edge: rgba(190, 212, 250, 0.12);
+  --rule: rgba(190, 212, 250, 0.15);
+  --lift: 0 30px 60px -30px rgba(2, 6, 16, 0.7);
+  isolation: isolate;
+  overflow: clip;
+}
+:root[data-theme='light'] .pricing {
+  --sky: #d8e3f3;
+  --paper: #ffffff;
+  --edge: rgba(12, 20, 34, 0.06);
+  --rule: #dfe6f1;
+  --lift: 0 30px 60px -30px rgba(16, 35, 78, 0.45);
+}
+.pricing .section-head {
+  max-width: none;
+  margin-bottom: 30px;
+  text-align: center;
+}
+.switches {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 34px;
+}
+.switches[hidden] {
+  display: none;
+}
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 232px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--text);
+}
+[data-currency='inr'] .switch-currency::before,
+[data-period='year'] .switch-period::before {
+  transform: translateX(100%);
+}
+.switch button {
+  position: relative;
+  padding: 8px 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: 550 15.5px/24px var(--sans);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.switch button:hover {
+  color: var(--text);
+}
+.switch button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.switch b {
+  margin-right: 7px;
+  font-weight: 600;
+}
+/* Three plans on the same lines, so they can be read across. Each has a mountain of its own, and
+   each stands higher in its picture: K2 in the morning, Kanchenjunga at dusk, and Everest with the
+   last light on its top. Your own keys is a row under them. */
+.plans {
+  --price: clamp(46px, 4.4vw, 54px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: 8px;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    var(--lift);
+}
+.plan-top {
+  --soft: rgba(255, 255, 255, 0.84);
+  position: relative;
+  isolation: isolate;
+  height: 286px;
+  padding: 19px 22px;
+  border-radius: 21px;
+  overflow: hidden;
+  overflow: clip;
+  background: #2757b2;
+  color: #ffffff;
+}
+.plan-pro .plan-top {
+  --soft: #b3c3de;
+  background: #0c1c3e;
+}
+.plan-trial .plan-top {
+  --soft: #3d4c66;
+  background: #dbe8f9;
+  color: #0c1422;
+}
+.plan-view img {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 100%;
+}
+/* As on the app's own card, its top stays below the words. */
+.plan-pro .plan-view img {
+  height: 400px;
+  object-position: 70% 0;
+}
+/* The name of the mountain, as small as on a print */
+.plan-peak {
+  position: absolute;
+  bottom: 13px;
+  left: 22px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.01em;
+}
+.plan-trial .plan-peak {
+  color: rgba(28, 42, 76, 0.86);
+}
+/* The fine edge that a print has */
+.plan-top::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.plan-trial .plan-top::after {
+  box-shadow: inset 0 0 0 1px rgba(16, 35, 78, 0.07);
+}
+.plan h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 550;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+}
+.plan-tag {
+  display: inline-block;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c4696;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 27px;
+  letter-spacing: 0;
+}
+.plan p {
+  margin: 0;
+}
+.plan .plan-price {
+  margin-top: 13px;
+  white-space: nowrap;
+}
+.plan-price b {
+  font-size: var(--price);
+  font-weight: 600;
+  line-height: 60px;
+  letter-spacing: -0.052em;
+}
+.plan-price .sign {
+  margin-right: 0.04em;
+}
+/* The usual price, crossed out by a line that can be drawn */
+.plan-price s {
+  margin-right: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 56% / 100% 1.5px no-repeat;
+  color: var(--soft);
+  font-size: calc(var(--price) * 0.42);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+.plan-price small {
+  margin-left: 4px;
+  color: var(--soft);
+  font-size: 16px;
+  font-weight: 450;
+}
+.plan-note {
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 24px;
+}
+/* Its lines are as large as the card has room for. */
+.plan-body {
+  container-type: inline-size;
+  padding: 20px 14px 18px;
+}
+.plan ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The AI of a plan: its maker's mark in its own colours and the model's name, on the same three lines
+   in every plan. */
+.plan .plan-models {
+  grid-template-columns: 1.42fr 1.14fr 1fr;
+  margin: 0 6px 20px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--rule);
+}
+.plan-models li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+  font-size: clamp(11.5px, 4.52cqi, 16.5px);
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.plan-models li + li::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: -13px;
+  width: 1px;
+  background: var(--rule);
+}
+.plan-models img {
+  width: 1.34em;
+  height: 1.34em;
+}
+:root:not([data-theme='light']) .mark-openai {
+  filter: invert(1);
+}
+/* Straight edges: at this size each one falls on a whole pixel, at any other they blur. */
+.plan-models .mark-opencode {
+  width: 22px;
+  height: 22px;
+}
+.plan .plan-gives {
+  gap: 11px;
+  margin-inline: 6px;
+}
+.plan-gives li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  column-gap: 13px;
+  color: var(--muted);
+  font-size: clamp(15px, 4.52cqi, 16.5px);
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+.plan-gives span {
+  text-wrap: balance;
+}
+.plan-gives b {
+  color: var(--text);
+  font-weight: 550;
+}
+.plan-gives svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.plan-own {
+  grid-column: 1 / -1;
+  grid-template-rows: auto auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 74px;
+  align-items: center;
+  padding: 22px 30px;
+}
+.plan-own .plan-top {
+  --soft: var(--muted);
+  display: contents;
+  background: none;
+  color: inherit;
+}
+.plan-own .plan-tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.plan-own h3 {
+  grid-row: 1 / 3;
+}
+.plan-own .plan-price {
+  margin: 0;
+}
+.plan-own .plan-price b {
+  font-size: 34px;
+  line-height: 36px;
+  letter-spacing: -0.04em;
+}
+.plan-own .plan-body {
+  grid-row: 1 / 3;
+  grid-column: 3;
+  padding: 0;
+}
+.plan-own .plan-gives {
+  margin: 0;
+}
+.plan.soon .plan-price {
+  opacity: 0.6;
+}
+@media (forced-colors: active) {
+  .plan-price s {
+    text-decoration: line-through;
+  }
+}
+
+/* ---------- New Year: a night in the mountains above the prices, which stand in its snow. All of
+   it goes with the offer. ---------- */
+body[data-offer] .pricing {
+  /* The night is drawn 2000 units wide. A unit is a pixel, and more on a wider screen. */
+  --u: max(1px, 0.05vw);
+  /* Where the land begins, and where the page's own content stands on it */
+  --horizon: calc(464 * var(--u));
+  --ground: calc(504 * var(--u));
+  --above: calc(92 * var(--u));
+  padding-top: var(--above);
+  background: linear-gradient(var(--sky) 60%, var(--ink));
+  scroll-margin-top: 0;
+}
+body[data-offer] .pricing .section-head {
+  height: calc(var(--ground) - var(--above));
+  margin: 0;
+  color: #ffffff;
+}
+body[data-offer] .pricing h2 {
+  font-size: calc(30 * var(--u));
+  line-height: calc(36 * var(--u));
+}
+body[data-offer] .pricing h2 em {
+  color: #a8c6f0;
+}
+body[data-offer] .pricing .sub {
+  margin: 2px 0 0;
+  color: #cddbf4;
+  font-size: 17px;
+  line-height: 26px;
+}
+/* Their shadow on the snow is a plain gradient: a blurred one under so round a shape is slow to draw
+   the first time, and would hold up the page just as the night comes up. */
+body[data-offer] .switches {
+  isolation: isolate;
+}
+body[data-offer] .switches .switch,
+.switches .snow-pause {
+  box-shadow: none;
+}
+body[data-offer] .switches .switch::after,
+.switches .snow-pause::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 34% 1% -44%;
+  background: radial-gradient(
+    closest-side,
+    rgba(9, 22, 54, 0.42),
+    rgba(9, 22, 54, 0.2) 55%,
+    transparent
+  );
+}
+/* Without the switches, the cards still leave the valley its room. */
+body[data-offer] .switches[hidden] + .plans {
+  margin-top: 82px;
+}
+.eve {
+  --ridge: calc(335 * var(--u));
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 auto;
+  height: calc(670 * var(--u));
+  overflow: hidden;
+  overflow: clip;
+  background:
+    url('media/eve/stars.webp') 50% 0 / calc(2000 * var(--u)) auto no-repeat,
+    linear-gradient(#040a1a, #081430 24%, #10244c 48%, #1f3c75 68%, #3a5fa6 86%, #5a80c6) 0 0 / 100%
+      var(--horizon) no-repeat;
+}
+/* From back to front: the fireworks, a shade that keeps the words clear when a burst opens right
+   behind them, the year, the land, and the light on it */
+.eve::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--above) - 44px);
+  left: 50%;
+  translate: -50% 0;
+  width: min(130%, 580px);
+  height: 152px;
+  background: radial-gradient(
+    closest-side,
+    rgba(5, 12, 31, 0.88),
+    rgba(5, 12, 31, 0.68) 48%,
+    transparent
+  );
+}
+.eve-fire {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--horizon);
+}
+.ridge-left,
+.ridge-right {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--ridge) - 199 * var(--u));
+  left: 50%;
+  width: calc(1360 * var(--u));
+  max-width: none;
+  height: auto;
+  translate: calc(-50% - 166 * var(--u)) 0;
+  mask-image: radial-gradient(
+    ellipse calc(186 * var(--u)) calc(81 * var(--u)) at 50% 52%,
+    black 54%,
+    transparent 100%
+  );
+  opacity: 0.87;
+}
+.ridge-right {
+  translate: calc(-50% + 178 * var(--u)) 0;
+}
+.eve-land {
+  position: absolute;
+  z-index: 3;
+  top: calc(50 * var(--u));
+  left: 50%;
+  width: calc(2000 * var(--u));
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+}
+/* Place the bottom of the lettering at the same height as the two distant peaks. */
+.eve-year {
+  position: absolute;
+  z-index: 2;
+  inset: var(--ridge) 0 auto;
+  height: 0;
+  margin: 0;
+  font-size: calc(222 * var(--u));
+  font-weight: 600;
+  line-height: calc(242 * var(--u));
+  letter-spacing: -0.055em;
+  text-align: center;
+}
+.eve-year span {
+  display: block;
+  width: max-content;
+  position: relative;
+  top: calc(-201 * var(--u));
+  margin: 0 auto;
+  padding-right: 0.055em;
+  background: linear-gradient(#fff 38%, #ebf3ff 57%, #b2cef7 78%, #e5f3ff 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 #779bd0) drop-shadow(0 5px 6px #04153855);
+}
+/* The light of a burst in the cold air over the slopes. Laid on plainly: a blend mode here would
+   make the page stop for a moment when the night comes up. */
+.eve i {
+  position: absolute;
+  z-index: 4;
+  width: 1200px;
+  height: 760px;
+  margin: -380px 0 0 -600px;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--glow, 255 255 255)),
+    rgb(var(--glow, 255 255 255) / 0.42) 34%,
+    rgb(var(--glow, 255 255 255) / 0.12) 66%,
+    transparent
+  );
+  opacity: 0;
+}
+.snow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.switches .snow-pause {
+  position: absolute;
+  top: calc(50% - 20px);
+  right: 0;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  background: var(--paper);
+}
+.snow-pause svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.is-still .snow-pause svg {
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .switch::before {
+    transition: transform 0.45s var(--ease);
+  }
+  .switch button {
+    transition: color 0.3s ease;
+  }
+  body[data-offer] .pricing.is-falling .section-head {
+    opacity: 0;
+  }
+  body[data-offer] .pricing:not(.is-falling) .section-head {
+    transition: opacity 0.36s ease-out;
+  }
+  /* A new pick: what changes comes up into place. */
+  .is-switched .plan :is(.in-inr, .in-usd, .in-month, .in-year) {
+    animation: price-in 0.5s var(--ease) both;
+  }
+  .is-switched .plan-price :is(.in-inr, .in-usd, .in-month, .in-year) {
+    display: inline-block;
+  }
+  [data-currency='inr'].is-switched .plan-price .in-usd,
+  [data-currency='usd'].is-switched .plan-price .in-inr,
+  [data-period='month'].is-switched .plan-price .in-year,
+  [data-period='year'].is-switched .plan-price .in-month {
+    display: none;
+  }
+  @keyframes price-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.28em);
+    }
+  }
+  /* The first time the prices are seen, the old one is crossed out and the new one follows. */
+  .js .pricing:not(.is-in) .plan-price s {
+    background-size: 0 1.5px;
+  }
+  .plan-price s {
+    transition: background-size 0.5s cubic-bezier(0.6, 0, 0.2, 1) 0.5s;
+  }
+  .js .pricing:not(.is-in) .plan-price s ~ b {
+    opacity: 0;
+  }
+  .plan-price b {
+    transition: opacity 0.6s ease 0.8s;
+  }
+  /* The marks turn into place with it, one after the other. */
+  .js .pricing:not(.is-in) .plan-models img {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.4;
+  }
+  .plan-models img {
+    transition:
+      opacity 0.5s ease,
+      rotate 1.1s var(--ease),
+      scale 0.9s var(--ease);
+  }
+  .plan-models li:nth-child(2) img {
+    transition-delay: 0.12s;
+  }
+  .plan-models li:nth-child(3) img {
+    transition-delay: 0.24s;
+  }
+  /* A card or call can be on screen while its last row is still below the fold. */
+  .plan-models img:not(.in-view),
+  .pad-asks:not(.in-view) .word,
+  .pad-asks:not(.in-view) .word.is-in {
+    transition: none;
+  }
+  /* The mountain comes a little closer under the pointer. */
+  .plan-view img {
+    transition: scale 1.4s var(--ease);
+    transform-origin: 80% 100%;
+  }
+  .plan:hover .plan-view img {
+    scale: 1.045;
+  }
+  /* And each mark turns by one step of its own shape. */
+  .plan:hover .mark-claude {
+    rotate: 30deg;
+  }
+  .plan:hover .mark-openai {
+    rotate: 60deg;
+  }
+  .plan:hover .mark-gemini {
+    rotate: 90deg;
+  }
+  .plan:hover :is(.mark-groq, .mark-opencode) {
+    scale: 1.16;
+  }
+}
+.pricing-download {
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+.fine {
+  margin: 28px 0 0;
+  max-width: 820px;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+/* ---------- ACED for Mac: the choice of chip, a laptop on the plain page, and four steps ---------- */
+.mac {
+  overflow: clip;
+}
+.mac-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 384px) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: center;
+}
+.mac .section-head {
+  margin-bottom: 34px;
+}
+.mac h2 em {
+  display: block;
+}
+.mac-chip {
+  --paper: #ffffff;
+  --edge: rgba(16, 35, 78, 0.13);
+  width: min(292px, 100%);
+}
+[data-theme='dark'] .mac-chip {
+  --paper: rgba(196, 214, 250, 0.09);
+  --edge: rgba(196, 214, 250, 0.16);
+}
+html:not(.js) .mac-chip {
+  display: none;
+}
+[data-chip='intel'] .mac-chip::before {
+  transform: translateX(100%);
+}
+.mac-get {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  margin-top: 16px;
+}
+.mac-get .button {
+  min-width: 292px;
+}
+.js [data-chip='arm'] .mac-get .is-intel,
+.js [data-chip='intel'] .mac-get .is-arm,
+[data-chip='arm'] .mac-row.is-intel,
+[data-chip='intel'] .mac-row.is-arm {
+  display: none;
+}
+.mac-first {
+  max-width: 292px;
+  margin: 18px 0 0;
+  color: var(--faint);
+  font-size: 14px;
+  line-height: 21px;
+}
+.mac-first a {
+  color: var(--muted);
+}
+
+/* The laptop. The picture has clear edges, so it is laid out by what can be seen of it. */
+.mac-stage {
+  container-type: inline-size;
+  min-width: 0;
+}
+.mac-laptop {
+  --w: 122cqw;
+  position: relative;
+  container-type: inline-size;
+  width: var(--w);
+  aspect-ratio: 4 / 3;
+  margin: calc(var(--w) * -0.036) 0 calc(var(--w) * -0.052) calc(var(--w) * -0.09);
+}
+.mac-laptop > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-theme='light'] .mac .mac-night,
+[data-theme='dark'] .mac .mac-day {
+  display: none;
+}
+/* The screen is flat and lies where the camera saw it: 1em is a hundredth of the picture's width. */
+.mac-screen {
+  --win: rgba(247, 249, 252, 0.96);
+  --win-bar: rgba(225, 230, 239, 0.62);
+  --win-cell: #ffffff;
+  --win-text: #1a1f2a;
+  --win-soft: #5f6878;
+  --win-line: rgba(20, 32, 58, 0.11);
+  --win-blue: #2b6be0;
+  --win-lift: 0 0 0 0.05em rgba(12, 22, 44, 0.16), 0 1.8em 3.4em -0.9em rgba(12, 24, 52, 0.42);
+  position: absolute;
+  top: 35.4371cqw;
+  left: 52.4151cqw;
+  width: 61.0184cqw;
+  height: 38.1365cqw;
+  overflow: hidden;
+  border-radius: 1em 1em 0.6em 0.6em;
+  background: #101a2c;
+  color: var(--win-text);
+  font-size: 1cqw;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  contain: layout paint;
+  transform-origin: 0 0;
+  transform: perspective(277.1697cqw) translate3d(-18.2777cqw, -32.0269cqw, -27.8924cqw)
+    matrix3d(
+      0.9205,
+      0.0978,
+      0.3783,
+      0,
+      -0.1207,
+      0.992,
+      0.0373,
+      0,
+      -0.3716,
+      -0.08,
+      0.9249,
+      0,
+      0,
+      0,
+      0,
+      1
+    );
+  user-select: none;
+}
+[data-theme='dark'] .mac-screen {
+  --win: rgba(30, 36, 48, 0.97);
+  --win-bar: rgba(52, 60, 77, 0.6);
+  --win-cell: rgba(255, 255, 255, 0.055);
+  --win-text: #eef2f8;
+  --win-soft: #a4aebf;
+  --win-line: rgba(208, 222, 250, 0.13);
+  --win-blue: #5b93f5;
+  --win-lift: 0 0 0 0.05em rgba(208, 222, 250, 0.2), 0 1.8em 3.4em -0.9em rgba(0, 0, 0, 0.7);
+}
+.mac-screen :is(p, ul, dl, dd, b, h4) {
+  margin: 0;
+  padding: 0;
+}
+.mac-screen svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mac-screen svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.mac-wall img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+/* What a glass panel keeps of the room */
+.mac-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.04) 30%,
+    transparent 44%
+  );
+  pointer-events: none;
+}
+.mac-menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.15em;
+  height: 1.9em;
+  padding: 0 1em;
+  background: rgba(250, 252, 255, 0.42);
+  font-size: 1.12em;
+  white-space: nowrap;
+}
+[data-theme='dark'] .mac-menubar {
+  background: rgba(8, 14, 28, 0.4);
+}
+.mac-menubar b {
+  font-weight: 650;
+}
+.mac-menubar i {
+  flex: 1;
+}
+.mac-menubar svg {
+  width: 1.75em;
+  height: 1em;
+  stroke-width: 1.5;
+}
+.mac-screen .mac-apple {
+  flex: none;
+  box-sizing: content-box;
+  width: 0.92em;
+  height: 1.1em;
+  padding: 0.24em 0.6em;
+  margin: -0.1em -0.6em 0;
+  border-radius: 0.35em;
+  fill: currentColor;
+  stroke: none;
+}
+.mac-dock {
+  position: absolute;
+  bottom: 0.7em;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  height: 4.6em;
+  padding: 0 0.6em;
+  border-radius: 1.35em;
+  background: rgba(240, 245, 252, 0.46);
+  box-shadow: inset 0 0 0 0.06em rgba(255, 255, 255, 0.5);
+  translate: -50% 0;
+}
+[data-theme='dark'] .mac-dock {
+  background: rgba(38, 50, 76, 0.62);
+  box-shadow: inset 0 0 0 0.06em rgba(214, 226, 250, 0.2);
+}
+.mac-dock span {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 0.8em;
+  background: linear-gradient(#ffffff, #e9eef6);
+}
+.mac-dock span img {
+  width: 2.35em;
+  height: 2.35em;
+  object-fit: contain;
+}
+.mac-dock > i {
+  width: 0.07em;
+  height: 3em;
+  background: rgba(30, 44, 74, 0.22);
+}
+[data-theme='dark'] .mac-dock > i {
+  background: rgba(214, 226, 250, 0.24);
+}
+.mac-dock .mac-mine {
+  background: none;
+}
+.mac-dock .mac-mine img {
+  width: 100%;
+  height: 100%;
+}
+.mac-screen .mac-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.75em;
+  fill: #0a0d13;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  opacity: 0;
+  transform: translate(var(--x), var(--y));
+}
+
+/* Windows, as macOS draws them */
+.mac-scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+.mac[data-step='0'] .mac-scene:nth-of-type(2),
+.mac[data-step='1'] .mac-scene:nth-of-type(3),
+.mac[data-step='2'] .mac-scene:nth-of-type(4),
+.mac[data-step='3'] .mac-scene:nth-of-type(5) {
+  visibility: visible;
+  opacity: 1;
+}
+.mac-win {
+  position: absolute;
+  left: 50%;
+  border-radius: 1em;
+  background: var(--win);
+  box-shadow: var(--win-lift);
+  translate: -50% 0;
+}
+.mac-dots {
+  display: flex;
+  gap: 0.62em;
+}
+.mac-dots i {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: inset 0 0 0 0.05em rgba(0, 0, 0, 0.14);
+}
+.mac-dots i:nth-child(2) {
+  background: #febc2e;
+}
+.mac-dots i:nth-child(3) {
+  background: #28c840;
+}
+.mac-bar {
+  display: flex;
+  align-items: center;
+  height: 3.1em;
+  padding: 0 1.2em;
+  border-radius: 1em 1em 0 0;
+  background: var(--win-bar);
+  box-shadow: inset 0 -0.06em 0 var(--win-line);
+}
+.mac-bar b {
+  flex: 1;
+  margin-right: 3.2em;
+  font-size: 1.3em;
+  font-weight: 600;
+  text-align: center;
+}
+.mac-menu {
+  position: absolute;
+  top: 1.95em;
+  left: 0.55em;
+  width: 13.4em;
+  padding: 0.4em;
+  border-radius: 0.6em;
+  background: var(--win);
+  box-shadow: var(--win-lift);
+  font-size: 1.16em;
+  opacity: 0;
+}
+.mac-menu span {
+  display: block;
+  padding: 0.2em 0.65em;
+  border-radius: 0.35em;
+}
+.mac-menu span:first-child {
+  background: var(--win-blue);
+  color: #ffffff;
+}
+.mac-menu i {
+  display: block;
+  height: 0.06em;
+  margin: 0.34em 0.65em;
+  background: var(--win-line);
+}
+.mac-about {
+  top: 4.6em;
+  width: 23em;
+  padding: 1.2em 1.5em 1.7em;
+  text-align: center;
+}
+.mac-about > img {
+  width: 14.5em;
+  height: auto;
+  margin: -1.4em auto -0.7em;
+}
+.mac-about > b {
+  display: block;
+  margin-bottom: 0.55em;
+  font-size: 1.95em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.mac-about dl > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.28fr;
+  gap: 0.8em;
+  padding: 0.24em 0;
+  font-size: 1.34em;
+}
+.mac-about dt {
+  text-align: right;
+}
+.mac-about dd {
+  color: var(--win-soft);
+  text-align: left;
+}
+/* Here it says which one to download. */
+.mac-about .mac-row {
+  color: var(--win-blue);
+  font-weight: 600;
+}
+.mac-row dd {
+  color: inherit;
+}
+.mac-row::before {
+  content: '';
+  position: absolute;
+  inset: -0.12em 0.2em;
+  border-radius: 0.6em;
+  background: var(--win-blue);
+  opacity: 0.13;
+}
+.mac-disk {
+  top: 6.4em;
+  width: 42em;
+  height: 24em;
+}
+.mac-app {
+  position: absolute;
+  top: 7.4em;
+  left: 5.2em;
+  display: grid;
+  gap: 0.35em;
+  justify-items: center;
+  width: 9.6em;
+  line-height: 1.4;
+}
+.mac-app img {
+  width: 8.6em;
+  height: 8.6em;
+}
+.mac-folder {
+  right: 5.2em;
+  left: auto;
+}
+.mac-folder svg {
+  width: 10.2em;
+  height: 8.6em;
+  stroke: none;
+  stroke-width: 1;
+}
+.mac-disk > p.mac-app {
+  font-weight: 500;
+}
+.mac-disk .mac-app::after {
+  content: attr(data-name);
+  font-size: 1.36em;
+}
+.mac-screen .mac-arrow {
+  position: absolute;
+  top: 10.3em;
+  left: 50%;
+  width: 7.4em;
+  color: var(--win-soft);
+  stroke-width: 2;
+  opacity: 0.7;
+  translate: -50% 0;
+}
+.mac-carried {
+  opacity: 0;
+}
+.mac-privacy {
+  top: 5em;
+  width: 42em;
+  height: 24.4em;
+}
+.mac-what {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 5.6em;
+  padding: 0 1.6em !important;
+}
+.mac-what svg {
+  flex: none;
+  box-sizing: border-box;
+  width: 2.9em;
+  height: 2.9em;
+  padding: 0.52em;
+  border-radius: 0.7em;
+  background: var(--win-blue);
+  color: #ffffff;
+}
+.mac-what b {
+  font-size: 1.5em;
+  font-weight: 600;
+}
+.mac-privacy ul {
+  margin: 0 1.6em;
+  border-radius: 0.9em;
+  background: var(--win-cell);
+  box-shadow: 0 0 0 0.06em var(--win-line);
+  list-style: none;
+}
+.mac-privacy li {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  height: 3.6em;
+  padding: 0 1em;
+  font-size: 1.36em;
+}
+.mac-privacy li + li {
+  box-shadow: inset 0 0.05em 0 var(--win-line);
+}
+.mac-privacy li img {
+  width: 2.1em;
+  height: 2.1em;
+}
+.mac-toggle {
+  position: relative;
+  width: 2.7em;
+  height: 1.55em;
+  margin-left: auto;
+  border-radius: 1em;
+  background: var(--win-blue);
+}
+.mac-toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.13em;
+  right: 0.13em;
+  width: 1.29em;
+  height: 1.29em;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0.08em 0.2em rgba(8, 16, 34, 0.35);
+}
+.mac-ask {
+  top: 9.8em;
+  width: 21.5em;
+  padding: 1.7em 1.5em 1.5em;
+  border-radius: 1.4em;
+  text-align: center;
+}
+.mac-ask img {
+  width: 4.6em;
+  height: 4.6em;
+}
+.mac-ask b {
+  display: block;
+  margin: 0.5em 0 0.95em !important;
+  font-size: 1.36em;
+  font-weight: 600;
+  line-height: 1.34;
+}
+.mac-ask p {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 0.55em;
+  font-size: 1.3em;
+  font-weight: 500;
+}
+.mac-ask span {
+  padding: 0.36em 0;
+  border-radius: 0.5em;
+  background: var(--win-line);
+}
+.mac-ask .is-main {
+  background: var(--win-blue);
+  color: #ffffff;
+}
+.mac-call {
+  inset: 3.6em 3.2em 1.7em;
+  left: 3.2em;
+  overflow: hidden;
+  background: #141a24;
+  translate: none;
+}
+.mac-call :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* She sits a little to the right, beside the answer. */
+.mac-call :is(img, video) {
+  transform: translateX(4.5%) scale(1.09);
+}
+.mac-call video {
+  opacity: 0;
+}
+.mac-call.is-moving video {
+  opacity: 1;
+}
+.mac-call .mac-dots {
+  position: absolute;
+  top: 1em;
+  left: 1.1em;
+}
+.mac-sharing {
+  position: absolute;
+  top: 2.7em;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  height: 2.2em;
+  padding: 0 0.32em 0 0.75em !important;
+  border-radius: 1.1em;
+  background: #ffffff;
+  box-shadow: 0 0.5em 1.4em -0.3em rgba(8, 16, 34, 0.5);
+  color: #1a1f2a;
+  font-size: 1.24em;
+  font-weight: 500;
+  white-space: nowrap;
+  translate: -50% 0;
+}
+.mac-sharing svg {
+  width: 1.25em;
+  height: 1.25em;
+  color: #1f8f4d;
+}
+.mac-sharing b {
+  padding: 0.1em 0.7em;
+  border-radius: 1em;
+  background: #e4e9f2;
+  font-weight: 550;
+}
+.mac-aced.ov {
+  --a: 0.083cqw;
+  position: absolute;
+  top: calc(37 * 1cqw - 255 * var(--a));
+  left: 1.3cqw;
+  width: calc(360 * var(--a));
+}
+.mac-screen .mac-aced :is(p, b) {
+  text-wrap: pretty;
+}
+.mac-screen .mac-aced .ov-q {
+  margin: calc(2 * var(--a)) 0 calc(8 * var(--a));
+}
+.mac-screen .mac-aced .ov-say {
+  margin-bottom: calc(12 * var(--a));
+  padding-left: calc(14 * var(--a));
+}
+.mac-screen .mac-aced .ov-pt {
+  margin-bottom: calc(8 * var(--a));
+  padding-left: calc(14 * var(--a));
+}
+.mac-screen .mac-aced svg {
+  stroke-width: 1.9;
+}
+.mac-aced .ov-main kbd {
+  display: none;
+}
+.mac-answer {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.mac-answer > div {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.mac-answer [data-mac-say] {
+  padding-bottom: calc(8 * var(--a));
+}
+.mac-answer .ov-writing {
+  position: absolute;
+  right: 0;
+  left: 0;
+  opacity: 0;
+}
+.mac-aced .word {
+  opacity: 1;
+}
+
+/* The four steps: the line over each one fills while the screen shows it. */
+.mac-row-steps {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.mac-steps {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mac-steps li {
+  position: relative;
+  padding-top: 17px;
+}
+.mac-steps li::before,
+.mac-steps li::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--line-2);
+}
+.mac-steps li::after {
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.mac-steps h3 {
+  font-size: 17px;
+  font-weight: 550;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+.mac-steps p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 22px;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.mac-steps button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mac-steps button::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+@media (max-width: 1180px) {
+  .mac-grid {
+    grid-template-columns: minmax(0, 316px) minmax(0, 1fr);
+    column-gap: 20px;
+  }
+}
+@media (min-width: 1290px) {
+  .mac-laptop {
+    --w: 127cqw;
+  }
+}
+@media (max-width: 920px) {
+  .mac-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mac h2 em {
+    display: inline;
+  }
+  .mac-stage {
+    margin-top: 40px;
+  }
+  .mac-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 22px;
+  }
+}
+@media (max-width: 760px) {
+  .mac-steps p {
+    font-size: 14.5px;
+    line-height: 21px;
+  }
+  .mac-row-steps {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mac-chip::before {
+    transition: transform 0.45s var(--ease);
+  }
+  .mac-scene {
+    transition:
+      opacity 0.4s,
+      visibility 0.4s;
+  }
+  .mac-steps :is(h3, p) {
+    transition: opacity 0.35s;
+  }
+  .js .mac.is-shown .mac-steps li:not([data-on]) :is(h3, p) {
+    opacity: 0.8;
+  }
+  .js .mac.is-shown .mac-steps li:hover :is(h3, p) {
+    opacity: 1;
+  }
+  /* Each scene is played in beats: b1 to b4 are what has happened so far. */
+  .is-live .mac-pointer {
+    opacity: 1;
+    transition:
+      transform 0.8s cubic-bezier(0.5, 0, 0.15, 1),
+      opacity 0.3s;
+  }
+  .is-live .mac-win {
+    transition:
+      opacity 0.3s,
+      transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .mac[data-step='0'] .is-live {
+    --x: 27em;
+    --y: 20em;
+  }
+  .mac[data-step='0'] .is-live.b1 {
+    --x: 1.3em;
+    --y: 0.9em;
+  }
+  .mac[data-step='0'] .is-live.b2 {
+    --x: 8em;
+    --y: 3.5em;
+  }
+  .mac[data-step='0'] .is-live.b3 {
+    --x: 41em;
+    --y: 21.6em;
+  }
+  .mac[data-step='0'] .is-live.b2:not(.b3) .mac-menu {
+    opacity: 1;
+  }
+  .mac[data-step='0'] .is-live.b2:not(.b3) .mac-apple {
+    background: rgba(20, 36, 70, 0.18);
+  }
+  .is-live:not(.b3) .mac-about {
+    opacity: 0;
+    transform: translateY(1.2em) scale(0.94);
+  }
+  .is-live .mac-row {
+    transition: color 0.4s;
+  }
+  .is-live .mac-row::before {
+    transition: opacity 0.4s;
+  }
+  .is-live:not(.b4) .mac-row {
+    color: inherit;
+  }
+  .is-live:not(.b4) .mac-row::before {
+    opacity: 0;
+  }
+
+  .mac[data-step='1'] .is-live {
+    --x: 34em;
+    --y: 29em;
+  }
+  .mac[data-step='1'] .is-live.b1 {
+    --x: 20em;
+    --y: 18.4em;
+  }
+  .mac[data-step='1'] .is-live.b2 {
+    --x: 42.6em;
+    --y: 18.4em;
+  }
+  .is-live.b2 .mac-carried {
+    opacity: 1;
+    transform: translateX(22.4em);
+    transition: transform 0.8s cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  .is-live.b3 .mac-carried {
+    opacity: 0;
+    transform: translateX(22.4em) scale(0.4);
+    transition:
+      transform 0.35s ease-in,
+      opacity 0.25s 0.1s;
+  }
+  .is-live .mac-disk > .mac-app:first-of-type img {
+    transition: opacity 0.3s;
+  }
+  .is-live.b2:not(.b3) .mac-disk > .mac-app:first-of-type img {
+    opacity: 0.35;
+  }
+  .is-live .mac-folder svg {
+    transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .is-live.b2:not(.b4) .mac-folder svg {
+    transform: scale(1.07);
+  }
+  .mac-dock {
+    clip-path: inset(0 round 1.35em);
+  }
+  .mac[data-step='0'] .is-live .mac-dock,
+  .mac[data-step='1'] .is-live:not(.b4) .mac-dock {
+    clip-path: inset(0 2em round 1.35em);
+  }
+  .mac-dock > :not(.mac-mine) {
+    transition: transform 0.5s var(--ease);
+  }
+  .mac[data-step='0'] .is-live .mac-dock > :not(.mac-mine),
+  .mac[data-step='1'] .is-live:not(.b4) .mac-dock > :not(.mac-mine) {
+    transform: translateX(2em);
+  }
+  .mac-dock .mac-mine {
+    transition:
+      opacity 0.3s,
+      transform 0.5s var(--ease);
+  }
+  .mac[data-step='0'] .is-live .mac-mine,
+  .mac[data-step='1'] .is-live:not(.b4) .mac-mine {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .mac[data-step='1'] .is-live.b4 .mac-mine img,
+  .mac[data-step='2'] .is-live.b4 .mac-mine img {
+    animation: mac-hop 1.3s 0.35s;
+  }
+  @keyframes mac-hop {
+    0%,
+    50%,
+    100% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1);
+    }
+    25%,
+    72% {
+      transform: translateY(-1.7em);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.3);
+    }
+  }
+
+  .mac[data-step='2'] .is-live {
+    --x: 34em;
+    --y: 30em;
+  }
+  .mac[data-step='2'] .is-live.b1 {
+    --x: 46.4em;
+    --y: 21.6em;
+  }
+  .mac[data-step='2'] .is-live.b3 {
+    --x: 36em;
+    --y: 23.6em;
+  }
+  .is-live .mac-toggle,
+  .is-live .mac-toggle::after {
+    transition:
+      background 0.3s,
+      transform 0.3s var(--ease);
+  }
+  .is-live:not(.b2) .mac-toggle:not(.is-on) {
+    background: rgba(120, 132, 154, 0.42);
+  }
+  .is-live:not(.b2) .mac-toggle:not(.is-on)::after {
+    transform: translateX(-1.15em);
+  }
+  .is-live:not(.b3) .mac-ask,
+  .is-live.b4 .mac-ask {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .mac[data-step='3'] .is-live .mac-pointer {
+    opacity: 0;
+  }
+  .mac-dock {
+    transition:
+      transform 0.6s var(--ease),
+      clip-path 0.5s var(--ease);
+  }
+  .is-live .mac-sharing {
+    transition:
+      opacity 0.3s,
+      transform 0.6s var(--ease);
+  }
+  .is-live:not(.b1) .mac-sharing {
+    opacity: 0;
+    transform: translateY(-2em);
+  }
+  .mac-call video {
+    transition: opacity 0.6s;
+  }
+  .is-live .mac-aced {
+    transition:
+      opacity 0.4s,
+      transform 0.7s var(--ease);
+  }
+  .is-live:not(.b1) .mac-aced {
+    opacity: 0;
+    transform: translateY(1.4em);
+  }
+  .is-live .mac-aced .word {
+    opacity: 0;
+    transition: opacity 0.22s;
+    transition-delay: calc(var(--i, 0) * 0.045s);
+  }
+  .is-live.b2 .mac-aced .ov-q .word,
+  .is-live.b4 .mac-answer .word {
+    opacity: 1;
+  }
+  .is-live .mac-answer .word,
+  .is-live .mac-answer :is(.ov-say, .ov-pt)::before {
+    transition: opacity 0.22s calc(var(--i, 0) * 0.034s);
+  }
+  .is-live:not(.b4) .mac-answer :is(.ov-say, .ov-pt)::before {
+    opacity: 0;
+  }
+  .is-live .mac-answer {
+    transition: grid-template-rows 0.4s var(--ease);
+  }
+  .is-live:not(.b3) .mac-answer {
+    grid-template-rows: 0fr;
+  }
+  .is-live .mac-answer .ov-writing {
+    transition: opacity 0.16s;
+  }
+  .is-live.b3:not(.b4) .mac-answer .ov-writing {
+    opacity: 1;
+  }
+  .is-live.b4 .mac-aced::after {
+    animation: ov-lit 1.4s ease-out;
+  }
+}
+.mac[data-step='3'] .mac-dock {
+  transform: translateY(6em);
+}
+/* On a small screen everything on the laptop is drawn larger. */
+@media (max-width: 760px) {
+  .mac-screen {
+    font-size: 1.3cqw;
+  }
+  .mac-screen .mac-pointer {
+    display: none;
+  }
+  .mac-menubar span:not(:last-child) {
+    display: none;
+  }
+  .mac-call {
+    inset: 2.9em 1.6em 1em;
+    left: 1.6em;
+  }
+  .mac-about,
+  .mac-disk,
+  .mac-privacy {
+    top: 2.9em;
+  }
+  .mac-ask {
+    top: 6em;
+  }
+  .mac-aced.ov {
+    --a: 0.115cqw;
+  }
+}
+
+/* ---------- Questions: a list, and beside it one answer in the sky of the same valley, the next
+   morning (by night in the dark theme). On a small screen an answer opens under its question. ---------- */
+.faq .section-head {
+  margin-bottom: 26px;
+}
+.faq summary {
+  position: relative;
+  color: var(--muted);
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary:hover,
+.faq details[open] summary {
+  color: var(--text);
+}
+.faq-answer {
+  --quiet: var(--muted);
+  color: var(--quiet);
+  font-size: 17px;
+  line-height: 27px;
+}
+.faq-answer > * {
+  max-width: 620px;
+  margin: 0 0 14px;
+}
+.faq-answer > :first-child {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 29px;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.faq-answer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.faq kbd {
+  display: inline-block;
+  min-width: 28px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(12, 20, 34, 0.1),
+    0 2px 0 rgba(12, 20, 34, 0.12);
+  color: #24324a;
+  font: 500 14px/26px var(--sans);
+  letter-spacing: 0;
+  text-align: center;
+}
+.faq-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.faq-apps img {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(12, 20, 34, 0.07);
+}
+.faq-keys {
+  display: grid;
+}
+.faq-keys div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 20px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule, var(--line-2));
+}
+.faq-keys dt {
+  color: var(--text);
+}
+.faq-keys dd {
+  margin: 0;
+}
+@media (min-width: 921px) {
+  .faq {
+    --list: 372px;
+    --beside: calc(var(--list) + 44px);
+    position: relative;
+    isolation: isolate;
+    min-height: 640px;
+  }
+  .faq .section-head,
+  .faq-list {
+    width: var(--list);
+  }
+  .faq-list {
+    display: grid;
+    gap: 2px;
+    margin-left: -18px;
+  }
+  .faq summary {
+    padding: 14px 18px;
+    border-radius: 15px;
+  }
+  .faq details[open] summary {
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 14px 28px -20px rgba(4, 10, 24, 0.5);
+    cursor: default;
+  }
+  :root[data-theme='light'] .faq details[open] summary {
+    background: #ffffff;
+  }
+  /* The picture, then its fine edge */
+  .faq::before,
+  .faq::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 var(--beside);
+    border-radius: 28px;
+  }
+  .faq::before {
+    background: #0c1c3e url('media/eve/evening.webp') 8% 100% / cover no-repeat;
+    background-image: image-set(
+      url('media/eve/evening.avif') type('image/avif'),
+      url('media/eve/evening.webp') type('image/webp')
+    );
+  }
+  .faq::after {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  :root[data-theme='light'] .faq::before {
+    background-color: #dbe8f9;
+    background-image: url('media/eve/morning.webp');
+    background-image: image-set(
+      url('media/eve/morning.avif') type('image/avif'),
+      url('media/eve/morning.webp') type('image/webp')
+    );
+  }
+  :root[data-theme='light'] .faq::after {
+    box-shadow: inset 0 0 0 1px rgba(16, 35, 78, 0.07);
+  }
+  .faq-answer {
+    --quiet: #c3d1e9;
+    --rule: rgba(190, 212, 250, 0.2);
+    position: absolute;
+    inset: 0 0 auto var(--beside);
+    padding: 42px 48px 0;
+  }
+  :root[data-theme='light'] .faq-answer {
+    --quiet: #3b4a64;
+    --rule: rgba(16, 35, 78, 0.13);
+  }
+  .faq-answer > :first-child {
+    margin-bottom: 18px;
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 34px;
+    letter-spacing: -0.032em;
+  }
+}
+@media (max-width: 920px) {
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq summary {
+    padding: 20px 44px 20px 0;
+    color: var(--text);
+  }
+  .faq summary::after,
+  .faq summary::before {
+    content: '';
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    width: 16px;
+    height: 1.5px;
+    background: var(--muted);
+    transition: transform 0.45s var(--ease);
+  }
+  .faq summary::before {
+    transform: rotate(90deg);
+  }
+  .faq details[open] summary::before {
+    transform: rotate(0deg);
+  }
+  .faq-answer {
+    padding-bottom: 10px;
+  }
+}
+
+/* ---------- Final call ---------- */
+.final {
+  isolation: isolate;
+  overflow: hidden;
+  margin: 24px 16px 0;
+  border-radius: 36px;
+  border: 1px solid var(--line);
+  text-align: center;
+  padding: 124px 0;
+}
+.final h2 {
+  font-size: clamp(52px, 8vw, 120px);
+}
+.final .lead {
+  margin-inline: auto;
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 48px 0 56px;
+  color: var(--faint);
+  font-size: 14px;
+}
+.foot .aced-lockup {
+  height: 22px;
+}
+.foot .logo {
+  padding-block: 4px;
+}
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-left: auto;
+}
+.foot p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 13px;
+}
+.foot a:not(.logo) {
+  padding: 5px 2px;
+  white-space: nowrap;
+  color: var(--muted);
+  text-decoration: none;
+}
+.foot a:not(.logo):hover {
+  color: var(--text);
+}
+
+/* ---------- Legal pages ---------- */
+.legal-page {
+  position: relative;
+  isolation: isolate;
+  padding: 130px 0 60px;
+}
+.legal {
+  max-width: 760px;
+}
+.legal h1 {
+  font-size: clamp(44px, 6vw, 72px);
+  letter-spacing: -0.05em;
+  margin-bottom: 14px;
+}
+/* The footer leads straight to some of these: they land below the floating menu. */
+.legal h2 {
+  scroll-margin-top: 172px;
+  margin: 52px 0 14px;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.legal p,
+.legal li {
+  color: #c3ccd9;
+}
+.legal .fine {
+  margin-top: 0;
+}
+/* Numbered like a contract: the number has a column of its own, and what belongs to it lines up. */
+.legal .clause {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  margin-top: 14px;
+}
+.legal .clause > b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+.legal .clause p {
+  margin: 0;
+}
+.legal ol {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  list-style: lower-alpha;
+}
+
+/* ---------- An address that does not exist ---------- */
+.lost {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: calc(100vh - 380px);
+}
+.lost h1 {
+  margin: 0;
+  font-size: clamp(44px, 6vw, 88px);
+}
+.lost .lead {
+  margin: 22px 0 34px;
+}
+
+/* ---------- After a click on Download ---------- */
+/* At the left, so the answer on the film stays free. */
+.fetching {
+  position: fixed;
+  z-index: 70;
+  bottom: 24px;
+  left: max(16px, (100% - 1272px) / 2);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  width: min(540px, 100% - 32px);
+  padding: 14px 12px 14px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 21px;
+}
+.fetching[hidden] {
+  display: none;
+}
+.fetching svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fetching p {
+  margin: 0;
+}
+.fetching b {
+  display: block;
+  font-weight: 600;
+}
+.fetching span {
+  color: var(--muted);
+}
+.fetching a {
+  white-space: nowrap;
+}
+.fetching button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.fetching button:hover {
+  background: var(--glass-2);
+}
+.fetching button svg {
+  width: 20px;
+  height: 20px;
+  stroke: var(--muted);
+}
+@media (max-width: 640px) {
+  .fetching {
+    grid-template-columns: minmax(0, 1fr) auto;
+    bottom: 12px;
+  }
+  .fetching > svg,
+  .fetching a {
+    display: none;
+  }
+}
+
+/* ---------- Everything arrives and changes softly ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* From one page of the site to the next */
+  @view-transition {
+    navigation: auto;
+  }
+  /* From light to dark, and between pages */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+  }
+  /* Initial state changes made during preparation should not fade behind the next section. */
+  .js :is(.mac-laptop, .feature, .setup-pin, .apps-rail, .apps-aced):not(.has-played) *,
+  .js :is(.mac-laptop, .feature, .setup-pin, .apps-rail, .apps-aced):not(.has-played) *::before {
+    transition: none !important;
+  }
+  .js .rise {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  .js .rise.is-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s ease,
+      transform 1s var(--ease);
+  }
+  .fetching {
+    transition:
+      opacity 0.35s ease,
+      transform 0.55s var(--ease);
+  }
+  .fetching.is-away {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .fetching-arrow {
+    animation: fetching 1.8s cubic-bezier(0.5, 0, 0.3, 1) 3;
+  }
+  @keyframes fetching {
+    0% {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    35%,
+    75% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .faq summary {
+    transition: color 0.25s ease;
+  }
+  @media (min-width: 921px) {
+    .faq details[open] .faq-answer > * {
+      animation: answer 0.6s var(--ease) both;
+    }
+    .faq details[open] .faq-answer > :nth-child(2) {
+      animation-delay: 0.06s;
+    }
+    .faq details[open] .faq-answer > :nth-child(n + 3) {
+      animation-delay: 0.12s;
+    }
+    @keyframes answer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+    }
+  }
+  @supports (interpolate-size: allow-keywords) {
+    @media (max-width: 920px) {
+      .faq {
+        interpolate-size: allow-keywords;
+      }
+      .faq details::details-content {
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition:
+          height 0.5s var(--ease),
+          opacity 0.35s ease,
+          content-visibility 0.5s allow-discrete;
+      }
+      .faq details[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
+    }
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+/* Three plans side by side need room: below it, each is a row of its own. */
+@media (max-width: 1120px) {
+  .plans {
+    --price: 54px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan:not(.plan-own) {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .plan-top {
+    height: auto;
+    min-height: 286px;
+  }
+  .plan-body {
+    padding: 16px 14px 14px 22px;
+  }
+  .plan-own {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 24px;
+  }
+  .plan-own h3 {
+    grid-row: auto;
+    justify-content: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .plan-own .plan-body {
+    grid-row: 1 / 4;
+    grid-column: 2;
+  }
+}
+@media (max-width: 920px) {
+  .nav-links {
+    display: none;
+  }
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (max-width: 640px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .nav {
+    width: calc(100% - 8px);
+    padding: 8px 12px;
+    gap: 12px;
+  }
+  .section {
+    padding: 72px 0;
+  }
+  .card {
+    padding: 24px;
+  }
+  body[data-offer] .pricing {
+    --horizon: 336px;
+    --ground: 369px;
+    --above: 90px;
+  }
+  .eve {
+    --u: min(0.59px, 0.17vw);
+    --ridge: 254px;
+    height: 467px;
+  }
+  .eve i {
+    width: 620px;
+    height: 400px;
+    margin: -200px 0 0 -310px;
+  }
+  body[data-offer] .pricing h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  body[data-offer] .pricing .sub {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .eve-land {
+    top: 83px;
+    width: 1240px;
+    translate: -44% 0;
+  }
+  .switch {
+    width: min(100%, 300px);
+  }
+  .switches .snow-pause {
+    top: auto;
+    right: -6px;
+    bottom: calc(100% + 8px);
+    translate: none;
+  }
+  .plan:not(.plan-own),
+  .plan-own {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plans {
+    --price: clamp(36px, 10.6vw, 46px);
+  }
+  .plan-top {
+    min-height: 268px;
+    padding-inline: 18px;
+  }
+  .plan-peak {
+    left: 18px;
+  }
+  .plan-price small {
+    margin-left: 2px;
+    font-size: 15px;
+  }
+  .plan-body {
+    padding: 20px 12px 16px;
+  }
+  .plan-own {
+    padding: 22px 24px;
+  }
+  .plan-own .plan-body {
+    grid-row: auto;
+    grid-column: auto;
+    margin-top: 18px;
+  }
+  .final {
+    margin-inline: 8px;
+    padding: 100px 0;
+    border-radius: 28px;
+  }
+  .foot nav {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* The AI providers' logos loop only while visible. The duplicate set is visual only. The looping
+   layout (one row) applies from the first paint on scripted pages (theme.js sets .js), so the strip
+   does not shrink from wrapped rows when app.js starts it. */
+[data-logo-set] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px var(--logo-gap, clamp(20px, 4vw, 48px));
+}
+[data-logo-set][aria-hidden],
+.logo-pause {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-logo-strip] [data-logo-window] {
+    overflow: hidden;
+  }
+  .js [data-logo-strip] [data-logo-track] {
+    display: flex;
+    width: max-content;
+    min-width: 200%;
+    animation: scroll-logos var(--logo-duration, 34s) linear infinite paused;
+  }
+  .js [data-logo-strip] .is-visible:not(.is-paused) [data-logo-track] {
+    animation-play-state: running;
+  }
+  .js [data-logo-strip] [data-logo-set] {
+    display: flex;
+    flex: 1 0 auto;
+    flex-wrap: nowrap;
+    padding-inline-end: var(--logo-gap, clamp(20px, 4vw, 48px));
+  }
+  .js [data-logo-strip] .logo-pause {
+    display: inline-block;
+  }
+  /* Until app.js wires it up, the button holds its place but cannot be seen or used. */
+  .js [data-logo-strip]:not(.logo-loop) .logo-pause {
+    visibility: hidden;
+  }
+  @keyframes scroll-logos {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .js [data-logo-strip] [data-logo-window]:hover [data-logo-track] {
+    animation-play-state: paused;
+  }
+}
+.recap-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  scroll-margin-top: 88px;
+}
+.recap-feature h3 {
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: 1.04;
+}
+.recap-feature h3 em {
+  display: block;
+}
+/* The app's own window after a call, on a desktop */
+.recap-preview {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  place-items: center;
+  min-width: 0;
+  margin: -30px -30px -30px 0;
+  padding: 44px 40px;
+  background: linear-gradient(#7ea3df, #b9cfec 52%, #dfe7f3);
+}
+.recap-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.recap-aced {
+  --a: 0.96px;
+  --ov-tint: 0.9;
+  position: relative;
+  width: min(calc(560 * var(--a)), 100%);
+}
+.ov-lockup {
+  flex: none;
+  width: calc(79 * var(--a));
+  height: calc(20 * var(--a));
+}
+.ov .ov-lockup {
+  fill: currentColor;
+  stroke: none;
+}
+.ov-text {
+  padding: 0 calc(8 * var(--a));
+  color: var(--ov-t2);
+}
+.ov .ov-hd {
+  margin: calc(16 * var(--a)) 0 calc(4 * var(--a));
+  color: var(--ov-t1);
+  font-size: calc(15 * var(--a));
+  font-weight: 600;
+  line-height: calc(22 * var(--a));
+}
+.ov .ov-hd:first-child {
+  margin-top: 0;
+}
+.recap-aced .ov-body {
+  padding-bottom: calc(8 * var(--a));
+}
+.ov-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(12 * var(--a));
+  min-height: calc(44 * var(--a));
+  padding: calc(6 * var(--a)) calc(8 * var(--a)) calc(6 * var(--a)) calc(16 * var(--a));
+  border-top: 1px solid var(--ov-hair);
+  color: var(--ov-t3);
+  font-weight: 400;
+}
+.ov-second {
+  flex: none;
+  padding: calc(4 * var(--a)) calc(12 * var(--a));
+  border-radius: calc(7 * var(--a));
+  background: rgba(255, 255, 255, 0.075);
+  color: var(--ov-t1);
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .recap-aced :is(.ov-hd, .ov-ln) {
+    transition: opacity 0.35s ease calc(var(--i, 0) * 0.14s);
+  }
+  .is-waiting .recap-aced :is(.ov-hd, .ov-ln) {
+    opacity: 0;
+  }
+}
+@media (max-width: 800px) {
+  .recap-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recap-preview {
+    margin: 0 -30px -30px;
+    padding: 36px 24px;
+  }
+}
+
+/* ---------- The app's own interview window ---------- */
+/* The same window as in the desktop app: its glass, bar, answer and line to type in, with the sizes
+   and colours of apps/desktop/src/renderer/styles/glass.css. --a is one pixel of the app. Each place
+   on this page says how large that is, and the whole window follows. The --ov-* names keep the site's
+   own colours out. scripts/window.mjs writes the bar and the line to type in. */
+.ov {
+  --a: 1px;
+  --ov-t1: #f3f4f6;
+  --ov-t2: rgba(238, 240, 244, 0.86);
+  --ov-t3: rgba(232, 235, 241, 0.72);
+  --ov-acc: #a8c6f0;
+  --ov-hair: rgba(255, 255, 255, 0.11);
+  --ov-tint: 0.82;
+  isolation: isolate;
+  border-radius: calc(14 * var(--a));
+  background: linear-gradient(
+    rgb(50 50 53 / var(--ov-tint)),
+    rgb(34 34 36 / var(--ov-tint)) calc(72 * var(--a)),
+    rgb(27 27 29 / var(--ov-tint))
+  );
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.62),
+    0 calc(18 * var(--a)) calc(44 * var(--a)) calc(-14 * var(--a)) rgba(8, 18, 44, 0.55);
+  color: var(--ov-t1);
+  font-family: var(--sans);
+  font-size: calc(13 * var(--a));
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: calc(20 * var(--a));
+}
+/* A line of light inside the dark edge, so that the window is sharp over any picture */
+.ov::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  padding: 1px;
+  border-radius: calc(14 * var(--a) - 1px);
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0.17) calc(30 * var(--a)),
+    rgba(255, 255, 255, 0.13)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* The same line in blue, for a moment, when an answer arrives */
+.ov::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(14 * var(--a) - 1px);
+  box-shadow: inset 0 0 0 1px var(--ov-acc);
+  opacity: 0;
+  pointer-events: none;
+}
+.ov svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ov .fill {
+  fill: currentColor;
+  stroke: none;
+}
+/* The paragraphs of the site have sizes and colours of their own. */
+.ov p {
+  max-width: none;
+  margin: 0;
+}
+
+/* The bar */
+.ov-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: calc(44 * var(--a));
+  padding: 0 calc(8 * var(--a)) 0 calc(16 * var(--a));
+}
+.ov-mark {
+  flex: none;
+  width: calc(18 * var(--a));
+  height: calc(15.9 * var(--a));
+  margin-right: calc(14 * var(--a));
+}
+.ov-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(8 * var(--a));
+  color: var(--ov-t2);
+  white-space: nowrap;
+}
+.ov-clock {
+  color: var(--ov-t3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+/* What ACED hears: bars that move with the sound of the call. In silence they are a row of dots. */
+.ov-ear,
+.ov-wave {
+  display: inline-flex;
+  flex: none;
+  gap: calc(2 * var(--a));
+  align-items: center;
+  height: calc(12 * var(--a));
+  color: var(--ov-t3);
+}
+.ov-wave {
+  height: calc(18 * var(--a));
+}
+:is(.ov-ear, .ov-wave) i {
+  width: calc(2 * var(--a));
+  height: 100%;
+  border-radius: calc(1 * var(--a));
+  background: currentColor;
+  transform: scaleY(calc(2 / 12));
+}
+.ov-wave i {
+  transform: scaleY(calc(2 / 18));
+}
+.ov:is([data-ov='hear'], [data-ov='write']) .ov-ear {
+  color: var(--ov-acc);
+}
+.ov-space {
+  flex: 1;
+}
+/* Between answers: which one shows, of how many */
+.ov-turns {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-right: calc(8 * var(--a));
+  color: var(--ov-t3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ov-turns[hidden] {
+  display: none;
+}
+.ov-turns svg {
+  width: calc(16 * var(--a));
+  height: calc(16 * var(--a));
+  margin: 0 calc(4 * var(--a));
+  color: var(--ov-t2);
+}
+.ov-turns[data-end='first'] svg:first-child,
+.ov-turns[data-end='last'] svg:last-child {
+  opacity: 0.35;
+}
+.ov-tools {
+  display: flex;
+  gap: calc(2 * var(--a));
+}
+.ov-tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(28 * var(--a));
+  height: calc(28 * var(--a));
+  border-radius: calc(7 * var(--a));
+  color: var(--ov-t2);
+}
+.ov-tool svg {
+  width: calc(16 * var(--a));
+  height: calc(16 * var(--a));
+}
+.ov-end {
+  flex: none;
+  margin-left: calc(8 * var(--a));
+  padding: calc(4 * var(--a)) calc(12 * var(--a));
+  border-radius: calc(7 * var(--a));
+  background: #b3372c;
+  color: #ffffff;
+}
+
+/* A question and its answer. The first line is the one to say; under it are short points. */
+.ov-body {
+  padding: 0 calc(16 * var(--a));
+}
+.ov .ov-q {
+  margin: calc(2 * var(--a)) 0 calc(8 * var(--a));
+  color: var(--ov-t3);
+  font-size: calc(13 * var(--a));
+  font-weight: 400;
+  line-height: calc(20 * var(--a));
+}
+.ov .ov-ln {
+  position: relative;
+  margin-bottom: calc(8 * var(--a));
+  color: var(--ov-t2);
+  font-size: calc(15 * var(--a));
+  font-weight: 400;
+  line-height: calc(22 * var(--a));
+}
+.ov .ov-say {
+  position: relative;
+  margin-bottom: calc(12 * var(--a));
+  padding-left: calc(14 * var(--a));
+  color: var(--ov-t1);
+  font-size: calc(21 * var(--a));
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: calc(28 * var(--a));
+  text-wrap: pretty;
+}
+.ov-say b {
+  font-weight: inherit;
+}
+.ov-say::before {
+  content: '';
+  position: absolute;
+  top: 0.22em;
+  bottom: 0.2em;
+  left: 0;
+  width: max(1.5px, calc(2 * var(--a)));
+  background: var(--ov-acc);
+}
+.ov .ov-pt {
+  padding-left: calc(14 * var(--a));
+}
+.ov-pt::before {
+  content: '';
+  position: absolute;
+  top: calc(9 * var(--a));
+  left: 0;
+  width: calc(4 * var(--a));
+  height: calc(4 * var(--a));
+  border-radius: 50%;
+  background: var(--ov-t3);
+}
+.ov-ln b {
+  color: #ffffff;
+  font-weight: 600;
+}
+/* A name in front of its line: "Approach", "Complexity" */
+.ov-ln b.ov-lb {
+  margin-right: 0.25em;
+  color: var(--ov-t1);
+}
+/* Code in an answer, in quiet colours. A long line goes on under itself, one step in. */
+.ov-src {
+  margin: calc(4 * var(--a)) 0 calc(12 * var(--a));
+  padding: calc(11 * var(--a)) calc(12 * var(--a));
+  border-radius: calc(8 * var(--a));
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 0 0 1px var(--ov-hair);
+  color: #dfe3ea;
+}
+.ov .ov-src p {
+  --step: calc((var(--in, 0) + 2) * 1ch);
+  padding-left: var(--step);
+  font: 400 calc(13 * var(--a)) / calc(21 * var(--a)) var(--mono);
+  font-variant-ligatures: none;
+  text-indent: calc(-1 * var(--step));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ov-src i {
+  font-style: normal;
+}
+.ov-src .is-kw {
+  color: var(--ov-acc);
+}
+.ov-src .is-fn {
+  color: #ffffff;
+}
+.ov-src .is-str {
+  color: #b3d6bf;
+}
+.ov-src .is-num {
+  color: #e8cb9f;
+}
+.ov-writing {
+  display: grid;
+  gap: calc(10 * var(--a));
+  padding: calc(6 * var(--a)) 0 calc(16 * var(--a)) calc(14 * var(--a));
+}
+.ov-writing i {
+  height: calc(10 * var(--a));
+  border-radius: calc(3 * var(--a));
+  background: rgba(255, 255, 255, 0.16);
+}
+.ov-writing i:last-child {
+  width: 62%;
+}
+.ov .ov-wait {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--a));
+  min-height: calc(40 * var(--a));
+  padding-bottom: calc(12 * var(--a));
+  color: var(--ov-t2);
+  font-size: calc(15 * var(--a));
+  font-weight: 400;
+}
+
+/* The line to type in, "Code" and "Answer" */
+.ov-dock {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(6 * var(--a));
+  height: calc(44 * var(--a));
+  padding: 0 calc(8 * var(--a)) 0 calc(16 * var(--a));
+  border-top: 1px solid var(--ov-hair);
+}
+.ov-field {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ov-t3);
+  font-size: calc(15 * var(--a));
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ov-split {
+  display: flex;
+  flex: none;
+  height: calc(28 * var(--a));
+  border-radius: calc(7 * var(--a));
+  background: rgba(255, 255, 255, 0.075);
+}
+.ov-code {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--a));
+  padding: 0 calc(8 * var(--a)) 0 calc(9 * var(--a));
+}
+.ov-code svg {
+  width: calc(16 * var(--a));
+  height: calc(16 * var(--a));
+  color: var(--ov-t2);
+}
+.ov-caret {
+  display: grid;
+  place-items: center;
+  width: calc(24 * var(--a));
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ov-t2);
+}
+.ov-caret svg {
+  width: calc(14 * var(--a));
+  height: calc(14 * var(--a));
+  stroke-width: 2.1;
+}
+.ov-main {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(8 * var(--a));
+  height: calc(28 * var(--a));
+  padding: 0 calc(12 * var(--a));
+  border-radius: calc(7 * var(--a));
+  background: #eceef1;
+  color: #15171a;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ov .ov-main kbd {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: rgba(21, 23, 26, 0.62);
+  font: 400 calc(12 * var(--a)) / 1 var(--sans);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ov[data-ov='hear'] .ov-ear i {
+    animation: ov-hear 1.5s ease-in-out calc(var(--at, 0) * -0.41s) infinite;
+  }
+  .ov[data-ov='write'] .ov-ear i {
+    animation: ov-run 1s ease-in-out calc(var(--at, 0) * 0.09s - 1s) infinite;
+  }
+  .ov-ear i:nth-child(2) {
+    --at: 1;
+  }
+  .ov-ear i:nth-child(3) {
+    --at: 2;
+  }
+  .ov-ear i:nth-child(4) {
+    --at: 3;
+  }
+  .ov-ear i:nth-child(5) {
+    --at: 4;
+  }
+  .ov-writing i {
+    animation: ov-wait 1.3s ease-in-out infinite;
+  }
+  .js .ov .ov-ear:not(.in-view) i,
+  .js .ov-writing i:not(.in-view) {
+    animation-play-state: paused;
+  }
+  .ov-writing i:last-child {
+    animation-delay: 0.14s;
+  }
+  @keyframes ov-hear {
+    40% {
+      transform: scaleY(0.86);
+    }
+    70% {
+      transform: scaleY(0.4);
+    }
+  }
+  @keyframes ov-run {
+    0%,
+    60%,
+    100% {
+      transform: scaleY(0.2);
+    }
+    28% {
+      transform: scaleY(0.84);
+    }
+  }
+  @keyframes ov-wait {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes ov-lit {
+    12% {
+      opacity: 0.8;
+    }
+  }
+}
+
+/* ---------- Features: code on screen, and dim mode after it ---------- */
+.feature {
+  scroll-margin-top: 84px;
+}
+.feature + .feature {
+  margin-top: 148px;
+}
+.features-more {
+  margin-top: 132px;
+}
+.feature h3 em {
+  display: block;
+}
+
+/* Key caps like the ones on a laptop. They go down when the demo presses them. */
+.keys {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+.keys kbd,
+:root[data-theme='light'] .keys kbd {
+  min-width: 26px;
+  height: 25px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6.5px;
+  background: linear-gradient(#363d4b, #232833);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 0 #11141b,
+    0 5px 8px -3px rgba(8, 14, 26, 0.4);
+  color: #e4ebf6;
+  font: 500 12px/25px var(--sans);
+  letter-spacing: 0;
+  text-align: center;
+}
+.keys.is-down kbd,
+:root[data-theme='light'] .keys.is-down kbd {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 0 #11141b,
+    0 0 0 3px rgba(124, 168, 236, 0.32);
+  color: #b9d3fa;
+  transform: translateY(2px);
+}
+
+/* The interviewer's coding window. The sheet follows the page's theme, the editor is always dark. */
+.pad-stage {
+  --high: clamp(560px, 100vh - 214px, 676px);
+  --a: clamp(0.88px, calc(var(--high) / 640), 1px);
+  position: relative;
+  height: var(--high);
+}
+.pad {
+  position: relative;
+  display: grid;
+  grid-template: 46px minmax(0, 1fr) / 348px minmax(0, 1fr);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #11151d;
+  box-shadow: 0 0 0 1px var(--line);
+  color: #e6ebf3;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.pad::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.pad svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pad-top {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: #1a1f29;
+}
+.pad-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+}
+.pad-name svg {
+  color: #a8c6f0;
+}
+.pad-time {
+  margin-left: 6px;
+  color: rgba(230, 235, 243, 0.56);
+  font: 500 13px var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.pad-run,
+.pad-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  font-weight: 550;
+}
+.pad-run {
+  margin-left: auto;
+  padding-left: 8px;
+}
+.pad-run svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  stroke: none;
+}
+.pad-submit {
+  background: #2f7d57;
+  color: #f2fbf6;
+}
+
+/* The problem */
+.pad-sheet {
+  --sheet: #fbfcfe;
+  --sheet-ink: #131c2b;
+  --sheet-soft: #4d596e;
+  --sheet-cell: #eceff5;
+  --sheet-way: #cfe0fb;
+  --sheet-line: #2f62c0;
+  --sheet-mark: rgba(94, 146, 232, 0.27);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px 20px 20px 22px;
+  background: var(--sheet);
+  color: var(--sheet-ink);
+}
+.pad-sheet p {
+  margin: 0;
+}
+.pad-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+}
+.pad-title small {
+  color: #99620a;
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.pad-sheet .pad-text {
+  margin-top: 10px;
+  color: var(--sheet-soft);
+  font-size: 15px;
+  line-height: 23px;
+}
+/* Marked as if with a pen while ACED reads. */
+.pad mark,
+:root[data-theme='light'] .pad mark {
+  padding: 1px 0;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(var(--sheet-mark), var(--sheet-mark)) no-repeat 0 0 /
+    var(--marked, 0%) 100%;
+  color: var(--sheet-ink);
+  font-weight: 550;
+}
+.pad.is-read {
+  --marked: 100%;
+}
+.pad-example {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 18px;
+}
+.pad-grid {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(4, 40px);
+  gap: 8px;
+}
+.pad-grid span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--sheet-cell);
+  color: var(--sheet-soft);
+  font: 550 16px/1 var(--mono);
+}
+.pad-grid svg {
+  position: absolute;
+  inset: 0;
+  width: 184px;
+  height: 136px;
+}
+.pad-way {
+  stroke: var(--sheet-way);
+  stroke-width: 18;
+  stroke-linecap: butt;
+}
+.pad-way.is-new {
+  opacity: 0;
+}
+.pad-grid span.is-on {
+  background: var(--sheet-way);
+  color: var(--sheet-ink);
+}
+.pad-total {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 6px;
+}
+.pad-total small {
+  color: var(--sheet-soft);
+  font-size: 13px;
+}
+.pad-total b {
+  font: 600 25px/1 var(--mono);
+  letter-spacing: -0.03em;
+}
+
+/* The follow-up: one square is closed, and the way goes round it. */
+[data-pad].is-blocked .pad-grid .is-first {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(120, 132, 154, 0.34) 0 4px,
+    rgba(120, 132, 154, 0.12) 4px 8px
+  );
+  color: var(--sheet-soft);
+}
+[data-pad].is-blocked:not(.is-solved) .pad-grid .is-on:nth-child(n + 3),
+[data-pad].is-blocked .pad-grid .is-first.is-on {
+  color: var(--sheet-soft);
+}
+[data-pad].is-blocked:not(.is-solved) .pad-grid .is-on:nth-child(n + 4) {
+  background: var(--sheet-cell);
+}
+[data-pad].is-blocked .pad-way:not(.is-new) {
+  opacity: 0;
+}
+[data-pad].is-solved .pad-way.is-new {
+  opacity: 1;
+}
+[data-pad].is-solved .pad-grid .is-after {
+  background: var(--sheet-way);
+  color: var(--sheet-ink);
+}
+
+/* The interviewer */
+.pad-call {
+  position: relative;
+  flex: 1;
+  min-height: 96px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0b0d11;
+}
+.pad-call :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.pad-call video {
+  opacity: 0;
+}
+.pad-call video.is-rolling {
+  opacity: 1;
+}
+.pad-asks {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  align-items: end;
+  padding: 44px 14px 11px;
+  background: linear-gradient(transparent, rgba(7, 10, 16, 0.82) 62%);
+  color: #f6f8fc;
+}
+.pad-asks p {
+  grid-area: 1 / 1;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.pad-asks p:not(.is-on) {
+  visibility: hidden;
+}
+
+/* The editor, with its own menu of languages */
+.pad-editor {
+  position: relative;
+  min-width: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pad-bar {
+  display: flex;
+  align-items: center;
+  height: 42px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pad-file {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  padding: 0 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 -2px 0 #7ba6e6;
+  color: rgba(230, 235, 243, 0.86);
+  font: 500 13px var(--mono);
+}
+.pad-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+}
+.pad-lang[hidden] {
+  display: none;
+}
+.pad-lang select {
+  height: 28px;
+  padding: 0 28px 0 11px;
+  border: 0;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e6ebf3;
+  color-scheme: dark;
+  font: 500 13px var(--sans);
+  appearance: none;
+  cursor: pointer;
+}
+.pad-lang select:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.pad-lang option {
+  background: #1a1f29;
+  color: #e6ebf3;
+}
+.pad-lang svg {
+  position: absolute;
+  right: 7px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+/* It ends where ACED's window begins, so nothing shimmers through behind the answer. */
+.pad-code {
+  width: calc(100% - 560 * var(--a) - 18px);
+  padding: 16px 0;
+  color: #cfd8e6;
+  counter-reset: line;
+  font: 13.5px/24px var(--mono);
+  tab-size: 4;
+}
+.pad-code > span {
+  display: block;
+  overflow: hidden;
+  height: 24px;
+  white-space: pre;
+}
+.pad-code > span::before {
+  content: counter(line);
+  display: inline-block;
+  width: 40px;
+  padding-right: 18px;
+  color: rgba(207, 216, 230, 0.3);
+  counter-increment: line;
+  text-align: right;
+}
+.pad-code i {
+  font-style: normal;
+}
+.pad-code .is-kw {
+  color: #8fb7f2;
+}
+.pad-code .is-fn {
+  color: #f0d9a4;
+}
+.pad-code .is-caret {
+  display: inline-block;
+  width: 2px;
+  height: 17px;
+  margin-bottom: -3px;
+  background: #a8c6f0;
+}
+
+/* The examples it will be tried on, under the editor */
+.pad-tests {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 13px 18px 17px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(207, 216, 230, 0.62);
+  font: 13px/21px var(--mono);
+}
+.pad-tests p {
+  display: flex;
+  gap: 16px;
+  margin: 0 0 9px;
+  color: rgba(207, 216, 230, 0.5);
+  font: 500 13px var(--sans);
+}
+.pad-tests p b {
+  color: #e6ebf3;
+  font-weight: 550;
+}
+.pad-tests span {
+  display: block;
+  white-space: pre;
+}
+
+/* The light that reads the screen. ACED's own window is not in the picture, so it lies above. */
+.pad-light {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 190px;
+  background: linear-gradient(
+    rgba(110, 160, 238, 0),
+    rgba(110, 160, 238, 0.12) 55%,
+    rgba(110, 160, 238, 0.34) calc(100% - 2px),
+    #dbe8ff calc(100% - 2px)
+  );
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+/* ACED's window over the editor. It is as high as what stands in it, and grows while it is written. */
+.pad-aced {
+  --a: inherit;
+  --ov-tint: 0.9;
+  position: absolute;
+  z-index: 1;
+  top: 62px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  width: calc(560 * var(--a));
+  max-height: calc(100% - 80px);
+}
+.pad-aced .ov-body {
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-color: rgba(168, 198, 240, 0.28) transparent;
+  scrollbar-width: thin;
+}
+/* More stands below */
+.pad-aced .ov-body[data-more] {
+  mask-image: linear-gradient(#000 calc(100% - 28px), rgba(0, 0, 0, 0.12));
+}
+.pad-aced :is(.ov-wait, .ov-writing),
+.pad-answer:not(.is-on) {
+  display: none;
+}
+.pad-answer {
+  padding-bottom: calc(8 * var(--a));
+}
+.pad-line {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.pad-line > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Before the first question it waits, and shows what it hears. Then it says what it is at. */
+[data-pad][data-waiting][data-phase='ask'] .ov-wait {
+  display: flex;
+}
+[data-pad][data-waiting][data-phase='ask'] .pad-aced .ov-q {
+  display: none;
+}
+[data-pad][data-waiting]:not([data-phase='ask']) .ov-writing {
+  display: grid;
+}
+/* The answer before stays to be read until the new one has its first words. */
+[data-pad]:is([data-phase='keys'], [data-phase='read']) .pad-answer {
+  opacity: 0.42;
+}
+/* The keys that go down stand for these two in the window. */
+[data-pad]:is([data-phase='keys'], [data-phase='read']):not(
+    [data-scene='explain'],
+    [data-scene='pseudo']
+  )
+  .ov-code,
+[data-pad][data-phase='keys']:is([data-scene='explain'], [data-scene='pseudo']) .ov-caret {
+  border-radius: calc(7 * var(--a));
+  background: rgba(168, 198, 240, 0.22);
+}
+.pad-spark {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cfe1ff;
+  box-shadow: 0 0 0 4px rgba(140, 182, 246, 0.35);
+  pointer-events: none;
+}
+
+/* The window with questions in words. Its questions lie on one another, and so do their pictures: the
+   largest gives the room, and nothing moves from one to the next. */
+.pad-questions {
+  display: grid;
+}
+.pad-part {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.pad-part:not(.is-on) {
+  visibility: hidden;
+  opacity: 0;
+}
+.pad-board .pad-total {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+}
+.pad-options {
+  display: grid;
+  gap: 7px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pad-options li {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: var(--sheet-cell);
+  color: var(--sheet-soft);
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.pad-options b {
+  font: 550 14px/1 var(--mono);
+}
+.pad-options .is-picked::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--sheet-way);
+}
+.pad .pad-pointer {
+  position: absolute;
+  z-index: 2;
+  top: 17px;
+  right: 12px;
+  width: 15px;
+  height: 23px;
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 1.1;
+  filter: drop-shadow(1px 2px 2px rgba(17, 20, 27, 0.3));
+}
+
+/* The dark sheet with the picture. It starts at the foot, where ACED's window never comes. */
+.pad-board {
+  --die: clamp(26px, calc((var(--high) - 400px) / 6), 33px);
+  --cell: #1c2330;
+  --cell-ink: rgba(207, 216, 230, 0.66);
+  --on: #cfe0fb;
+  --on-ink: #131c2b;
+  display: grid;
+  container-type: inline-size;
+  align-items: end;
+  min-width: 0;
+  padding: 0 18px 20px 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pad-board p {
+  margin: 0;
+}
+.pad-board .pad-total small {
+  color: var(--cell-ink);
+}
+.pad-dice,
+.pad-torch {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+/* 36 rolls */
+.pad-rolls,
+.pad-layer {
+  display: grid;
+  grid-template: repeat(6, var(--die, 33px)) / repeat(6, var(--die, 33px));
+  gap: 6px;
+}
+.pad-rolls {
+  position: relative;
+}
+.pad-layer {
+  position: absolute;
+  inset: 0;
+}
+.pad-rolls span {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--cell);
+  color: var(--cell-ink);
+  font: 550 14px/1 var(--mono);
+}
+.pad-layer span {
+  background: var(--strong);
+  color: #f3f7fd;
+}
+.pad-layer:nth-last-child(6) {
+  --strong: #22304a;
+}
+.pad-layer:nth-last-child(5) {
+  --strong: #2d446c;
+}
+.pad-layer:nth-last-child(4) {
+  --strong: #3d5f98;
+}
+.pad-layer:nth-last-child(3) {
+  --strong: #6c94d4;
+}
+.pad-layer:nth-last-child(2) {
+  --strong: #9dbdf0;
+}
+.pad-layer:nth-last-child(1) {
+  --strong: #cfe0fb;
+}
+.pad-layer:nth-last-child(-n + 3) span {
+  color: var(--on-ink);
+}
+/* Two banks at night */
+.pad-bridge {
+  --bank: 132px;
+  --square: 40px;
+  --cross: calc(100cqw - var(--bank));
+  position: relative;
+  flex: 1;
+  container-type: inline-size;
+  height: 128px;
+}
+.pad-bank,
+.pad-deck {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--bank);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.pad-deck + .pad-bank {
+  right: 0;
+  left: auto;
+}
+.pad-deck {
+  right: var(--bank);
+  left: var(--bank);
+  width: auto;
+  border: solid rgba(255, 255, 255, 0.13);
+  border-width: 1px 0;
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 17px,
+    rgba(255, 255, 255, 0.045) 17px 18px
+  );
+}
+.pad-bridge span {
+  position: absolute;
+  top: 12px;
+  left: calc(var(--bank) / 2 - var(--square) - 4px);
+  display: grid;
+  place-items: center;
+  width: var(--square);
+  height: var(--square);
+  border-radius: 9px;
+  background: #242c3b;
+  color: var(--cell-ink);
+  font: 550 16px/1 var(--mono);
+}
+.pad-bridge span::after {
+  content: attr(data-minutes);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: var(--on);
+  color: var(--on-ink);
+  opacity: 0;
+}
+.pad-bridge :is(.is-2, .is-10) {
+  left: calc(var(--bank) / 2 + 4px);
+}
+.pad-bridge :is(.is-5, .is-10) {
+  top: auto;
+  bottom: 12px;
+}
+.pad-flame {
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(var(--bank) / 2 - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff3ce;
+  box-shadow:
+    0 0 7px #ffc770,
+    0 0 18px 5px #ffb84870;
+}
+[data-step='3'] .pad-bridge {
+  --cross-time: 0.42s;
+}
+[data-step='4'] .pad-bridge {
+  --cross-time: 1.15s;
+}
+[data-step='2'] .is-1,
+[data-step='6'] .is-1,
+[data-step='7'] .is-1,
+:is([data-step='2'], [data-step='3'], [data-step='4'], [data-step='6'], [data-step='7']) .is-2,
+:is([data-step='4'], [data-step='5'], [data-step='6'], [data-step='7']) :is(.is-5, .is-10),
+:is([data-step='2'], [data-step='4'], [data-step='6'], [data-step='7']) .pad-flame {
+  transform: translateX(var(--cross));
+}
+:is([data-step='1'], [data-step='4']) .pad-bridge :is(.is-5, .is-10)::after,
+:is([data-step='2'], [data-step='6']) .pad-bridge :is(.is-1, .is-2)::after,
+[data-step='3'] .pad-bridge .is-1::after,
+[data-step='5'] .pad-bridge .is-2::after,
+[data-step='7'] .pad-bridge span::after {
+  opacity: 1;
+}
+
+/* Who bought */
+.pad-sales {
+  width: calc(100% + 16px);
+  margin: 0 -8px -8px;
+  border-spacing: 8px;
+  border-collapse: separate;
+  font-size: 14px;
+}
+.pad-sales th {
+  color: var(--cell-ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.pad-sales thead th {
+  padding: 0 14px;
+}
+.pad-sales tbody td {
+  position: relative;
+  z-index: 0;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--cell);
+}
+.pad-sales td b {
+  margin-right: 8px;
+  font: 550 16px/1 var(--mono);
+}
+.pad-sales td span {
+  white-space: nowrap;
+  color: var(--cell-ink);
+  font: 13px var(--mono);
+}
+.pad-sales td i {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #2d446c;
+}
+.pad-sales td strong {
+  position: relative;
+  font-weight: 550;
+  color: #e6ebf3;
+}
+.pad-sales td strong i {
+  inset: -2px -3px;
+  border-radius: 4px;
+  background: #3d5f98;
+}
+#question-example:not([data-phase='done']) [data-pad-step]:not(.is-in),
+#question-example:not([data-step='5'], [data-step='6']) .is-picked::before,
+#question-example:not([data-step='4'], [data-step='5'], [data-step='6']) .pad-pointer {
+  opacity: 0;
+}
+.pad-pointer {
+  transform: translate(22px, 42px);
+}
+[data-step='4'] .pad-pointer,
+[data-step='6'] .pad-pointer {
+  transform: translate(0, 0);
+}
+[data-step='5'] .pad-pointer {
+  transform: scale(0.88);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving .pad-part.is-on,
+  .is-moving .pad-part.is-on [data-pad-step].is-in,
+  .is-moving .pad-answer.is-on [data-pad-step].is-in,
+  .is-moving .pad-bridge span::after,
+  .is-moving .is-picked::before {
+    transition: opacity 0.24s ease;
+  }
+  .is-moving .pad-part.is-on .pad-layer.is-in {
+    transition-duration: 0.4s;
+  }
+  .is-moving[data-scene='torch']:not([data-step='0']) .pad-bridge :is(span, .pad-flame) {
+    transition: transform var(--cross-time, 0.64s) cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+  .is-moving[data-scene='pages'] .pad-pointer {
+    transition:
+      opacity 0.16s ease,
+      transform 0.16s ease;
+  }
+  .is-moving[data-step='4'] .pad-pointer {
+    transition-duration: 0.24s, 0.64s;
+    transition-timing-function: ease, cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+  #question-example .pad-answer.is-writing .pad-line {
+    grid-template-rows: 1fr;
+    animation: none;
+    transition: opacity 0.24s ease;
+  }
+}
+@container (max-width: 650px) {
+  .pad-sales td b {
+    display: block;
+    margin: 0 0 4px;
+  }
+  .pad-sales tbody td {
+    height: 60px;
+  }
+  .pad-sales thead th,
+  .pad-sales tbody td {
+    padding-inline: 6px;
+  }
+}
+@container (max-width: 510px) {
+  .pad-bridge {
+    --bank: 98px;
+    --square: 34px;
+  }
+  .pad-torch,
+  .pad-dice {
+    gap: 12px;
+  }
+}
+@container (max-width: 370px) {
+  .pad-bridge {
+    --bank: clamp(66px, 24cqw, 86px);
+    --square: 26px;
+    height: 106px;
+  }
+  .pad-bridge span {
+    font-size: 13px;
+  }
+  .pad-sales {
+    width: calc(100% + 8px);
+    margin-inline: -4px;
+    border-spacing: 4px;
+  }
+  .pad-sales td span,
+  .pad-sales th {
+    font-size: 11px;
+  }
+  .pad-sales thead th,
+  .pad-sales tbody td {
+    padding-inline: 3px;
+  }
+  .pad-sales td b {
+    font-size: 14px;
+  }
+}
+
+.apps-tabs.pad-tabs {
+  grid-template-columns: repeat(4, 1fr);
+}
+.apps-tabs.pad-tabs.is-three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keys.in-view kbd {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease,
+      color 0.12s ease;
+  }
+  .pad mark {
+    transition: background-size 0.42s cubic-bezier(0.3, 0.7, 0.3, 1) var(--after, 0s);
+  }
+  .pad:not(.is-read) mark {
+    transition: background-size 0.3s ease;
+  }
+  .pad-call video {
+    transition: opacity 0.2s linear;
+  }
+  .pad-grid span {
+    transition: background-color 0.4s ease;
+  }
+  .pad-way {
+    transition: opacity 0.35s ease;
+  }
+  .is-solved .pad-way.is-new {
+    transition-delay: 0.7s;
+  }
+  /* The new way is found square by square. */
+  .is-solved .pad-grid .is-after {
+    transition-delay: 0.5s;
+  }
+  .is-solved .pad-grid .is-after:nth-child(7) {
+    transition-delay: 0.62s;
+  }
+  .is-solved .pad-grid .is-after:nth-child(8) {
+    transition-delay: 0.74s;
+  }
+  .is-solved .pad-grid .is-after:nth-child(12) {
+    transition-delay: 0.86s;
+  }
+  .is-solved .pad-grid .is-after:nth-child(13) {
+    transition-delay: 0.98s;
+  }
+  .pad-asks .word {
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+  .pad-asks .word.is-in {
+    opacity: 1;
+    transition: opacity 0.24s ease;
+  }
+  [data-phase='read'] .pad-light {
+    animation: pad-read var(--reading, 1.2s) cubic-bezier(0.42, 0.1, 0.5, 0.95) both;
+  }
+  @keyframes pad-read {
+    0% {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(var(--high));
+    }
+  }
+  .pad-answer {
+    transition: opacity 0.16s ease;
+  }
+  .pad-aced :is(.ov-code, .ov-caret) {
+    transition: background-color 0.15s ease;
+  }
+  /* The lines arrive one after another, as they are written, and the window opens with them. */
+  .pad-answer.is-writing .pad-line:not(.is-in) {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .pad-answer.is-writing .ov-src:not(.is-in) {
+    margin-block: 0;
+    padding-block: 0;
+    opacity: 0;
+  }
+  .pad-answer.is-writing .pad-line.is-in {
+    animation: pad-line 0.24s var(--ease);
+  }
+  .pad-answer.is-writing .ov-src.is-in {
+    animation: pad-src 0.24s var(--ease);
+  }
+  @keyframes pad-line {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes pad-src {
+    from {
+      margin-block: 0;
+      padding-block: 0;
+      opacity: 0;
+    }
+  }
+  [data-pad][data-phase='write'].is-moving .pad-aced::after {
+    animation: ov-lit 1.4s ease-out;
+  }
+}
+
+/* ---------- Dim: a laptop seen from your seat and from the next one ---------- */
+/* The laptop was drawn for a picture of 1240 by 700: --u is one of its pixels on this page. */
+.dim-stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1240 / 700;
+  max-height: max(540px, 100vh - 214px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #232935;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.dim-stage.is-held {
+  cursor: grabbing;
+}
+.dim-world {
+  --u: calc(100cqw / 1240);
+  position: absolute;
+  top: 0;
+  left: calc(var(--from, 0) * -1 * var(--u));
+  width: calc(1240 * var(--u));
+  height: calc(700 * var(--u));
+}
+.dim-world picture,
+.dim-world > canvas,
+.dim-world::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dim-world picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.dim-next,
+.dim-world > canvas {
+  opacity: 0;
+}
+/* The grain of a photo, over the drawn pictures only */
+.dim-world::after {
+  content: '';
+  background: url('/media/laptop/grain.png') 0 0 / 128px;
+  pointer-events: none;
+}
+.dim-screen {
+  position: absolute;
+  z-index: 1;
+  top: calc(43.16 * var(--u));
+  left: calc(218.65 * var(--u));
+  width: calc(802.7 * var(--u));
+  height: calc(501.69 * var(--u));
+  overflow: hidden;
+  background: #0d1118;
+  font-size: calc(14 * var(--u));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.dim-screen > :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.dim-screen > video {
+  opacity: 0;
+}
+.dim-screen > video.is-rolling {
+  opacity: 1;
+}
+/* From the side a screen loses light. */
+.dim-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(7, 11, 20, 0.95), rgba(7, 11, 20, 0.55));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The call */
+.dim-call {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 1em 1.1em 2.4em 1.5em;
+  background: linear-gradient(rgba(7, 10, 16, 0.5), transparent);
+  color: #f4f7fb;
+}
+.dim-call b {
+  margin-right: auto;
+  font: 500 0.95em var(--mono);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.dim-call span {
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  background: rgba(12, 17, 27, 0.6);
+}
+.dim-call .is-end {
+  width: 3.4em;
+  border-radius: 1.25em;
+  background: #d5392f;
+}
+.dim-call svg {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dim-call .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* The app's own window. Dimmed, only the answer stays, with two small buttons under it; the ground is
+   as good as gone. The seven levels are the app's. */
+[data-dim] {
+  --clear: 0.7;
+}
+[data-dim][data-level='1'] {
+  --clear: 0.16;
+}
+[data-dim][data-level='2'] {
+  --clear: 0.25;
+}
+[data-dim][data-level='3'] {
+  --clear: 0.37;
+}
+[data-dim][data-level='4'] {
+  --clear: 0.52;
+}
+[data-dim][data-level='6'] {
+  --clear: 0.85;
+}
+[data-dim][data-level='7'] {
+  --clear: 1;
+}
+@property --ov-tint {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.82;
+}
+.dim-aced {
+  --a: calc(0.96 * var(--u));
+  --wide: 470;
+  --tall: 286;
+  --low: 190; /* dimmed */
+  position: absolute;
+  top: calc(480 * var(--u) - var(--tall) * var(--a));
+  left: calc(21 * var(--u));
+  width: calc(var(--wide) * var(--a));
+  height: calc(var(--tall) * var(--a));
+}
+.dim-aced .ov-q {
+  padding: 0 calc(16 * var(--a));
+}
+.dim-aced .ov-main kbd {
+  display: none;
+}
+.dim-answer {
+  position: absolute;
+  top: calc(74 * var(--a));
+  right: calc(16 * var(--a));
+  left: calc(16 * var(--a));
+}
+.dim-dock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+.dim-tools {
+  position: absolute;
+  right: calc(8 * var(--a));
+  bottom: calc(4 * var(--a));
+  opacity: 0;
+}
+.is-dim .dim-aced {
+  --ov-tint: 0.16;
+  height: calc(var(--low) * var(--a));
+  box-shadow: none;
+}
+.is-dim .dim-aced::before,
+.is-dim .dim-away {
+  opacity: 0;
+}
+.is-dim .dim-answer {
+  opacity: var(--clear);
+  transform: translateY(calc(-64 * var(--a)));
+  text-shadow:
+    0 0 calc(2 * var(--a)) rgba(6, 7, 9, 0.95),
+    0 0 calc(7 * var(--a)) rgba(6, 7, 9, 0.75),
+    0 calc(1 * var(--a)) calc(3 * var(--a)) rgba(6, 7, 9, 0.7);
+}
+.is-dim .dim-aced .ov-say {
+  margin-bottom: calc(8 * var(--a));
+  font-size: calc(18 * var(--a));
+  line-height: calc(24 * var(--a));
+}
+.is-dim .dim-aced .ov-pt {
+  color: var(--ov-t1);
+  font-weight: 500;
+}
+.is-dim .dim-tools {
+  opacity: max(var(--clear), 0.34);
+}
+
+/* What you can try: the switch, the seven levels and the two seats */
+.dim-row[hidden] {
+  display: none;
+}
+.js .dim-row[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.apps-tabs.dim-tabs {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.75fr) minmax(0, 0.66fr) minmax(0, 0.66fr);
+}
+.dim-level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  color: var(--text);
+  font: 500 16px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+}
+.dim-tabs [data-dim-switch] {
+  color: var(--text);
+}
+.dim-tabs button[aria-pressed='true'] {
+  color: var(--text);
+}
+.dim-tabs .keys {
+  margin-left: 2px;
+}
+.dim-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 21px;
+  border-radius: 11px;
+  background: var(--line-2);
+}
+.dim-switch::after {
+  content: '';
+  position: absolute;
+  top: 2.5px;
+  left: 2.5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(8, 14, 26, 0.35);
+}
+[aria-checked='true'] .dim-switch {
+  background: var(--accent);
+}
+[aria-checked='true'] .dim-switch::after {
+  transform: translateX(15px);
+}
+.dim-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 25px;
+}
+.dim-bars b {
+  width: 10px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.dim-bars b:nth-child(1) {
+  opacity: 0.16;
+}
+.dim-bars b:nth-child(2) {
+  opacity: 0.25;
+}
+.dim-bars b:nth-child(3) {
+  opacity: 0.37;
+}
+.dim-bars b:nth-child(4) {
+  opacity: 0.52;
+}
+.dim-bars b:nth-child(5) {
+  opacity: 0.7;
+}
+.dim-bars b:nth-child(6) {
+  opacity: 0.85;
+}
+[data-level='1'] .dim-bars b:nth-child(1),
+[data-level='2'] .dim-bars b:nth-child(2),
+[data-level='3'] .dim-bars b:nth-child(3),
+[data-level='4'] .dim-bars b:nth-child(4),
+[data-level='5'] .dim-bars b:nth-child(5),
+[data-level='6'] .dim-bars b:nth-child(6),
+[data-level='7'] .dim-bars b:nth-child(7) {
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 3.5px var(--text);
+  transform: scaleY(1.65);
+}
+/* The real slider lies over the seven bars. */
+.dim-level input {
+  position: absolute;
+  top: 14px;
+  left: var(--bars, 52px);
+  width: 102px;
+  height: 30px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.dim-level:has(input:focus-visible) .dim-bars {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.dim-note {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dim-world {
+    transition: opacity 0.26s ease;
+  }
+  .is-turning .dim-world {
+    opacity: 0;
+  }
+  .dim-screen > video {
+    transition: opacity 0.2s linear;
+  }
+  .dim-away {
+    transition: opacity 0.32s ease 0.12s;
+  }
+  .is-dim .dim-away {
+    transition: opacity 0.18s ease;
+  }
+  .dim-aced {
+    transition:
+      --ov-tint 0.45s ease,
+      height 0.55s var(--ease),
+      box-shadow 0.45s ease;
+  }
+  .dim-aced::before {
+    transition: opacity 0.45s ease;
+  }
+  .dim-answer {
+    transition:
+      transform 0.55s var(--ease),
+      opacity 0.4s ease,
+      text-shadow 0.4s ease;
+  }
+  .dim-aced .ov-say {
+    transition:
+      font-size 0.55s var(--ease),
+      line-height 0.55s var(--ease),
+      margin 0.55s var(--ease);
+  }
+  .dim-aced .ov-pt {
+    transition: color 0.4s ease;
+  }
+  .dim-tools {
+    transition: opacity 0.35s ease;
+  }
+  .dim-switch,
+  .dim-switch::after,
+  .dim-bars b {
+    transition:
+      transform 0.22s var(--ease),
+      background-color 0.22s ease;
+  }
+}
+
+/* Narrower screens */
+@media (max-width: 1100px) {
+  .pad {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+  .pad-aced {
+    width: min(calc(560 * var(--a)), 100% - 338px);
+  }
+  .pad-code {
+    width: auto;
+  }
+  .pad-options li {
+    padding-inline: 8px;
+    gap: 7px;
+  }
+  :is(.pad-tabs, .dim-tabs) .keys {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  :is(.pad-tabs, .dim-tabs) button {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 860px) {
+  .feature + .feature {
+    margin-top: 104px;
+  }
+  .features-more {
+    margin-top: 96px;
+  }
+  .feature h3 em {
+    display: inline;
+  }
+  /* The problem, then ACED's window under it */
+  .pad-stage {
+    --high: 640px;
+    height: auto;
+  }
+  .pad {
+    grid-template: 46px auto / minmax(0, 1fr);
+    height: auto;
+  }
+  .pad-editor,
+  :is(.pad-run, .pad-submit) {
+    display: none;
+  }
+  .pad-sheet {
+    padding: 20px 18px 18px;
+  }
+  #question-example .pad-call {
+    display: none;
+  }
+  .pad-board {
+    --die: clamp(21px, 9vw - 6px, 29px);
+    padding: 16px 12px 52px;
+    border: none;
+  }
+  .pad-questions .pad-part {
+    align-self: start;
+  }
+  .apps-tabs.pad-tabs.is-three {
+    grid-template-columns: 1fr 1fr 1.35fr;
+    gap: 8px;
+  }
+  .apps-tabs.pad-tabs.is-three button {
+    font-size: clamp(11px, 3.3vw, 14.5px);
+    white-space: normal;
+  }
+  .pad-call {
+    flex: none;
+    height: 230px;
+  }
+  .pad-aced {
+    position: relative;
+    inset: auto;
+    width: auto;
+    height: 470px;
+    max-height: none;
+    margin: -34px 10px 0;
+  }
+  .pad-aced .ov-body {
+    flex: 1;
+  }
+}
+@media (max-width: 760px) {
+  .apps-tabs.pad-tabs,
+  .apps-tabs.dim-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .dim-level {
+    padding-top: 12px;
+    font-size: 14px;
+  }
+  .dim-level input {
+    top: 8px;
+  }
+  .pad-stage {
+    --a: 0.94px;
+  }
+  .pad-aced :is(.ov-turns, .ov-main kbd) {
+    display: none;
+  }
+  /* Half of the picture: the screen from your seat, then the laptop from the next one */
+  .dim-stage {
+    aspect-ratio: 600 / 700;
+    max-height: none;
+  }
+  .dim-world {
+    --u: calc(100cqw / 600);
+    --from: 206;
+  }
+  .dim-world[data-seat='1'] {
+    --from: 496;
+  }
+  .dim-screen {
+    font-size: calc(20.5 * var(--u));
+  }
+  .dim-aced {
+    --a: calc(1.37 * var(--u));
+    --wide: 398;
+    --tall: 284;
+    --low: 186;
+    top: calc(485 * var(--u) - var(--tall) * var(--a));
+    left: calc(16 * var(--u));
+  }
+  .dim-aced .ov-pt:last-child {
+    display: none;
+  }
+  .dim-call b {
+    visibility: hidden;
+  }
+}
+/* The AI providers: their own logos and colours, no pills, the same height. */
+.provider-logos .ai {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0;
+}
+.provider-logos .ai img {
+  display: block;
+  width: auto;
+  height: 26px;
+}
+.provider-logos .ai-gemini img,
+.provider-logos .ai-grok img {
+  height: 30px;
+}
+/* The AI providers, above the Code card. */
+.ai-strip {
+  margin: clamp(28px, 5vw, 58px) 0 0;
+  padding-top: clamp(18px, 3vw, 30px);
+  border-top: 1px solid var(--line);
+}
+.ai-strip-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 30px;
+  margin-bottom: 3px;
+}
+.ai-strip-title {
+  margin: 0;
+  color: var(--muted);
+  font: 500 13px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.logo-pause {
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px/1.5 var(--sans);
+  cursor: pointer;
+}
+.logo-pause:hover {
+  color: var(--text);
+}
+.provider-any {
+  margin: 10px 0 0;
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* The two downloads: Windows in the brand blue, Mac in a flat light neutral. */
+.button .os-mark {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.button.mac {
+  color: #0a1322;
+  background: #e3e9f2;
+}
+.button.mac:hover {
+  background: #f3f6fa;
+}
+.button.mac small {
+  margin-left: -2px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(10, 19, 34, 0.12);
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.on-mac .button.mac {
+  order: -1;
+}
+/* On a phone the downloads stack; both as wide as the wider one. */
+@media (max-width: 640px) {
+  .actions {
+    display: grid;
+    grid-template-columns: max-content;
+  }
+}
+
+/* ---------- Light or dark: one quiet button beside Download ---------- */
+/* It shows the theme it switches to: a sun on the dark page, a moon on the light one. */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.25s var(--ease),
+    background 0.25s var(--ease);
+}
+html:not(.js) .theme-toggle {
+  display: none;
+}
+.theme-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .theme-moon,
+:root[data-theme='light'] .theme-toggle .theme-sun {
+  display: none;
+}
+:root[data-theme='light'] .theme-toggle .theme-moon {
+  display: block;
+}
+.theme-toggle:hover {
+  color: var(--text);
+  background: var(--glass-2);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 380px) {
+  .nav {
+    gap: 8px;
+  }
+  .aced-lockup {
+    height: 22px;
+  }
+}
+
+/* ---------- Light theme ---------- */
+:root[data-theme='light'] {
+  --ink: #f4f6fa;
+  --ink-2: #e9eef5;
+  --text: #0c1422;
+  --muted: #4b5870;
+  --faint: #5f6b80;
+  --accent: #2f62c0;
+  --accent-strong: #234c99;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3ecfa;
+  --field: #dfe8f4;
+  --line: rgba(12, 20, 34, 0.1);
+  --line-2: rgba(12, 20, 34, 0.17);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-2: rgba(255, 255, 255, 0.9);
+  color-scheme: light;
+}
+:root[data-theme='light'] ::selection {
+  background: rgba(47, 98, 192, 0.18);
+}
+:root[data-theme='light'] mark {
+  border-color: rgba(47, 98, 192, 0.4);
+}
+:root[data-theme='light'] .nav {
+  background: #fbfcfe;
+  box-shadow: 0 10px 30px -18px rgba(16, 32, 60, 0.3);
+}
+/* On the near-white bar, hover and the current section need a tint rather than white. */
+:root[data-theme='light']
+  :is(.nav-links a:hover, .nav-links a[aria-current='true'], .theme-toggle:hover) {
+  background: rgba(12, 20, 34, 0.06);
+}
+:root[data-theme='light'] .button.quiet {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow:
+    0 0 0 1px var(--line-2) inset,
+    0 6px 18px -12px rgba(16, 32, 60, 0.3);
+}
+:root[data-theme='light'] .button.quiet:hover {
+  background: #ffffff;
+}
+:root[data-theme='light'] .button.mac {
+  color: #ffffff;
+  background: #0c1422;
+}
+:root[data-theme='light'] .button.mac:hover {
+  background: #1f2a3d;
+}
+:root[data-theme='light'] .button.mac small {
+  background: rgba(255, 255, 255, 0.16);
+}
+:root[data-theme='light'] :is(.lead, .legal p, .legal li) {
+  color: #334055;
+}
+:root[data-theme='light'] .glass:not(.demo) {
+  background: #ffffff;
+  box-shadow:
+    0 1px 0 #ffffff inset,
+    0 24px 60px -36px rgba(16, 32, 60, 0.28);
+}
+:root[data-theme='light'] kbd {
+  background: #ffffff;
+  box-shadow: 0 1px 0 rgba(12, 20, 34, 0.12);
+}
+/* Logos drawn in white for the dark page have a dark twin for the light one. */
+.on-light {
+  display: none !important;
+}
+:root[data-theme='light'] .on-light {
+  display: block !important;
+}
+:root[data-theme='light'] .on-dark {
+  display: none !important;
+}
+
+/* ---------- The top of the page: an interview on Zoom, with ACED over it ---------- */
+/* The words stand beside the call; on a narrow page they stand above it. --u is one pixel of the
+   1440 by 800 layout, so that words and call grow together. */
+:root {
+  --u: clamp(0.8px, min(100vw / 1440, 100vh / 800), 1.5px);
+  /* In a window that is hardly wider than the text below, the edges of both are in line. */
+  --gutter: clamp(24px, min(5.834vw, (100vw - 1272px) / 2), 150px);
+  --side: max(24px, var(--gutter) * 0.62);
+}
+@supports (height: 1svh) {
+  :root {
+    --u: clamp(0.8px, min(100vw / 1440, 100svh / 800), 1.5px);
+  }
+}
+.hero {
+  /* What the menu and the line under the call leave for the call */
+  --room: calc(100vh - 76px - 104 * var(--u));
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: calc(52 * var(--u));
+  min-height: min(100vh, 66vw);
+  margin-top: -76px;
+  padding: 76px var(--side) 0 var(--gutter);
+}
+@supports (height: 1svh) {
+  .hero {
+    --room: calc(100svh - 76px - 104 * var(--u));
+    min-height: min(100svh, 66vw);
+  }
+}
+/* Daylight behind the call, gone before the next part begins */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(transparent calc(100% - 220px), var(--ink)),
+    radial-gradient(62% 84% at 73% 46%, var(--day), var(--day-2) 52%, transparent),
+    linear-gradient(var(--day-top), transparent 46%);
+}
+.hero {
+  --day: rgba(64, 116, 206, 0.34);
+  --day-2: rgba(64, 116, 206, 0.12);
+  --day-top: transparent;
+}
+:root[data-theme='light'] .hero {
+  --day: rgba(148, 189, 250, 0.56);
+  --day-2: rgba(182, 210, 250, 0.26);
+  --day-top: #ffffff;
+}
+
+/* The words */
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  width: calc(408 * var(--u));
+}
+.hero h1 {
+  font-size: calc(79 * var(--u));
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+.hero h1 em {
+  display: block;
+}
+/* Each line rises from behind its own edge; the padding keeps the tails of y and k in view. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  margin: -0.06em -0.08em -0.17em;
+  padding: 0.06em 0.08em 0.17em;
+  white-space: nowrap;
+}
+.hero-line > span {
+  display: inline-block;
+}
+.hero .hero-copy p.lead {
+  max-width: 23em;
+  margin-top: calc(26 * var(--u));
+  font-size: max(16px, calc(18 * var(--u)));
+  line-height: 1.5;
+  text-wrap: balance;
+}
+/* One under the other, as wide as each other */
+.hero .actions {
+  display: grid;
+  gap: 10px;
+  width: max-content;
+  margin-top: calc(30 * var(--u));
+}
+/* On a big screen the buttons grow with the words. */
+.hero .actions .button {
+  padding: 0.94em 1.63em;
+  font-size: max(16px, calc(16 * var(--u)));
+}
+
+/* The call: as wide as the page lets it be, and taller where the window is taller */
+.hero-stage {
+  --tall: max(400px, min(80cqw, var(--room)));
+  position: relative;
+  isolation: isolate;
+  justify-self: end;
+  width: 100%;
+  min-width: 0;
+  max-width: max(740px, var(--room) * 1.86);
+  container-type: inline-size;
+}
+.hero-stage > svg {
+  display: none;
+}
+.hero .hero-zoom {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: var(--tall);
+  opacity: 1;
+  transform: none;
+  box-shadow:
+    0 2px 5px rgba(22, 48, 104, 0.14),
+    0 24px 48px -18px rgba(22, 52, 118, 0.34),
+    0 56px 100px -44px rgba(22, 56, 130, 0.42);
+}
+.hero-view > :is(img, video) {
+  object-position: 72% 0;
+}
+.hero .hero-safe {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  stroke: none;
+  fill: #2fbf5b;
+}
+.hero-safe .tick {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.2;
+}
+.call-view .hero-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 7px;
+}
+.hero .hero-name svg {
+  width: 15px;
+  height: 15px;
+  fill: #4ade8c;
+  stroke: #4ade8c;
+}
+.hero-tiles {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  gap: 8px;
+  width: min(19.5cqw, var(--tall) * 0.27);
+}
+.hero-tile {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #0b0d11;
+}
+.hero-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: inherit;
+}
+.hero-tile span.hero-who {
+  bottom: 5px;
+  left: 5px;
+  display: block;
+  padding: 4px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+/* The app's own window. Its upper edge stays where it is and it opens downwards for the answer, so
+   that the question does not move while it is read. --full is its height with an answer in it, in
+   pixels of the app. */
+.hero-aced {
+  --a: calc(0.95 * var(--u));
+  --full: 254;
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--tall) - 68px - 18 * var(--u) - var(--full) * var(--a));
+  right: max(-26 * var(--u), -0.5 * var(--side));
+  width: calc(560 * var(--a));
+}
+.hero-aced .ov-body {
+  position: relative;
+  min-height: calc(46 * var(--a));
+}
+/* The turns share one place. */
+.hero-turns {
+  display: grid;
+}
+.hero-turn {
+  grid-area: 1 / 1;
+}
+.hero-turn:not(.is-on) {
+  visibility: hidden;
+}
+.hero-answer {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.hero-answer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.hero-answer p:last-child {
+  padding-bottom: calc(8 * var(--a));
+}
+.hero:is([data-phase='write'], [data-phase='say']) .is-on .hero-answer,
+html:not(.js) .is-on .hero-answer {
+  grid-template-rows: 1fr;
+}
+/* Two grey lines while ACED writes, where the first line will stand */
+.hero-answer .ov-writing {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+}
+.hero[data-phase='write'] .is-on .ov-writing {
+  opacity: 1;
+}
+/* Before the first question, as in the app */
+.hero-aced .ov-wait {
+  position: absolute;
+  opacity: 0;
+}
+.js .hero[data-phase='wait'] .ov-wait {
+  opacity: 1;
+}
+.js .hero[data-phase='wait'] .hero-turns {
+  visibility: hidden;
+}
+.word,
+.js .hero-answer :is(.ov-say, .ov-pt)::before {
+  opacity: 0;
+}
+.hero-turn .ov-q .word.is-in,
+.hero[data-phase='say'] .is-on .word,
+.hero[data-phase='say'] .is-on .hero-answer :is(.ov-say, .ov-pt)::before {
+  opacity: 1;
+}
+
+/* Which question, and pause */
+.hero-controls {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-controls[hidden] {
+  display: flex;
+  visibility: hidden;
+}
+.hero-steps {
+  display: flex;
+}
+.hero-steps button {
+  width: 42px;
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero-steps i {
+  display: block;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--line-2);
+}
+.hero-steps i::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+
+/* The bar keeps its final size. Only the three groups move off their opening marks. */
+.nav-marker {
+  position: absolute;
+  top: 0;
+  height: 40px;
+  width: 1px;
+  pointer-events: none;
+}
+.nav-home {
+  --edge: max(6px, (100vw - 1216px) / 2);
+  --left: calc(var(--edge) + 18px);
+  --right: calc(var(--edge) + 10px);
+  transition:
+    background-color 0.35s,
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.nav-home > * {
+  transition: transform 0.6s var(--ease);
+}
+.js .nav-home:not(.is-afloat) {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+.js .nav-home:not(.is-afloat) .logo {
+  transform: translateX(calc(var(--gutter) - var(--left)));
+}
+.js .nav-home:not(.is-afloat) .nav-links {
+  transform: translateX(calc((var(--gutter) - var(--side) - 8px) / 2));
+}
+.js .nav-home:not(.is-afloat) .nav-actions {
+  transform: translateX(calc(var(--right) - var(--side)));
+}
+@media (max-width: 640px) {
+  .nav-home {
+    --left: 16px;
+    --right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-view video {
+    transition: opacity 0.2s linear;
+  }
+  /* The second half of the sentence gets its full colour when the first answer arrives. */
+  .hero h1 em {
+    transition: color 1.1s ease;
+  }
+  .js .hero:not(.is-told) h1 em {
+    color: color-mix(in srgb, var(--accent) 46%, var(--ink));
+  }
+  .hero-aced .ov-wait {
+    transition: opacity 0.14s ease;
+  }
+  .hero-answer {
+    transition: grid-template-rows 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .hero-turn .ov-q .word.is-in {
+    transition: opacity 0.26s ease;
+  }
+  .hero-answer .ov-writing {
+    transition: opacity 0.16s ease;
+  }
+  /* Each word comes in where it stays, 34 ms after the one before it. */
+  .hero[data-phase='say'] .is-on .hero-answer .word,
+  .hero[data-phase='say'] .is-on .hero-answer :is(.ov-say, .ov-pt)::before {
+    transition: opacity 0.24s ease calc(var(--i, 0) * 34ms);
+  }
+  .js .hero[data-phase='say'] .hero-aced::after {
+    animation: ov-lit 1.4s ease-out;
+  }
+
+  /* The first second: the words rise, the call comes up beside them, ACED opens over it. */
+  .hero-line > span {
+    animation: hero-rise 1s var(--ease) 0.05s both;
+  }
+  .hero h1 em .hero-line:nth-child(1) > span {
+    animation-delay: 0.13s;
+  }
+  .hero h1 em .hero-line:nth-child(2) > span {
+    animation-delay: 0.21s;
+  }
+  .hero :is(.lead, .actions) {
+    animation: hero-in 0.9s var(--ease) 0.4s both;
+  }
+  .hero .actions {
+    animation-delay: 0.48s;
+  }
+  .hero .hero-zoom {
+    animation: hero-call 0.78s var(--ease) both;
+  }
+  .hero-aced {
+    animation: hero-aced 0.8s var(--ease) 0.62s both;
+  }
+  .hero-controls {
+    animation: hero-in 0.8s ease 1s both;
+  }
+  @keyframes hero-rise {
+    from {
+      transform: translateY(108%);
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes hero-call {
+    from {
+      transform: translateY(44px) scale(0.975);
+    }
+  }
+  @keyframes hero-aced {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.965);
+    }
+  }
+}
+
+/* A narrow page: the words first, in two lines, then the call as wide as the page */
+@media (max-width: 1000px) {
+  .hero {
+    --u: 1px;
+    --room: 74vw;
+    display: block;
+    min-height: 0;
+    padding: 124px 24px 52px;
+  }
+  .hero-copy {
+    width: auto;
+  }
+  .hero h1 {
+    font-size: 9.4vw;
+  }
+  .hero h1 em .hero-line {
+    display: inline-block;
+    vertical-align: top;
+  }
+  .hero .hero-copy p.lead {
+    max-width: 34em;
+    margin-top: 20px;
+    font-size: 17px;
+  }
+  .hero .actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 26px;
+    width: auto;
+  }
+  .hero-stage {
+    max-width: none;
+    margin-top: 40px;
+  }
+  .hero-aced {
+    right: -10px;
+  }
+  /* What the calls further down leave out in a narrow window stays here. */
+  .hero .hero-view :is(img, video) {
+    height: 100%;
+  }
+  .hero .hero-zoom .call-bar {
+    grid-template-columns: 1fr auto 1fr;
+    justify-content: stretch;
+  }
+  .hero .hero-zoom .call-bar > div:nth-child(n) {
+    display: flex;
+  }
+  .hero .hero-zoom .call-bar .call-key:nth-child(n) {
+    display: inline-flex;
+  }
+}
+/* A phone: the call comes before the buttons, as a taller picture with only you in the corner, and
+   ACED lies over its lower part. */
+@media (max-width: 560px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 108px 14px 44px;
+  }
+  .hero-copy {
+    display: contents;
+  }
+  .hero :is(h1, .lead, .actions) {
+    margin-inline: 6px;
+  }
+  .hero h1 {
+    font-size: 14vw;
+  }
+  .hero .actions {
+    display: grid;
+    order: 1;
+    margin-top: 58px;
+  }
+  .hero h1 em .hero-line {
+    display: block;
+  }
+  .hero-stage {
+    --tall: calc(118vw + 60px);
+    margin-top: 28px;
+  }
+  .hero .hero-zoom {
+    grid-template-rows: 36px minmax(0, 1fr) 64px;
+  }
+  .hero-view > :is(img, video) {
+    object-position: 46.5% 0;
+  }
+  .hero-tiles {
+    top: 10px;
+    right: 10px;
+    width: 27cqw;
+  }
+  .hero-tile:first-child,
+  .hero-zoom .hero-name {
+    display: none;
+  }
+  .hero-aced {
+    --a: 0.92px;
+    --full: 222;
+    top: calc(var(--tall) - 64px - 10px - var(--full) * var(--a));
+    right: 10px;
+    left: 10px;
+    width: auto;
+  }
+  /* The first line is what matters here. */
+  .hero-aced :is(.ov-pt, .ov-main kbd) {
+    display: none;
+  }
+}
+/* Zoom keeps fewer keys where there is less room. */
+@container (max-width: 660px) {
+  .hero-zoom .call-key {
+    min-width: 62px;
+  }
+}
+@container (max-width: 560px) {
+  .hero-zoom .call-bar {
+    padding: 0 6px;
+  }
+  .hero .hero-zoom .call-bar > div:nth-child(2) > .call-key:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* Zoom's keys with an arrow, and how many people are in the call */
+.call-zoom .call-key {
+  position: relative;
+}
+.call-zoom .is-pair svg:last-child {
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+.call-zoom .call-key b {
+  position: absolute;
+  top: 8px;
+  left: calc(50% + 14px);
+  font-size: 11px;
+  font-weight: 600;
+}
+.call-zoom .call-key:has(b) {
+  min-width: 92px;
+}
+.call-zoom .call-key:has(b) svg:last-child {
+  right: 12px;
+}
+
+/* ---------- Your resume has the answer ---------- */
+/* Read from the left: somebody asks, one line of the resume is marked, and that line becomes the
+   words in the ACED window. --page is how wide the resume is; everything on it follows. */
+.story {
+  --page: min(660px, 100vw - 530px);
+  --gap: 48px;
+  --lap: 34px;
+  --mark: #bfd9ff;
+  --mark-2: #86b5fb;
+  --sheet: #f3f6fb;
+  --clear: rgba(243, 246, 251, 0);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--field);
+}
+:root[data-theme='light'] .story {
+  --sheet: #ffffff;
+  --clear: rgba(255, 255, 255, 0);
+}
+.story-wrap {
+  --label: 38px;
+  position: relative;
+  padding-right: calc(var(--page) + var(--gap));
+}
+.story .section-head {
+  margin-bottom: 38px;
+}
+.story h2 em {
+  display: block;
+}
+.story-panel p {
+  margin: 0;
+}
+
+/* Who asks, and what. Everybody has the same place, and so has every question and every answer, so
+   that nothing moves around them. */
+.story-asked {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 16px;
+}
+.story-faces {
+  grid-row: 1 / 3;
+}
+:is(.story-faces, .story-roles, .story-asks, .story-says, .story-files) {
+  display: grid;
+  min-width: 0;
+}
+:is(.story-face, .story-role, .story-ask, .story-say, .story-file) {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+:is(.story-face, .story-role, .story-ask, .story-say, .story-file):not(.is-on) {
+  visibility: hidden;
+}
+.story-faces {
+  position: relative;
+  align-self: start;
+}
+.story-face {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* The ring of the person who is speaking, as in a call. */
+.story-faces::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+.story-role {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 20px;
+}
+.story-ask {
+  max-width: 380px;
+  padding-top: 2px;
+  font-size: 26px;
+  font-weight: 560;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* The app's own window. It reaches over the edge of the resume. */
+.story-aced {
+  --a: 1.06px;
+  --ov-tint: 0.94;
+  position: relative;
+  z-index: 2;
+  margin: 22px calc(-1 * (var(--gap) + var(--lap))) 0 0;
+}
+.story-aced .ov-body {
+  position: relative;
+}
+.story-say {
+  padding-bottom: calc(8 * var(--a));
+}
+/* Until the answer is there, the window does what the app does. */
+.story-aced :is(.ov-wait, .ov-writing) {
+  position: absolute;
+  right: calc(16 * var(--a));
+  left: calc(16 * var(--a));
+  opacity: 0;
+}
+.story-aced .ov-writing {
+  top: calc(30 * var(--a));
+}
+.story .word {
+  opacity: 1;
+}
+
+/* Whose resume: each tab's line fills while its questions are asked. */
+.story-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 26px;
+}
+.story-tabs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+html:not(.js) .story-foot {
+  display: none;
+}
+.story-tabs button,
+.apps-tabs button {
+  position: relative;
+  padding: 14px 0 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 14.5px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+:is(.story-tabs, .apps-tabs) button:hover,
+:is(.story-tabs, .apps-tabs) button[aria-selected='true'] {
+  color: var(--text);
+}
+:is(.story-tabs, .apps-tabs) i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--line-2);
+}
+:is(.story-tabs, .apps-tabs) i::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.round-pause {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.round-pause[hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Its place is kept until the script shows it, so that no row grows and moves what is below. */
+  .js :is(.apps-row, .mac-row-steps) .round-pause[hidden] {
+    display: grid;
+    visibility: hidden;
+  }
+}
+.round-pause:hover {
+  color: var(--text);
+  background: var(--glass-2);
+}
+.round-pause svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.round-pause .icon-play,
+.is-held .round-pause .icon-pause {
+  display: none;
+}
+.is-held .round-pause .icon-play {
+  display: block;
+}
+
+/* The resume: a sheet of A4 with the type sizes, margins and tight lines of a real one. */
+.story-files {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--page);
+  height: var(--label);
+}
+.story-file {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 24px;
+}
+.story-file svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.story-file span {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+}
+.story-desk {
+  position: absolute;
+  top: var(--label);
+  right: 0;
+  width: var(--page);
+}
+.cv {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--page);
+  min-height: calc(var(--page) * 1.414);
+  padding: calc(var(--page) * 0.07) calc(var(--page) * 0.085);
+  background: var(--sheet);
+  color: #15181e;
+  letter-spacing: 0;
+  -webkit-font-smoothing: auto;
+  box-shadow:
+    0 0 0 1px rgba(16, 32, 62, 0.07),
+    0 2px 4px rgba(16, 32, 62, 0.07),
+    0 18px 36px -14px rgba(16, 32, 62, 0.26);
+  transform: translateY(var(--y, 0px));
+}
+.cv:not(.is-on) {
+  visibility: hidden;
+}
+.cv u {
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+.cv ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv li {
+  position: relative;
+  padding-left: 1.3em;
+}
+.cv li::before {
+  content: '•';
+  position: absolute;
+  left: 0.42em;
+  font-family: 'Times New Roman', Times, serif;
+}
+.cv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+}
+.cv-row span:last-child {
+  flex: none;
+}
+.cv-contact span {
+  display: inline-block;
+}
+.cv-contact span + span::before {
+  content: '|';
+  margin: 0 0.5em;
+}
+
+/* Its lines fade out where the page is cut off. */
+.story-wrap::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -92px;
+  width: var(--page);
+  height: 76px;
+  background: linear-gradient(to bottom, var(--clear), var(--sheet) 80%);
+  pointer-events: none;
+}
+
+/* The marker: one stroke along the line, and a second one over the words that count. */
+.cv-mark,
+.cv-mark b {
+  background-repeat: no-repeat;
+  background-position: 0 50%;
+  background-size: 0 90%;
+  border-radius: 0.5em 0.25em 0.45em 0.3em;
+}
+.cv-mark {
+  margin: 0 -0.22em;
+  padding: 0.1em 0.22em;
+  background-image: linear-gradient(var(--mark), var(--mark));
+}
+.cv-mark b {
+  padding: 0.1em 0;
+  background-image: linear-gradient(var(--mark-2), var(--mark-2));
+  font-weight: inherit;
+}
+.is-read :is(.cv-mark, .cv-mark b) {
+  background-size: 100% 90%;
+}
+
+/* A backend engineer's, set in LaTeX. */
+.cv-latex {
+  font-family: 'ACED Paper', 'Latin Modern Roman', 'Times New Roman', Times, serif;
+  font-size: calc(var(--page) * 0.0176);
+  line-height: 1.26;
+}
+.cv-latex .cv-name {
+  font-size: 2.3em;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+.cv-latex .cv-contact {
+  margin-top: 0.35em;
+  text-align: center;
+}
+.cv-latex .cv-part {
+  margin-top: 0.85em;
+}
+.cv-latex .cv-head {
+  margin-bottom: 0.3em;
+  border-bottom: 0.07em solid;
+  font-size: 1.22em;
+  font-variant: small-caps;
+}
+.cv-latex .cv-item {
+  padding-left: 0.9em;
+}
+.cv-latex .cv-item + .cv-item {
+  margin-top: 0.45em;
+}
+.cv-latex .cv-text {
+  padding-left: 0.9em;
+}
+.cv-latex .cv-row:not(.is-under) span:first-child {
+  font-weight: 700;
+}
+.cv-latex .is-under,
+.cv-latex .cv-row u {
+  font-style: italic;
+  font-weight: 400;
+  text-decoration: none;
+}
+.cv-latex li {
+  margin-top: 0.16em;
+}
+
+/* A researcher's, the way banks and funds ask for it. */
+.cv-times {
+  font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
+  font-size: calc(var(--page) * 0.0188);
+  line-height: 1.22;
+}
+.cv-times .cv-name {
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+.cv-times .cv-contact {
+  text-align: center;
+}
+.cv-times .cv-contact span + span::before {
+  content: '•';
+}
+.cv-times .cv-part {
+  margin-top: 1.05em;
+}
+.cv-times .cv-head {
+  margin-bottom: 0.35em;
+  border-bottom: 1px solid;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.cv-times .cv-item + .cv-item {
+  margin-top: 0.75em;
+}
+.cv-times .cv-row:not(.is-under) {
+  font-weight: 700;
+}
+.cv-times .is-under {
+  font-style: italic;
+}
+.cv-times li {
+  margin-top: 0.12em;
+}
+
+/* A designer's: one typeface, two columns. */
+.cv-swiss {
+  --side: 7.6em;
+  font-family: var(--sans);
+  font-size: calc(var(--page) * 0.0168);
+  line-height: 1.42;
+}
+.cv-swiss .cv-name {
+  font-size: 2.7em;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+.cv-swiss .cv-title {
+  margin-top: 0.3em;
+  font-size: 1.15em;
+}
+.cv-swiss .cv-contact {
+  margin-top: 0.15em;
+  color: #4d5561;
+}
+.cv-swiss .cv-contact span + span::before {
+  content: '';
+  margin: 0 0.9em 0 0;
+}
+.cv-swiss .cv-part {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  margin-top: 1.5em;
+}
+.cv-swiss .cv-name ~ .cv-part:nth-of-type(1) {
+  margin-top: 2.4em;
+}
+.cv-swiss .cv-head {
+  font-weight: 600;
+}
+.cv-swiss .cv-item + .cv-item {
+  margin-top: 1.1em;
+}
+.cv-swiss .cv-row:not(.is-under) span:first-child {
+  font-weight: 600;
+}
+.cv-swiss .cv-row span:last-child {
+  color: #4d5561;
+}
+.cv-swiss .is-under {
+  color: #4d5561;
+}
+.cv-swiss ul {
+  margin-top: 0.3em;
+}
+.cv-swiss li {
+  padding-left: 0.95em;
+}
+.cv-swiss li::before {
+  content: '–';
+  left: 0;
+  font-family: inherit;
+}
+.cv-swiss li + li {
+  margin-top: 0.22em;
+}
+
+/* A lawyer's, typed in Word. */
+.cv-formal {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: calc(var(--page) * 0.0176);
+  line-height: 1.36;
+}
+.cv-formal .cv-name {
+  font-size: 1.75em;
+  letter-spacing: 0.09em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+}
+.cv-formal .cv-contact {
+  margin-top: 0.3em;
+  padding-bottom: 0.75em;
+  border-bottom: 3px double;
+  text-align: center;
+}
+.cv-formal .cv-part {
+  margin-top: 1.2em;
+}
+.cv-formal .cv-head {
+  margin-bottom: 0.3em;
+  font-size: 0.95em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cv-formal .cv-text {
+  text-align: justify;
+}
+.cv-formal .cv-item + .cv-item {
+  margin-top: 0.8em;
+}
+.cv-formal .cv-row:not(.is-under) span:first-child {
+  font-weight: 700;
+}
+.cv-formal .is-under {
+  font-style: italic;
+}
+.cv-formal li {
+  margin-top: 0.14em;
+}
+
+/* The copy of the marked line: it lifts off the page, large enough to read, and goes into the window. */
+.story-slip {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  padding: 0.55em 0.8em 0.6em;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #15181e;
+  letter-spacing: 0;
+  box-shadow:
+    0 0 0 1px rgba(16, 32, 62, 0.08),
+    0 16px 32px -10px rgba(16, 32, 62, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.story-slip .cv-mark,
+.story-slip .cv-mark b {
+  background-size: 100% 90%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cv {
+    transition:
+      transform 0.7s var(--ease),
+      opacity 0.45s ease;
+  }
+  /* The last person's page fades before the next one comes up. */
+  .cv:not(.is-on) {
+    opacity: 0;
+    transform: translateY(calc(var(--y, 0px) + 36px));
+    transition:
+      opacity 0.26s ease,
+      transform 0s 0.3s,
+      visibility 0s 0.3s;
+  }
+  .is-read .cv-mark {
+    transition: background-size 0.62s cubic-bezier(0.45, 0.05, 0.4, 1);
+  }
+  .is-read .cv-mark b {
+    transition: background-size 0.26s ease-out 0.5s;
+  }
+  .story-faces::after {
+    transition: opacity 0.3s ease;
+  }
+  .story[data-phase='ask'] .story-faces::after {
+    opacity: 1;
+  }
+  .story-aced :is(.ov-wait, .ov-writing) {
+    transition: opacity 0.16s ease;
+  }
+  .story[data-phase='wait'] .ov-wait,
+  .story[data-phase='find'] .ov-writing {
+    opacity: 1;
+  }
+  .story[data-phase='wait'] :is(.story-ask .word, .story-face, .story-role) {
+    opacity: 0;
+  }
+  .story-ask:not(.is-on) .word,
+  .story-say:not(.is-on) .ov-q .word,
+  .story[data-phase='wait'] .ov-q .word {
+    opacity: 0;
+  }
+  .story-face.is-on,
+  .story-role.is-on {
+    transition: opacity 0.35s ease;
+  }
+  .story-ask.is-on .word,
+  .story-say.is-on .ov-q .word {
+    transition: opacity 0.2s ease calc(120ms + var(--i) * 45ms);
+  }
+  /* Each word of the answer comes in where it stays. */
+  .story[data-phase]:not([data-phase='say']) :is(.ov-say, .ov-pt) .word,
+  .story[data-phase]:not([data-phase='say']) :is(.ov-say, .ov-pt)::before {
+    opacity: 0;
+  }
+  .story[data-phase='say'] .is-on :is(.ov-say, .ov-pt) .word,
+  .story[data-phase='say'] .is-on :is(.ov-say, .ov-pt)::before {
+    transition: opacity 0.24s ease calc(var(--i, 0) * 34ms);
+  }
+  .story[data-phase='say'] .story-aced::after {
+    animation: ov-lit 1.4s ease-out;
+  }
+}
+
+/* One column: the question, a close look at the line, and the window over the lower edge of it. */
+@media (max-width: 1100px) {
+  .story {
+    --page: min(720px, 100vw - 48px);
+    --high: 430px;
+    --under: 30px;
+  }
+  .story-wrap {
+    max-width: 720px;
+    padding-right: 0;
+  }
+  .story-wrap::after {
+    content: none;
+  }
+  .story h2 em {
+    display: inline;
+  }
+  .story-ask {
+    max-width: none;
+  }
+  .story-files {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 28px;
+  }
+  .story-desk {
+    position: relative;
+    top: 0;
+    width: auto;
+    height: var(--high);
+    margin-top: 12px;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .story-desk::before,
+  .story-desk::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .story-desk::before {
+    top: 0;
+    height: 26px;
+    background: linear-gradient(to top, var(--clear), var(--sheet) 80%);
+  }
+  .story-desk::after {
+    bottom: 0;
+    height: calc(var(--under) + 46px);
+    background: linear-gradient(to bottom, var(--clear), var(--sheet) 46px);
+  }
+  .story-aced {
+    width: min(calc(560 * var(--a)), 100% - 40px);
+    margin: calc(-1 * var(--under)) auto 0;
+  }
+}
+/* The page is read here, not looked at: its lines wrap at a size the eye can follow. */
+@media (max-width: 700px) {
+  .story :is(.cv, .story-slip) {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 560px) {
+  .story {
+    --page: calc(100vw - 32px);
+    --high: 340px;
+  }
+  .story h2 em {
+    display: block;
+  }
+  .story .section-head {
+    margin-bottom: 30px;
+  }
+  .story-ask {
+    font-size: 20.5px;
+  }
+  .story-files {
+    margin-top: 24px;
+  }
+  .story .cv {
+    padding: 26px 18px;
+  }
+  .story .cv-contact {
+    font-size: 0.88em;
+  }
+  .cv-row {
+    gap: 0.8em;
+  }
+  .cv-swiss .cv-part {
+    display: block;
+  }
+  .cv-swiss .cv-head {
+    margin-bottom: 0.4em;
+  }
+  .story-aced .ov-main kbd {
+    display: none;
+  }
+  .story-aced {
+    --a: 0.94px;
+    width: calc(100% - 16px);
+  }
+  .story-tabs {
+    gap: 10px;
+  }
+}
+
+/* ---------- Works with your meeting app: the calls change, the ACED window stays ---------- */
+.apps {
+  --gap: 32px;
+  --high: clamp(540px, 100vh - 214px, 690px);
+}
+.apps-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 336px);
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.apps h2 em {
+  display: block;
+}
+.apps-facts {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line-2);
+  list-style: none;
+}
+.apps-facts li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line-2);
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 24px;
+  letter-spacing: -0.012em;
+}
+.apps-facts li:last-child {
+  border-bottom: 0;
+  padding-bottom: 6px;
+}
+.apps-facts b {
+  color: var(--text);
+  font-weight: 550;
+}
+
+/* A line of calls: --at says how many places from the middle each one is. */
+.apps-stage {
+  position: relative;
+  height: var(--high);
+  overflow: hidden;
+  overflow: clip;
+}
+.call {
+  --shell: #131314;
+  --key: rgba(255, 255, 255, 0.12);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 38px minmax(0, 1fr) var(--bar, 68px);
+  /* On a low screen it is narrower too, so that the face stays above the ACED window. */
+  width: min(1180px, 100% - 48px, var(--high) * 1.85);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--shell);
+  color: #f1f3f6;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.4;
+  transform: translateX(calc(var(--at, 0) * (100% + var(--gap))));
+}
+.call:nth-child(2) {
+  --at: 1;
+}
+.call:nth-child(3) {
+  --at: 2;
+}
+.call:nth-child(4) {
+  --at: 3;
+}
+.call:nth-child(5) {
+  --at: -2;
+}
+.call:nth-child(6) {
+  --at: -1;
+}
+html:not(.js) .call:not(.is-on) {
+  display: none;
+}
+.call.is-on {
+  opacity: 1;
+}
+.call::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.call svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.call-top {
+  display: flex;
+  grid-row: 1;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px 0 12px;
+  color: rgba(241, 243, 246, 0.86);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.call-top img {
+  border-radius: 4.5px;
+}
+/* Smallest, larger, close */
+.call-top i {
+  width: 10px;
+  height: 10px;
+  margin-left: 18px;
+  color: rgba(241, 243, 246, 0.62);
+}
+.call-top i:nth-of-type(1) {
+  height: 1px;
+  margin-left: auto;
+  background: currentColor;
+}
+.call-top i:nth-of-type(2) {
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.call-top i:nth-of-type(3) {
+  display: grid;
+  place-items: center;
+}
+.call-top i svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: -4px;
+  stroke-width: 1.4;
+}
+.call-view {
+  position: relative;
+  grid-row: 2;
+  overflow: hidden;
+  background: #0b0d11;
+}
+.call-view :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--face, 50%);
+}
+.call-view video {
+  opacity: 0;
+}
+.call-view video.is-rolling {
+  opacity: 1;
+}
+.call-view span {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: rgba(12, 14, 18, 0.66);
+  font-weight: 500;
+}
+/* On a narrow page the ACED window lies over it. */
+@media (max-width: 900px) {
+  .call-view span {
+    display: none;
+  }
+}
+.call-bar {
+  display: grid;
+  grid-row: 3;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+}
+.call-bar > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.call-bar > div:first-child {
+  justify-content: flex-start;
+}
+.call-bar > div:last-child {
+  justify-content: flex-end;
+}
+.call-key {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 21px;
+}
+.call-key small {
+  font: 500 12px/1 var(--sans);
+}
+.call-time {
+  padding-left: 6px;
+  font-size: 14.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Google Meet: round keys on black, a red pill */
+.call-meet {
+  --bar: 74px;
+  --face: 36%;
+}
+.call-meet .call-view {
+  margin: 0 14px;
+  border-radius: 14px;
+}
+.call-meet .call-bar > div:nth-child(2) .call-key {
+  background: #333639;
+}
+.call-meet .call-bar .call-key svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+.call-meet .is-pair {
+  flex-direction: row-reverse;
+  gap: 2px;
+  padding: 0 10px 0 6px;
+}
+.call-meet .is-pair svg:last-child {
+  width: 18px;
+}
+.call-meet .call-bar .is-end {
+  width: 62px;
+  background: #dc362e;
+}
+
+/* Zoom: named keys on black, a green Share and a red End */
+.call-zoom {
+  --shell: #17181b;
+}
+.call-zoom .call-key {
+  flex-direction: column;
+  gap: 7px;
+  min-width: 74px;
+  height: 52px;
+  border-radius: 10px;
+}
+.call-zoom .call-key small {
+  color: rgba(241, 243, 246, 0.84);
+  font-size: 11.5px;
+}
+.call-zoom .call-bar > div {
+  gap: 2px;
+}
+.call-zoom .call-key svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+.call-zoom .is-share svg {
+  color: #33c759;
+}
+.call-zoom .is-end svg {
+  width: 26px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 7px;
+  background: #e02828;
+  stroke-width: 2.4;
+}
+
+/* Teams: the keys are at the top */
+.call-teams {
+  --shell: #1f1f1f;
+  --face: 90%;
+  grid-template-rows: 38px 58px minmax(0, 1fr);
+}
+.call-teams .call-bar {
+  grid-row: 2;
+  padding: 0 12px;
+}
+.call-teams .call-view {
+  grid-row: 3;
+  margin: 0 8px 8px;
+  border-radius: 8px;
+}
+.call-teams .call-key {
+  flex-direction: column;
+  gap: 6px;
+  min-width: 56px;
+  height: 46px;
+  border-radius: 6px;
+}
+.call-teams .call-key small {
+  color: rgba(241, 243, 246, 0.8);
+  font-size: 11px;
+}
+.call-teams .call-key svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.5;
+}
+.call-teams .call-bar > div {
+  gap: 0;
+}
+.call-teams .call-bar div > i {
+  width: 1px;
+  height: 30px;
+  margin: 0 8px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.call-teams .call-bar .is-end {
+  flex-direction: row;
+  gap: 8px;
+  height: 34px;
+  margin: 0 4px 0 10px;
+  padding: 0 14px 0 12px;
+  background: #c4314b;
+}
+.call-teams .is-end small {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Slack: square keys on aubergine, Leave in words */
+.call-slack {
+  --shell: #350d36;
+  --face: 80%;
+}
+.call-slack .call-view {
+  margin: 0 12px;
+  border-radius: 12px;
+}
+.call-slack .call-key {
+  height: 40px;
+  min-width: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.13);
+}
+.call-slack .call-key svg {
+  width: 20px;
+  height: 20px;
+}
+.call-slack .call-bar .is-end {
+  padding: 0 16px;
+  background: #e01e5a;
+}
+.call-slack .is-end small {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+/* Webex: outlined pills with words, a round red key */
+.call-webex {
+  --shell: #101113;
+}
+.call-webex .call-view {
+  margin: 0 8px;
+  border-radius: 10px;
+}
+.call-webex .call-key {
+  gap: 8px;
+  height: 38px;
+  min-width: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.call-webex .call-key:has(small) {
+  padding: 0 14px 0 12px;
+}
+.call-webex .call-key.is-pair {
+  padding-right: 8px;
+}
+.call-webex .call-key small {
+  font-size: 13.5px;
+}
+.call-webex .call-key svg {
+  width: 19px;
+  height: 19px;
+}
+.call-webex .is-pair svg:last-child {
+  width: 16px;
+}
+.call-webex .call-bar .is-end {
+  border-color: transparent;
+  background: #db1f2f;
+}
+.call-webex .is-end svg {
+  stroke-width: 2.2;
+}
+
+/* Discord: keys in groups, a red pill */
+.call-discord {
+  --shell: #121214;
+  --bar: 76px;
+}
+.call-discord .call-view {
+  margin: 0 12px;
+  border-radius: 12px;
+}
+.call-set {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 15px;
+  background: #26272c;
+}
+.call-discord .call-key {
+  border-radius: 12px;
+}
+.call-discord .call-key svg {
+  fill: currentColor;
+  stroke-width: 1.5;
+}
+.call-discord .is-pair {
+  padding: 0 6px 0 11px;
+}
+.call-discord .is-pair svg:last-child {
+  width: 16px;
+}
+.call-discord .call-bar .is-end {
+  width: 62px;
+  height: 48px;
+  border-radius: 15px;
+  background: #da373c;
+}
+
+/* The app's own window, in its own glass */
+.apps-aced {
+  --a: 1.06px;
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 88px;
+  left: 0;
+  width: min(calc(560 * var(--a)), 100% - 72px);
+  margin-inline: auto;
+}
+/* Teams has its buttons at the top and the face lower, so the window goes down there. */
+.apps:has(.call-teams.is-on) .apps-aced {
+  translate: 0 48px;
+}
+.apps-aced .ov-body {
+  position: relative;
+}
+.apps-asks,
+.apps-says {
+  display: grid;
+}
+:is(.apps-ask, .apps-say) {
+  grid-area: 1 / 1;
+}
+:is(.apps-ask, .apps-say):not(.is-on) {
+  visibility: hidden;
+}
+.apps-say {
+  padding-bottom: calc(8 * var(--a));
+}
+.apps-aced .ov-writing {
+  position: absolute;
+  right: calc(16 * var(--a));
+  left: calc(16 * var(--a));
+  opacity: 0;
+}
+.apps[data-phase='write'] .ov-writing {
+  opacity: 1;
+}
+.js .apps-say :is(.ov-say, .ov-pt)::before {
+  opacity: 0;
+}
+.apps-ask .word.is-in,
+.apps[data-phase='say'] .apps-say.is-on .word,
+.apps[data-phase='say'] .apps-say.is-on :is(.ov-say, .ov-pt)::before {
+  opacity: 1;
+}
+
+/* Which app, and pause */
+.apps-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.apps-tabs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+.apps-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0 0;
+  font-size: 16px;
+}
+.apps-tabs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.apps-row .round-pause {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-moving .call {
+    transition:
+      transform 1s cubic-bezier(0.62, 0, 0.14, 1),
+      opacity 0.8s ease 0.1s;
+  }
+  .apps-aced {
+    transition: translate 1s cubic-bezier(0.62, 0, 0.14, 1);
+  }
+  .call-view video {
+    transition: opacity 0.2s linear;
+  }
+  .apps-ask .word.is-in {
+    transition: opacity 0.24s ease;
+  }
+  .apps-aced .ov-writing {
+    transition: opacity 0.16s ease;
+  }
+  .apps[data-phase='say'] .apps-say.is-on .word,
+  .apps[data-phase='say'] .apps-say.is-on :is(.ov-say, .ov-pt)::before {
+    transition: opacity 0.24s ease calc(var(--i, 0) * 34ms);
+  }
+  .apps[data-phase='say'] .apps-aced::after {
+    animation: ov-lit 1.4s ease-out;
+  }
+}
+/* A low screen: only the line to say */
+@media (max-height: 760px) and (min-width: 761px) {
+  .apps-aced .ov-pt {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .apps-head {
+    gap: 32px;
+  }
+  .call-zoom .call-key {
+    min-width: 62px;
+  }
+  .call-teams .call-key {
+    min-width: 48px;
+  }
+  .apps-tabs button {
+    gap: 10px;
+    font-size: 15px;
+  }
+  .apps-tabs img {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+}
+/* The middle keys are enough for a call this narrow. */
+@media (max-width: 900px) {
+  .apps {
+    --gap: 16px;
+  }
+  .call-bar > div:first-child,
+  .call-bar > div:last-child:not(:has(.is-end)) {
+    display: none;
+  }
+  .call-bar {
+    grid-template-columns: auto;
+    grid-auto-flow: column;
+    justify-content: center;
+  }
+  .call-teams .call-bar .call-key:nth-child(-n + 5),
+  .call-teams .call-bar div > i {
+    display: none;
+  }
+  .apps-tabs button {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 760px) {
+  .apps {
+    --high: 500px;
+  }
+  .apps-head {
+    display: block;
+    margin-bottom: 28px;
+  }
+  .apps h2 em {
+    display: inline;
+  }
+  .apps-facts {
+    margin-top: 24px;
+  }
+  .call {
+    width: calc(100% - 32px);
+  }
+  .call-view {
+    --face: 50%;
+  }
+  .call-view :is(img, video) {
+    height: 74%;
+  }
+  .call-view span,
+  .call-zoom .call-bar > div:last-child,
+  .call-zoom .call-key:nth-child(n + 5),
+  .call-meet .call-key:nth-child(n + 4):not(.is-end),
+  .call-slack .call-key:nth-child(n + 5):not(.is-end),
+  .call-webex .call-key:nth-child(n + 3):not(.is-end) {
+    display: none;
+  }
+  .call-teams .call-bar .call-key:nth-child(n) {
+    display: none;
+  }
+  .call-teams .call-bar .call-key:is(:nth-last-child(2), :nth-last-child(3), .is-end) {
+    display: inline-flex;
+  }
+  .apps-aced {
+    --a: 0.92px;
+    bottom: 82px;
+    width: calc(100% - 56px);
+  }
+  .apps-aced :is(.ov-pt, .ov-main kbd) {
+    display: none;
+  }
+  .apps-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .apps-tabs {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 12px;
+  }
+  .apps-tabs button {
+    padding-top: 12px;
+    font-size: 14px;
+  }
+}
+
+/* ---------- From download to your first answer ---------- */
+/* The four steps stay put while the page scrolls through them, and the app's own setup window
+   beside them is used: signed in to, given a resume, asked a question. */
+.setup {
+  --edge: max(24px, (100vw - 1180px) / 2);
+  --side: clamp(330px, 27.2vw, 420px);
+  --between: clamp(32px, 3.4vw, 64px);
+  --pad: clamp(24px, 2.4vw, 60px);
+  --win: min(
+    100vw - var(--edge) - var(--side) - var(--between) - 2 * var(--pad),
+    (100vh - 170px) * 1.548,
+    1180px
+  );
+  padding: 0;
+}
+.setup-grid {
+  display: grid;
+  grid-template-columns: var(--side) minmax(0, 1fr);
+  column-gap: var(--between);
+  min-height: 720px;
+  margin-left: max(24px, (100% - 1180px) / 2);
+}
+.setup-side {
+  align-self: center;
+  padding: 96px 0 56px;
+}
+.setup .section-head {
+  margin-bottom: 36px;
+}
+.setup h2 {
+  font-size: clamp(36px, 3.3vw, 51px);
+}
+.setup h2 em {
+  display: block;
+}
+.setup-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.setup-list li {
+  position: relative;
+}
+/* A line over each step: it fills as the page scrolls through that step. */
+.setup-list li::before,
+.setup-list li::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--line-2);
+}
+.setup-list li::after {
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: 0 50%;
+}
+.setup-list h3,
+.setup-list h3 button {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+}
+.setup-list h3 {
+  padding: 16px 0 14px;
+}
+.setup-list h3 button {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: -16px 0 -14px;
+  padding: 16px 0 14px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.setup-list h3 button:hover,
+.setup-list .is-on h3 button {
+  color: var(--text);
+}
+.setup-list p {
+  margin: 0;
+  padding-bottom: 20px;
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+.setup-field {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  background: var(--field);
+}
+
+/* The app's setup window, as large as it is on a small laptop: 960 by 620 pixels, drawn in those and
+   then made as large as its place. scripts/setup.mjs writes it. The rules follow the app's own
+   (apps/desktop/src/renderer/styles: paper.css, ways.css, welcome.css and setup.css). */
+.aw {
+  --wide: 960px;
+  position: relative;
+  width: var(--win);
+  height: calc(var(--win) * 620 / 960);
+}
+.aw-frame {
+  --ink: #11141b;
+  --muted: #3b4454;
+  --faint: #465061;
+  --high: #2e3746;
+  --accent: #2f62c0;
+  --cool: 24, 54, 108;
+  --form: 412px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--wide);
+  height: 620px;
+  border-radius: 18px;
+  overflow: clip;
+  background: #e9eff8;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.1),
+    0 2px 6px rgba(17, 24, 40, 0.08),
+    0 22px 44px -14px rgba(17, 24, 40, 0.38);
+  color: var(--ink);
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color-scheme: light;
+  scale: tan(atan2(var(--win), var(--wide)));
+  transform-origin: 0 0;
+  user-select: none;
+}
+.aw :is(p, ol) {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  list-style: none;
+}
+.aw :is(b, small, em, i, u, s) {
+  color: inherit;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: inherit;
+}
+.aw u {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.aw .aw-line {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+html:not(.on-mac) .aw .for-mac,
+.on-mac .aw .for-win {
+  display: none;
+}
+
+/* The land it stands in, with snow in the wind */
+.aw-land img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.aw-snow {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.aw-snow::before,
+.aw-snow::after {
+  content: '';
+  position: absolute;
+  inset: -200px -320px 0 0;
+  background:
+    radial-gradient(circle at 22px 34px, #ffffff 0.8px, transparent 1.3px),
+    radial-gradient(circle at 96px 122px, #ffffff 0.6px, transparent 1.1px),
+    radial-gradient(circle at 151px 58px, #ffffff 0.9px, transparent 1.4px),
+    radial-gradient(circle at 214px 171px, #ffffff 0.7px, transparent 1.2px),
+    radial-gradient(circle at 262px 21px, #ffffff 0.6px, transparent 1.1px),
+    radial-gradient(circle at 301px 104px, #ffffff 0.9px, transparent 1.5px);
+  background-size: 320px 200px;
+  opacity: 0.8;
+}
+.aw-snow::after {
+  background-position: 130px 70px;
+  background-size: 210px 131px;
+  opacity: 0.45;
+}
+.aw .aw-close {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  right: 22px;
+  color: var(--muted);
+}
+
+/* ---------- The form on the left ---------- */
+.aw-form {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--form);
+}
+.aw .aw-head {
+  position: absolute;
+  z-index: 2;
+  top: 28px;
+  right: 30px;
+  left: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+.aw-lockup {
+  width: 103px;
+  height: 26px;
+}
+.aw-later {
+  color: var(--high);
+  font-size: 14px;
+  font-weight: 500;
+}
+.aw-sheet {
+  position: absolute;
+  inset: 64px 30px 26px 44px;
+}
+.aw-sheet:not(.aw-setup) {
+  display: grid;
+  align-content: center;
+  padding-bottom: 38px;
+}
+.aw .aw-display {
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.048em;
+  line-height: 1.02;
+  white-space: nowrap;
+}
+.aw .aw-choice .aw-display {
+  font-size: 46px;
+}
+.aw .aw-title {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.046em;
+  line-height: 1.03;
+}
+.aw .aw-lede {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.aw .aw-legal {
+  position: absolute;
+  bottom: 26px;
+  left: 44px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* The card of frosted glass, and the light on one of its lines */
+.aw .aw-card {
+  position: relative;
+  isolation: isolate;
+  margin-top: 16px;
+  padding: 5px;
+  border-radius: 21px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(26px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(var(--cool), 0.07),
+    0 2px 4px rgba(var(--cool), 0.05),
+    0 26px 50px -24px rgba(var(--cool), 0.42);
+  anchor-scope: --aw-lit;
+}
+.aw .aw-sheet:not(.aw-setup) .aw-card {
+  margin-top: 28px;
+}
+.aw-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: anchor(top) 5px anchor(bottom);
+  position-anchor: --aw-lit;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(var(--cool), 0.12),
+    0 1px 2px rgba(var(--cool), 0.08),
+    0 10px 20px -12px rgba(var(--cool), 0.36);
+  transform-origin: top;
+  transition: opacity 0.3s ease;
+}
+@supports not (anchor-scope: --aw-lit) {
+  .aw-card::before {
+    display: none;
+  }
+}
+.aw .aw-way {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 54px;
+  padding: 0 16px 0 18px;
+  font-size: 15.5px;
+  font-weight: 540;
+  letter-spacing: -0.014em;
+}
+.aw-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  fill: currentColor;
+}
+.aw .aw-letter {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.aw .aw-go {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  fill: none;
+  stroke: rgb(var(--cool));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0.38;
+}
+.aw .aw-apart {
+  margin-top: 11px;
+}
+.aw-apart::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  right: 13px;
+  left: 13px;
+  height: 1px;
+  background: rgba(var(--cool), 0.1);
+}
+.aw .aw-signed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.aw-signed svg {
+  color: #11603a;
+}
+.aw-pick {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding: 14px 17px 15px;
+}
+.aw-pick p {
+  flex: 1;
+}
+.aw :is(.aw-pick, .aw-row) b {
+  display: block;
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -0.013em;
+  line-height: 1.35;
+}
+.aw :is(.aw-pick, .aw-row) small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.42;
+}
+.aw-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px rgba(17, 20, 27, 0.26);
+}
+.aw-dot.is-on {
+  box-shadow: inset 0 0 0 6px var(--accent);
+}
+.aw .aw-link {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Buttons */
+.aw .aw-btn {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 25px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(var(--cool), 0.18);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s ease,
+    transform 0.45s var(--ease);
+}
+.aw .aw-ink {
+  background: var(--ink);
+  box-shadow: none;
+  color: #ffffff;
+}
+.aw .aw-tall {
+  height: 50px;
+  font-size: 15.5px;
+}
+.aw .aw-choice .aw-tall {
+  margin-top: 20px;
+}
+.aw .aw-small {
+  height: 34px;
+  padding: 0 15px;
+  font-size: 13.5px;
+}
+.aw .is-pressed {
+  transform: scale(0.965);
+}
+.aw .aw-ink.is-pressed {
+  background: #2a2f3b;
+}
+
+/* Setup: the bars, one step, and the way on */
+.aw-setup {
+  display: flex;
+  flex-direction: column;
+}
+.aw .aw-steps {
+  display: flex;
+  flex: none;
+  gap: 5px;
+  align-items: center;
+  height: 20px;
+  margin-top: 6px;
+}
+.aw-steps i {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(var(--ink) 0 0) 0 0 / 0 100% no-repeat rgba(255, 255, 255, 0.62);
+  transition: background-size 0.7s var(--ease);
+}
+.setup[data-step='2'] .aw-steps i:nth-child(-n + 2),
+.setup[data-step='3'] .aw-steps i:nth-child(-n + 3),
+.setup[data-step='4'] .aw-steps i {
+  background-size: 100% 100%;
+}
+.aw-steps span {
+  margin-left: 9px;
+  color: var(--high);
+  font-size: 13px;
+}
+.aw-steps b {
+  display: none;
+}
+.setup[data-step='2'] .aw-steps b:nth-child(1),
+.setup[data-step='3'] .aw-steps b:nth-child(2),
+.setup[data-step='4'] .aw-steps b:nth-child(3) {
+  display: inline;
+}
+.aw-panes {
+  position: relative;
+  flex: 1;
+  margin-top: 14px;
+}
+.aw-pane {
+  position: absolute;
+  inset: 0;
+}
+.aw .aw-foot {
+  display: flex;
+  gap: 10px;
+}
+.aw-foot .aw-tall {
+  flex: 1;
+}
+.aw .aw-back {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+}
+.aw-back svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* The lines of a card */
+.aw-row {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 54px;
+  padding: 8px 15px 8px 17px;
+}
+.aw-row > p {
+  flex: 1;
+  min-width: 0;
+}
+.aw-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: -2px;
+  border-radius: 50%;
+  background: rgba(var(--cool), 0.09);
+  color: rgb(var(--cool));
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.aw-field > span {
+  flex: none;
+  width: 76px;
+  color: var(--muted);
+}
+.aw-field p {
+  position: relative;
+  height: 22px;
+}
+.aw-field em {
+  position: absolute;
+  inset: 0;
+  color: #566172;
+}
+.aw .aw-field b {
+  font-weight: 450;
+  line-height: 22px;
+}
+/* The place where the next letter goes */
+.aw-field b::after {
+  content: '';
+  display: inline-block;
+  width: 1.5px;
+  height: 17px;
+  margin: 0 0 -3px 1px;
+  background: var(--accent);
+  opacity: 0;
+}
+.aw-more em {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 13.5px;
+}
+.aw .aw-more svg {
+  margin: 0 -1px 0 -4px;
+  color: rgb(var(--cool));
+  opacity: 0.5;
+}
+.aw-flip {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 28px;
+  margin-left: -8px;
+  border-radius: 14px;
+  background: var(--accent);
+}
+.aw-flip::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(17, 24, 40, 0.24);
+}
+/* Two things in one place: before, and after */
+.aw-file {
+  min-height: 56px;
+}
+.aw-file > .aw-empty {
+  position: absolute;
+}
+.aw-file > .aw-btn {
+  position: absolute;
+  right: 15px;
+}
+.aw-asks {
+  display: block;
+  padding: 17px;
+}
+.aw .aw-who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.aw-face {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: clip;
+}
+/* His face in the first picture of the film */
+.aw-face img {
+  width: 96px;
+  max-width: none;
+  height: 54px;
+  margin: 0 0 0 -27px;
+}
+.aw .aw-question {
+  margin: 13px 0 18px;
+  font-size: 20px;
+  font-weight: 520;
+  letter-spacing: -0.022em;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+.aw-btns {
+  display: grid;
+  justify-items: start;
+}
+.aw-btns > * {
+  grid-area: 1 / 1;
+}
+
+/* ---------- The stage on the right ---------- */
+.aw-stage {
+  position: absolute;
+  inset: 0 0 0 var(--form);
+}
+.aw-scene {
+  position: absolute;
+  inset: 0;
+}
+/* A MacBook. Where the lit part of the picture lies is measured in it; what is on it is drawn 675
+   pixels wide, and made as large as it has to be. */
+.aw-mac {
+  --mac: 554px;
+  top: 86px;
+  right: auto;
+  bottom: auto;
+  left: -6px;
+  width: var(--mac);
+  height: calc(var(--mac) * 1160 / 1600);
+}
+.aw-macbook img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.aw-lit {
+  position: absolute;
+  top: 4.937%;
+  left: 10.7987%;
+  width: 675px;
+  height: 438.4px;
+  scale: tan(atan2(calc(var(--mac) * 0.784027), 675px));
+  transform-origin: 0 0;
+}
+.aw-desk {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  /* Round at the top, and around the camera */
+  clip-path: path(
+    'M0 7a7 7 0 0 1 7-7H293.2q3 0 3 3v7.4q0 4 4 4h74.6q4 0 4-4V3q0-3 3-3H668a7 7 0 0 1 7 7V438.4H0z'
+  );
+}
+.aw-wall img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.aw-menubar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  height: 16.5px;
+  padding: 0 11px;
+  color: #ffffff;
+  font-size: 6.6px;
+  font-weight: 500;
+  line-height: 1;
+}
+.aw .aw-menubar b {
+  font-weight: 700;
+}
+.aw-menubar i {
+  flex: 1;
+}
+.aw-menubar svg {
+  width: 7px;
+  height: 8.6px;
+  fill: currentColor;
+}
+.aw-menubar .aw-wifi {
+  width: 9.4px;
+  height: 7px;
+}
+.aw-menubar .aw-cell {
+  width: 13px;
+  height: 6.4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.aw-cell .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.aw-window {
+  position: absolute;
+}
+.aw-idle .aw-window {
+  top: 30px;
+  left: 87px;
+  width: 501px;
+}
+/* A call in the whole screen: beside the camera it stays dark, as macOS leaves it. */
+.aw-call {
+  background: #06080c;
+}
+.aw-film,
+.aw-film :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.aw-film {
+  top: 16.5px;
+  height: auto;
+}
+.aw-film :is(img, video) {
+  object-fit: cover;
+  object-position: 44% 0;
+}
+.aw-film video {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.aw-film video.is-on {
+  opacity: 1;
+}
+.aw-call .aw-window.ov {
+  --a: 1.1px;
+  right: 13px;
+  bottom: 12px;
+  left: 13px;
+}
+.aw-heard {
+  display: grid;
+}
+.aw-heard > * {
+  grid-area: 1 / 1;
+}
+.aw-call .ov-body {
+  padding-bottom: calc(4 * var(--a));
+}
+.aw-call .ov-wait {
+  min-height: calc(26 * var(--a));
+  padding-bottom: calc(8 * var(--a));
+}
+.aw-reply {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.aw-reply > div {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.aw-reply .ov-writing {
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.aw .ov-ln b {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* The Sound window of Windows, as it opens */
+.aw-w {
+  display: grid;
+  place-items: center;
+}
+.aw-wbox {
+  width: 404px;
+  background: #f0f0f0;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.22),
+    0 26px 54px -16px rgba(17, 24, 40, 0.42);
+  color: #111111;
+  font:
+    400 12.5px/16px 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.aw .aw-wtop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 31px;
+  padding-left: 10px;
+  background: #ffffff;
+}
+.aw-wtop svg {
+  width: 15px;
+  height: 15px;
+  fill: #5d6b7d;
+}
+.aw-wtop span {
+  margin-left: auto;
+  padding: 0 16px;
+  font-size: 11px;
+}
+.aw .aw-wtabs {
+  display: flex;
+  padding: 11px 11px 0;
+}
+.aw-wtabs :is(b, i) {
+  padding: 3px 9px 4px;
+  border: 1px solid #d9d9d9;
+  border-width: 1px 1px 0 0;
+  background: #f0f0f0;
+}
+.aw-wtabs b {
+  position: relative;
+  margin: -2px 0 -1px;
+  padding-top: 5px;
+  border-left-width: 1px;
+  background: #ffffff;
+}
+.aw-wpage {
+  margin: 0 11px;
+  padding: 18px 15px 14px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+}
+.aw-wlist {
+  position: relative;
+  height: 232px;
+  margin-top: 11px;
+  border: 1px solid #828790;
+}
+.aw :is(.aw-wbuttons, .aw-wfoot) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.aw .aw-wbuttons {
+  margin-top: 12px;
+}
+.aw .aw-wfoot {
+  padding: 9px 11px 11px;
+}
+.aw-wbox s {
+  min-width: 74px;
+  border: 1px solid #adadad;
+  background: #e1e1e1;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+.aw-wbuttons s:first-child {
+  margin-right: auto;
+}
+.aw-wfoot s:last-child {
+  border-color: #cfcfcf;
+  background: #ececec;
+  color: #9b9b9b;
+}
+.aw-dev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 66px;
+  padding: 0 12px;
+  color: #6d6d6d;
+  transition: background-color 0.18s ease 0.4s;
+}
+.aw-dev b {
+  display: block;
+  color: #111111;
+}
+.aw-dev em {
+  display: none;
+}
+.aw-dev-mark {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: #4b5563;
+  stroke-width: 1.5;
+}
+.aw-ok {
+  position: absolute;
+  bottom: 9px;
+  left: 37px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2f9e44;
+  box-shadow: 0 0 0 1.5px #ffffff;
+  transition:
+    opacity 0.2s ease,
+    transform 0.45s var(--ease);
+}
+.aw .aw-ok svg {
+  width: 11px;
+  height: 11px;
+  stroke: #ffffff;
+  stroke-width: 3.4;
+}
+.aw-is-phone {
+  display: none;
+}
+.aw-wmenu {
+  position: absolute;
+  top: 98px;
+  left: 103px;
+  width: 252px;
+  padding: 3px 2px;
+  background: #f2f2f2;
+  box-shadow:
+    0 0 0 1px #a0a0a0,
+    5px 6px 12px rgba(17, 20, 27, 0.24);
+  color: #111111;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.aw-wmenu span {
+  display: block;
+  padding: 3px 12px 4px 34px;
+  white-space: nowrap;
+}
+.aw-wmenu u {
+  display: block;
+  height: 1px;
+  margin: 4px 3px 4px 32px;
+  background: #d7d7d7;
+}
+/* The same on a Mac */
+.aw-access {
+  width: 430px;
+  border-radius: 13px;
+  overflow: clip;
+  background: #ececec;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.16),
+    0 26px 54px -16px rgba(17, 24, 40, 0.42);
+  color: #1c1c1e;
+  font:
+    400 13px/18px -apple-system,
+    system-ui,
+    sans-serif;
+}
+.aw .aw-mtop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+}
+.aw-mtop i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.aw-mtop i:nth-child(2) {
+  background: #febc2e;
+}
+.aw-mtop i:nth-child(3) {
+  background: #28c840;
+}
+.aw .aw-mtop b {
+  margin-left: 12px;
+  font-weight: 600;
+}
+.aw .aw-mtext {
+  padding: 8px 20px 12px;
+  color: #6b6b70;
+}
+.aw .aw-mrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 20px 24px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.aw-mflip {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin-left: auto;
+  border-radius: 12px;
+  background: #0a7aff;
+  transition: background-color 0.25s ease;
+}
+.aw-mflip::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.35s var(--ease);
+}
+
+/* Their resume, as the page it is */
+.aw-paper {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+}
+.aw-page {
+  --page: 372px;
+  --sheet: #ffffff;
+  position: relative;
+  width: var(--page);
+  height: 526px;
+  border-radius: 4px;
+}
+.aw-page .cv {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.07),
+    0 1px 3px rgba(17, 24, 40, 0.08),
+    0 20px 40px -18px rgba(17, 24, 40, 0.34);
+}
+.aw-blank {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 20px 40px -18px rgba(17, 24, 40, 0.34);
+  fill: rgba(var(--cool), 0.1);
+}
+.aw-note {
+  display: grid;
+  color: var(--muted);
+  text-align: center;
+}
+.aw .aw-note {
+  font-size: 14px;
+}
+.aw-note span {
+  grid-area: 1 / 1;
+}
+
+/* The pointer that uses it, and the file it brings */
+.aw-hand {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 23px;
+  translate: 700px 460px;
+}
+.aw .aw-pointer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 1.1;
+  filter: drop-shadow(1px 2px 2px rgba(17, 20, 27, 0.3));
+  transform-origin: 0 0;
+  transition: transform 0.16s ease;
+}
+.aw-hand.is-down .aw-pointer {
+  transform: scale(0.86);
+}
+.aw-drag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 15px 0 11px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(var(--cool), 0.12),
+    0 14px 28px -10px rgba(var(--cool), 0.42);
+  font-size: 13.5px;
+  font-weight: 540;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.aw .aw-drag svg {
+  color: var(--accent);
+}
+
+/* ---------- What shows in which step. b1, b2 and so on say how far its scene has come (app.js); a
+   window that does not play shows how each scene ends. ---------- */
+.aw-sheet,
+.aw-pane,
+.aw-scene,
+.aw-desk,
+.aw-later,
+.aw-legal,
+.aw-hand,
+.aw-drag,
+.aw :is(.aw-empty, .aw-field em, .aw-ask, .aw-reply .ov-writing, .aw-heard .ov-wait) {
+  opacity: 0;
+  visibility: hidden;
+}
+.setup[data-step='1'] .aw.is-live:not(.b3) :is(.aw-signin, .aw-legal),
+.setup[data-step='1'] .aw:is(:not(.is-live), .b3) .aw-choice,
+.setup:not([data-step='1']) :is(.aw-setup, .aw-later),
+.setup[data-step='2'] .aw-sound,
+.setup[data-step='3'] .aw-job,
+.setup[data-step='4'] .aw-practice,
+.setup:is([data-step='1'], [data-step='4']) .aw-mac,
+.setup[data-step='1'] .aw-idle,
+.setup[data-step='4'] .aw-call,
+.setup[data-step='2'] .aw:is(:not(.is-live), .b2) .aw-w,
+.setup[data-step='3'] .aw-paper {
+  opacity: 1;
+  visibility: visible;
+}
+.aw-scene {
+  transition:
+    opacity 0.45s ease,
+    visibility 0s 0.45s;
+}
+.setup:is([data-step='1'], [data-step='4']) .aw-mac,
+.setup[data-step='2'] .aw.b2 .aw-w,
+.setup[data-step='3'] .aw-paper {
+  transition-delay: 0s;
+}
+
+/* The light */
+.aw-way.is-lit,
+.aw-pick.is-lit,
+.setup[data-step='2'] .aw.is-live:not(.b2) .aw-sound .aw-row:nth-child(1),
+.setup[data-step='2'] .aw.b2:not(.b5) .aw-sound .aw-row:nth-child(2),
+.setup[data-step='2'] .aw:is(:not(.is-live), .b5) .aw-sound .aw-row:nth-child(3),
+.setup[data-step='3'] .aw.is-live:not(.b3) .aw-job .aw-row:nth-child(1),
+.setup[data-step='3'] .aw.b3:not(.b4) .aw-job .aw-row:nth-child(2),
+.setup[data-step='3'] .aw.b4:not(.b5) .aw-job .aw-row:nth-child(3),
+.aw-asks {
+  anchor-name: --aw-lit;
+}
+.setup[data-step='3'] .aw:is(:not(.is-live), .b5) .aw-job .aw-card::before {
+  opacity: 0;
+}
+.setup[data-step='2'] .aw.is-live:not(.b2) .aw-row:nth-child(1) .aw-n,
+.setup[data-step='2'] .aw.b2:not(.b5) .aw-row:nth-child(2) .aw-n,
+.setup[data-step='2'] .aw:is(:not(.is-live), .b5) .aw-row:nth-child(3) .aw-n {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* Sound in Windows: right-click the headphones, and choose both entries. */
+.setup .aw:is(:not(.is-live), .b3) [data-hand='headphones'] {
+  background: #cce8ff;
+}
+.setup .aw:is(.b4:not(.b6), .b8:not(.b10)) .aw-wmenu {
+  opacity: 1;
+}
+.aw-wmenu span {
+  transition: background-color 0.12s ease 0.3s;
+}
+.setup .aw.b5:not(.b6) .aw-wmenu [data-hand='device'],
+.setup .aw.b9:not(.b10) .aw-wmenu [data-hand='calls'] {
+  background: #91c9f7;
+}
+.setup .aw.is-live:not(.b6) .aw-dev em:nth-of-type(1),
+.setup .aw.b6:not(.b10) .aw-dev em:nth-of-type(2),
+.setup .aw:is(:not(.is-live), .b10) .aw-dev em:nth-of-type(3) {
+  display: inline;
+}
+.setup .aw.is-live:not(.b6) [data-hand='headphones'] .aw-ok,
+.setup .aw:is(:not(.is-live), .b10) [data-hand='speakers'] .aw-ok {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.setup .aw.b6:not(.b10) [data-hand='speakers'] .aw-is-tick {
+  display: none;
+}
+.setup .aw.b6:not(.b10) [data-hand='speakers'] .aw-is-phone {
+  display: inline;
+}
+/* Sound on a Mac: allow it, turn ACED on, start it again. */
+.on-mac .setup .aw.is-live:not(.b4) .aw-mflip {
+  background: #d1d1d6;
+}
+.on-mac .setup .aw.is-live:not(.b4) .aw-mflip::after {
+  transform: translateX(-16px);
+}
+
+/* The job: a file to drop, and two lines to fill in. */
+.setup .aw.is-live:not(.b2) :is(.aw-job, .aw-paper) .aw-empty,
+.setup[data-step='3'] .aw.is-live:not(.b2) .aw-drag,
+.setup .aw.is-live:not(.b3) .aw-field:nth-child(2) em,
+.setup .aw.is-live:not(.b4) .aw-field:nth-child(3) em {
+  opacity: 1;
+  visibility: visible;
+}
+.setup .aw.is-live:not(.b2) :is(.aw-job, .aw-paper) .aw-full,
+.setup .aw.is-live:not(.b3) .aw-field:nth-child(2) b,
+.setup .aw.is-live:not(.b4) .aw-field:nth-child(3) b {
+  opacity: 0;
+}
+.setup .aw.is-live:not(.b2) .aw-page .cv,
+.setup .aw:is(:not(.is-live), .b2) .aw-blank {
+  visibility: hidden;
+}
+.setup .aw.b3:not(.b4) .aw-field:nth-child(2) b::after,
+.setup .aw.b4:not(.b5) .aw-field:nth-child(3) b::after {
+  opacity: 1;
+}
+@property --aw-shown {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+/* The page is laid out from the top. */
+.setup .aw.b2 .aw-page .cv {
+  mask-image: linear-gradient(#000000 calc(var(--aw-shown) - 22%), transparent var(--aw-shown));
+  animation: aw-lay 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes aw-lay {
+  to {
+    --aw-shown: 122%;
+  }
+}
+
+/* The question: he asks it, ACED hears it, and writes. */
+.setup .aw.is-live:not(.b2) .aw-heard .ov-wait,
+.setup .aw.is-live:not(.b5) .aw-ask,
+.setup .aw.b3:not(.b4) .aw-reply .ov-writing {
+  opacity: 1;
+  visibility: visible;
+}
+.setup .aw.is-live:not(.b2) .aw-heard .ov-q,
+.setup .aw.is-live:not(.b5) .aw-again {
+  opacity: 0;
+}
+.setup .aw.is-live:not(.b3) .aw-reply {
+  grid-template-rows: 0fr;
+}
+.setup .aw.is-live .aw-reply {
+  transition: grid-template-rows 0.5s var(--ease);
+}
+.aw .word {
+  opacity: 1;
+}
+.setup .aw.is-live .aw-heard .word {
+  transition: opacity 0.2s ease calc(var(--i, 0) * 0.15s);
+}
+.setup .aw.is-live .aw-reply .word,
+.setup .aw.is-live .aw-reply :is(.ov-say, .ov-pt)::before {
+  transition: opacity 0.22s calc(var(--i, 0) * 0.034s);
+}
+.setup .aw.is-live:not(.b2) .aw-heard .word,
+.setup .aw.is-live:not(.b4) .aw-reply .word,
+.setup .aw.is-live:not(.b4) .aw-reply :is(.ov-say, .ov-pt)::before {
+  opacity: 0;
+  transition: none;
+}
+.setup .aw.b4 .aw-call .ov::after {
+  animation: ov-lit 1.4s ease-out;
+}
+
+/* ---------- Movement ---------- */
+.aw.is-live .aw-hand {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    translate 0.62s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.25s ease;
+}
+.aw.is-live .aw-hand.is-away {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aw-snow::before {
+    animation: aw-snow 34s linear infinite;
+  }
+  .aw-snow::after {
+    animation: aw-snow-far 46s linear infinite;
+  }
+  .aw:not(.is-seen) .aw-snow::before,
+  .aw:not(.is-seen) .aw-snow::after,
+  .setup .aw:not(.is-seen) :is(.aw-display, .aw-title, .aw-card, .aw-lede, .aw-signed),
+  .setup:not(:has(.aw.is-seen)) .setup-list li.is-on > div {
+    animation-play-state: paused !important;
+  }
+  @keyframes aw-snow {
+    to {
+      transform: translate(-320px, 200px);
+    }
+  }
+  @keyframes aw-snow-far {
+    to {
+      transform: translate(-210px, 131px);
+    }
+  }
+  /* A screen comes in from the side. Snow lies on its title until the wind has passed over it. */
+  [data-step='1'] .aw.is-live:not(.b3) .aw-signin :is(.aw-display, .aw-title),
+  [data-step='1'] .aw.b3 .aw-choice :is(.aw-display, .aw-title),
+  [data-step='2'] .aw.is-live .aw-sound :is(.aw-display, .aw-title),
+  [data-step='3'] .aw.is-live .aw-job :is(.aw-display, .aw-title),
+  [data-step='4'] .aw.is-live .aw-practice :is(.aw-display, .aw-title) {
+    contain: paint;
+    background: linear-gradient(90deg, var(--ink) 46%, #ffffff 54%) 0 0 / 220% 100% text;
+    color: transparent;
+    animation:
+      aw-blow 1.1s cubic-bezier(0.4, 0, 0.3, 1) backwards,
+      aw-in 0.62s var(--ease) backwards;
+  }
+  [data-step='1'] .aw.is-live:not(.b3) .aw-signin :is(.aw-card, .aw-lede, .aw-signed),
+  [data-step='1'] .aw.b3 .aw-choice :is(.aw-card, .aw-lede, .aw-signed),
+  [data-step='2'] .aw.is-live .aw-sound :is(.aw-card, .aw-lede, .aw-signed),
+  [data-step='3'] .aw.is-live .aw-job :is(.aw-card, .aw-lede, .aw-signed),
+  [data-step='4'] .aw.is-live .aw-practice :is(.aw-card, .aw-lede, .aw-signed) {
+    animation: aw-in 0.62s var(--ease) 0.05s backwards;
+  }
+  @keyframes aw-blow {
+    from {
+      background-position: 100% 0;
+    }
+  }
+  @keyframes aw-in {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+  }
+}
+
+/* Pinned: the page scrolls through the steps while the picture stays. theme.js sets .js. */
+@media (min-width: 1101px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .js .setup {
+    height: 340vh;
+    scroll-margin-top: 0;
+  }
+  .js .setup-pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .js .setup-grid {
+    height: 100%;
+    min-height: 0;
+  }
+  .js .setup-side {
+    align-self: start;
+    padding: max(92px, 50vh - 238px) 0 0;
+  }
+  .js .setup-list li > div {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+  .js .setup-list li.is-on > div {
+    animation: setup-reveal 0.55s cubic-bezier(0.32, 0.72, 0, 1);
+    grid-template-rows: 1fr;
+  }
+  @keyframes setup-reveal {
+    from {
+      clip-path: inset(0 0 100%);
+    }
+  }
+  .js .setup-list li p {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .js .setup-list li p::after {
+    content: '';
+    display: block;
+    height: 20px;
+  }
+  .js .setup-list li.is-on p {
+    opacity: 1;
+    transition: opacity 0.45s ease 0.12s;
+  }
+  .js .setup-field {
+    padding-top: 36px;
+  }
+}
+@media (max-width: 1100px) {
+  .setup {
+    --pad: clamp(16px, 4vw, 48px);
+    --win: calc(100vw - 2 * var(--pad));
+  }
+  .setup-grid {
+    display: block;
+    min-height: 0;
+    margin: 0;
+  }
+  .setup-side {
+    width: min(1180px, 100% - 48px);
+    margin-inline: auto;
+    padding: 96px 0 28px;
+  }
+  .setup h2 em {
+    display: inline;
+  }
+  .setup-field {
+    padding: var(--pad) 0;
+  }
+}
+/* On a phone the window is only the form, and ACED's answer under the question. */
+@media (max-width: 700px) {
+  .aw {
+    --wide: 412px;
+    height: calc(var(--win) * 620 / 412);
+  }
+  .aw .aw-close,
+  .aw-hand,
+  .aw-macbook,
+  .aw-idle,
+  .aw-film,
+  .aw-w,
+  .aw-paper,
+  .aw .aw-practice :is(.aw-lede, .aw-btns),
+  .setup[data-step='4'] .aw-foot {
+    display: none;
+  }
+  .aw .aw-question {
+    margin-bottom: 0;
+  }
+  .aw-stage,
+  .aw-mac,
+  .aw-lit {
+    inset: 0;
+    width: auto;
+    height: auto;
+    scale: none;
+  }
+  .aw-desk {
+    clip-path: none;
+    background: none;
+  }
+  .aw-call .aw-window.ov {
+    --a: 0.92px;
+    right: 24px;
+    bottom: 26px;
+    left: 24px;
+  }
+}
+
+/* ---------- Where you want to work ---------- */
+/* One line: the first words, and real logos on their way to finish the sentence. Each comes from the
+   right, grows as it gets near, and takes its place on the line after the words. Without motion it is
+   the sentence over two rows of logos. */
+.places {
+  --size: clamp(31px, 3.5vw, 54px);
+  /* One pixel on a 1440 screen. */
+  --u: clamp(0.76px, 0.0694vw, 1.08px);
+  padding-block: clamp(52px, 4.9vw, 76px);
+  overflow: hidden;
+}
+.places-row {
+  position: relative;
+}
+.places h2,
+.places-any {
+  font-size: var(--size);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.places-any {
+  color: var(--accent);
+}
+.places-line {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: calc(34 * var(--u)) calc(12 * var(--u));
+  margin: calc(44 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.places-line li {
+  display: grid;
+  place-items: center;
+}
+.places-line .places-any {
+  display: none;
+}
+.places-line img {
+  width: calc(var(--w) * var(--u) * 0.72);
+  height: auto;
+}
+/* How wide each logo is, so that they all look the same size. */
+.logo-accenture {
+  --w: 106;
+}
+.logo-amazon {
+  --w: 98;
+}
+.logo-bain {
+  --w: 148;
+}
+.logo-barclays {
+  --w: 128;
+}
+.logo-bcg {
+  --w: 70;
+}
+.logo-cisco {
+  --w: 70;
+  --big: 1.55;
+}
+.logo-dell {
+  --w: 52;
+  --big: 1.25;
+}
+.logo-deshaw {
+  --w: 126;
+}
+.logo-eternal {
+  --w: 92;
+}
+.logo-icicibank {
+  --w: 106;
+}
+.logo-imc {
+  --w: 118;
+}
+.logo-infosys {
+  --w: 86;
+}
+.logo-mckinsey {
+  --w: 108;
+  --big: 1.6;
+}
+.logo-meta {
+  --w: 110;
+}
+.logo-nvidia {
+  --w: 120;
+}
+.logo-palantir {
+  --w: 110;
+}
+.logo-spotify {
+  --w: 98;
+}
+.logo-swiggy {
+  --w: 98;
+}
+.logo-tower {
+  --w: 94;
+}
+.logo-uber {
+  --w: 74;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .places-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  /* app.js puts this box over the end of the sentence, and every logo in its place inside it. */
+  .js .places-line {
+    position: absolute;
+    top: calc(var(--mid, 50%) - 50 * var(--u));
+    right: 52px;
+    left: var(--from, 0);
+    display: block;
+    height: calc(100 * var(--u));
+    margin: 0;
+    overflow: hidden;
+  }
+  .js .places-line li {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    transform-origin: 0 50%;
+  }
+  .js .places.is-visible .places-line li {
+    will-change: transform, opacity;
+  }
+  .js .places-line img {
+    width: calc(var(--w) * var(--u) * var(--big, 1.8));
+  }
+  /* The line to be filled in. */
+  .js .places-line::after {
+    position: absolute;
+    bottom: calc(4 * var(--u));
+    left: var(--air, 0);
+    width: 1px;
+    height: 2px;
+    background: var(--accent);
+    content: '';
+    transform: scaleX(var(--fill, 0));
+    transform-origin: 0 0;
+  }
+  .js .places.is-on h2 em {
+    opacity: 0;
+  }
+  .places.is-moving li,
+  .places.is-moving .places-line::after {
+    transition:
+      transform 0.8s cubic-bezier(0.45, 0, 0.1, 1) var(--late, 0s),
+      translate 0.8s var(--ease) var(--late, 0s),
+      opacity 0.5s ease var(--late, 0s);
+  }
+  .places.is-moving li.is-gone {
+    transition-duration: 0.5s, 0.5s, 0.24s;
+  }
+  .js .places:not(.is-in) .places-line li:not(:first-child) {
+    opacity: 0 !important;
+    translate: 90px 0;
+  }
+}
+/* On a small screen the logos have a line of their own under the words. */
+@media (max-width: 760px) {
+  .places {
+    --size: min(31px, 8.6vw);
+  }
+  .places-line {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .places h2 em {
+    display: block;
+    margin-top: 0.56em;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .js .places-line {
+    right: -24px;
+  }
+  .js .places .round-pause {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}

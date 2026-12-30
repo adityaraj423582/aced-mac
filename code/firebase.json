@@ -1,0 +1,97 @@
+{
+  "functions": [
+    {
+      "source": "apps/api",
+      "codebase": "aced",
+      "runtime": "nodejs24",
+      "ignore": [
+        "node_modules",
+        "src",
+        "scripts",
+        "tests",
+        "firestore.*",
+        "vitest.*",
+        "*.log",
+        ".env*",
+        ".secret*"
+      ],
+      "predeploy": ["node apps/api/scripts/build.mjs"]
+    }
+  ],
+  "firestore": {
+    "rules": "apps/api/firestore.rules",
+    "indexes": "apps/api/firestore.indexes.json"
+  },
+  "emulators": {
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8788
+    },
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5001
+    },
+    "ui": {
+      "enabled": false
+    },
+    "singleProjectMode": true
+  },
+  "hosting": {
+    "public": "apps/web/dist",
+    "ignore": ["**/.*"],
+    "cleanUrls": false,
+    "redirects": [{ "source": "/index.html", "destination": "/", "type": 301 }],
+    "predeploy": ["node apps/web/scripts/build.mjs --release"],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          },
+          {
+            "key": "X-Content-Type-Options",
+            "value": "nosniff"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, s-maxage=3600" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate, s-maxage=3600" }
+        ]
+      },
+      {
+        "source": "/@(styles|app|theme|fireworks|solutions).*.@(css|js)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      },
+      {
+        "source": "/fonts/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      },
+      {
+        "source": "/media/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      },
+      {
+        "source": "/icon.svg",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      }
+    ]
+  }
+}

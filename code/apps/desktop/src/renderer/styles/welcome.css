@@ -1,0 +1,751 @@
+/* The wide window: what to do on the left, and on the right the thing it is about. All of it stands
+   in one landscape, a field of snow at first light. */
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 448fr) minmax(0, 632fr);
+  transition: grid-template-columns 0.7s var(--glide);
+}
+/* The sign-in and the choice have little to say: the MacBook takes the room. */
+.wide:is([data-stage='signin'], [data-stage='choice']) {
+  grid-template-columns: minmax(384px, 404fr) minmax(0, 676fr);
+}
+/* Snow lies on the title until a gust has passed over it (snow.ts). */
+.display[data-covered] {
+  background: linear-gradient(
+      90deg,
+      var(--ink) calc(var(--blown) - 9px),
+      #ffffff calc(var(--blown) + 9px)
+    )
+    text;
+  color: transparent;
+}
+.wide-form {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 30px 36px 28px 56px;
+  -webkit-app-region: drag;
+}
+.wide-form :is(button, input, textarea, a, .dd-list, .pick) {
+  -webkit-app-region: no-drag;
+}
+.wide-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 28px;
+}
+/* Up here the sky is at its deepest. */
+.wide-head .quiet-link:not(:hover) {
+  color: var(--high);
+}
+.lockup {
+  width: 103px;
+  height: 26px;
+}
+#welcome:not([data-stage='setup']) #setup-later,
+#welcome:not([data-stage='setup']) #setup-column,
+#welcome[data-stage='setup'] :is(#welcome-signin, #welcome-choice, #welcome-legal) {
+  display: none;
+}
+.sheet:not(.setup) {
+  margin-block: auto;
+}
+.sheet > .lede {
+  margin-top: 16px;
+}
+
+/* ---------- The ways to sign in (their card: ways.css) ---------- */
+#welcome-signin .display {
+  font-size: 52px;
+}
+#welcome-buttons {
+  margin-top: 30px;
+}
+/* The parts of a new screen come in one after the other. */
+.wide .sheet:not(.setup) > *,
+.legal {
+  animation: rise 0.8s var(--glide) backwards;
+}
+.wide .sheet > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+.wide .sheet > :nth-child(n + 3) {
+  animation-delay: 0.12s;
+}
+.legal {
+  animation-delay: 0.2s;
+}
+
+/* While the browser has the sign-in */
+.waiting {
+  margin-top: 38px;
+}
+.waiting p {
+  margin: 20px 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.waiting b {
+  display: block;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.waiting-bar {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--ground-2);
+}
+.waiting-bar i {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: to-and-fro 1.7s ease-in-out infinite alternate;
+}
+@keyframes to-and-fro {
+  to {
+    transform: translateX(164%);
+  }
+}
+.legal {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  text-wrap: balance;
+}
+.legal .quiet-link {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 450;
+  text-decoration-color: currentColor;
+}
+/* What went wrong stands right under what was pressed. */
+#welcome-error {
+  flex: none;
+  margin: 18px 0 auto;
+}
+.wide-form:has(> #welcome-error:not([hidden])) > .sheet:not(.setup) {
+  margin-bottom: 0;
+}
+.signed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--good);
+  font-size: 14px;
+}
+.signed span {
+  color: var(--muted);
+}
+.signed svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.2;
+}
+#welcome-choice .display {
+  font-size: 48px;
+  white-space: nowrap;
+}
+#welcome-choice .picks {
+  margin: 28px 0 20px;
+}
+#welcome-choice .btn {
+  width: 100%;
+}
+#welcome-switch {
+  display: block;
+  margin: 18px auto 0;
+}
+
+/* ---------- The stage: one scene at a time ---------- */
+.stage {
+  position: relative;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.018);
+  transition:
+    opacity 0.5s ease,
+    transform 0.9s var(--glide),
+    visibility 0s 0.5s;
+}
+.stage[data-scene='mac'] .scene-mac,
+.stage[data-scene='call'] .scene-call,
+.stage[data-scene='makers'] .scene-makers,
+.stage[data-scene='sound'] .scene-sound,
+.stage[data-scene='paper'] .scene-paper {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.6s ease 0.08s,
+    transform 0.9s var(--glide) 0.08s,
+    visibility 0s;
+}
+/* ---------- The MacBook, with ACED on its screen ---------- */
+:is(.scene-mac, .scene-call) {
+  container-type: size;
+}
+.mac {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(101cqw, 128cqh);
+  aspect-ratio: 1600 / 1160;
+  translate: -50.6% -47%;
+  animation: rise 1.1s var(--glide) 0.1s backwards;
+}
+.mac > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Where the lit part lies in macbook.webp: a new picture needs new numbers here. It is set as if it
+   were 675 pixels wide, and drawn as large as it has to be. */
+.mac-screen {
+  position: absolute;
+  top: 4.937%;
+  left: 10.7987%;
+  width: 78.4027%;
+  height: 70.2347%;
+  container-type: size;
+}
+.mac-desk {
+  position: relative;
+  width: 675px;
+  height: 438.4px;
+  overflow: clip;
+  scale: tan(atan2(100cqw, 675px));
+  transform-origin: 0 0;
+  /* Round at the top, and around the camera. */
+  clip-path: path(
+    'M0 7a7 7 0 0 1 7-7H293.2q3 0 3 3v7.4q0 4 4 4h74.6q4 0 4-4V3q0-3 3-3H668a7 7 0 0 1 7 7V438.4H0z'
+  );
+}
+.mac-desk > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mac-bar {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  height: 16.5px;
+  padding: 0 11px;
+  color: #ffffff;
+  font-size: 6.6px;
+  font-weight: 500;
+  line-height: 1;
+}
+.mac-bar b {
+  font-weight: 700;
+}
+.mac-bar i {
+  flex: 1;
+}
+.mac-bar svg {
+  width: 7px;
+  height: 8.6px;
+  fill: currentColor;
+  stroke: none;
+}
+.mac-bar .mac-wifi {
+  width: 9.4px;
+  height: 7px;
+}
+.mac-bar .mac-cell {
+  width: 13px;
+  height: 6.4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.mac-bar .mac-cell .fill {
+  fill: currentColor;
+  stroke: none;
+}
+/* Under the camera, where the eyes are in a call. */
+.mac-aced {
+  --x: 87px;
+  --y: 30px;
+  --w: 501px;
+}
+.mac-aced:not([data-on]) {
+  visibility: hidden;
+}
+
+/* What cannot be seen does not keep the computer busy. */
+.stage:not([data-scene='call']) .scene-call * {
+  animation-play-state: paused;
+}
+/* A call in the whole screen: beside the camera it stays dark, as macOS leaves it. */
+.mac-call {
+  background: #06080c;
+}
+.mac-call .film {
+  inset: 16.5px 0 0;
+  height: auto;
+}
+.mac-call .demo {
+  right: 13px;
+  bottom: 12px;
+  left: 13px;
+  zoom: 1.05;
+}
+.film,
+.film :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film :is(img, video) {
+  object-fit: cover;
+  object-position: 47% 50%;
+}
+.film video {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.film video[data-on] {
+  opacity: 1;
+}
+/* ACED over the call: the same glass as in the interview */
+.demo {
+  position: absolute;
+  z-index: 2;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  height: var(--demo, 176px);
+  overflow: clip;
+  box-shadow:
+    inset 0 0 0 var(--line) rgba(0, 0, 0, 0.62),
+    0 22px 44px -14px rgba(8, 18, 44, 0.6);
+  animation: demo-in 0.9s var(--glide) 0.35s backwards;
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+}
+.demo .g-bar {
+  -webkit-app-region: no-drag;
+}
+.demo .g-body {
+  position: relative;
+  padding-bottom: 4px;
+}
+.demo .g-flag {
+  display: none;
+}
+.demo[data-held] .g-flag {
+  display: inline-block;
+}
+.demo[data-asking] .g-answer {
+  opacity: 0.34;
+}
+.demo[data-dimmed] {
+  --tint: 0.2;
+  box-shadow: none;
+}
+.demo[data-dimmed] .g-bar {
+  opacity: 0;
+}
+.demo[data-dimmed] .g-body {
+  opacity: 0.6;
+}
+.demo[data-dimmed] .g-q {
+  opacity: 0;
+}
+.demo[data-gone] {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+  transition:
+    opacity 0.3s ease,
+    transform 0.5s var(--glide);
+}
+.demo {
+  transition:
+    height 0.6s var(--glide),
+    --tint 0.35s ease,
+    box-shadow 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.6s var(--glide);
+}
+.demo :is(.g-bar, .g-body, .g-q) {
+  transition: opacity 0.35s ease;
+}
+
+/* ---------- Who can write the answers ---------- */
+.scene-makers {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  padding: 0 54px 0 24px;
+}
+.scene-makers p {
+  font-size: 15px;
+  text-align: center;
+}
+.scene-makers p:not([data-tone='warn']) {
+  color: var(--muted);
+}
+.scene-makers ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.scene-makers li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 94px;
+  border-radius: 16px;
+  transition:
+    background-color 0.3s ease,
+    opacity 0.3s ease;
+}
+.scene-makers img {
+  width: auto;
+  max-width: 138px;
+  height: 26px;
+}
+.scene-makers li:is([data-maker='gemini'], [data-maker='groq'], [data-maker='mistral']) img {
+  height: 29px;
+}
+.scene-makers li:is([data-maker='openrouter'], [data-maker='deepseek']) img {
+  height: 23px;
+}
+.scene-makers:has([data-on]) li:not([data-on]) {
+  opacity: 0.45;
+}
+.scene-makers li[data-on] {
+  background: #ffffff;
+  box-shadow: 0 10px 20px -12px rgba(24, 54, 108, 0.36);
+}
+.scene-makers li[data-on]::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 6px;
+  height: 11px;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+
+/* ---------- The Windows Sound window, as it opens ---------- */
+.scene-sound {
+  display: grid;
+  place-items: center;
+}
+.w-sound {
+  position: relative;
+  width: 404px;
+  background: #f0f0f0;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.22),
+    0 26px 54px -16px rgba(17, 24, 40, 0.42);
+  color: #111111;
+  font:
+    400 12.5px/16px 'Segoe UI',
+    system-ui,
+    sans-serif;
+}
+.w-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 31px;
+  padding: 0 0 0 10px;
+  background: #ffffff;
+}
+.w-top svg {
+  width: 15px;
+  height: 15px;
+  fill: #5d6b7d;
+  stroke: none;
+}
+.w-top span {
+  margin-left: auto;
+  padding: 0 16px;
+  font-size: 11px;
+}
+.w-tabs {
+  display: flex;
+  padding: 11px 11px 0;
+}
+.w-tabs :is(b, i) {
+  padding: 3px 9px 4px;
+  border: 1px solid #d9d9d9;
+  border-width: 1px 1px 0 0;
+  background: #f0f0f0;
+  font-style: normal;
+  font-weight: 400;
+}
+.w-tabs b {
+  position: relative;
+  margin: -2px 0 -1px;
+  padding-top: 5px;
+  border-left-width: 1px;
+  background: #ffffff;
+}
+.w-page {
+  margin: 0 11px;
+  padding: 18px 15px 14px;
+  border: 1px solid #d9d9d9;
+  background: #ffffff;
+}
+.w-list {
+  position: relative;
+  height: 232px;
+  margin-top: 11px;
+  border: 1px solid #828790;
+}
+.w-buttons,
+.w-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+}
+.w-buttons {
+  margin-top: 12px;
+}
+.w-foot {
+  padding: 9px 11px 11px;
+}
+.w-sound s {
+  min-width: 74px;
+  border: 1px solid #adadad;
+  background: #e1e1e1;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+.w-buttons s:first-child {
+  margin-right: auto;
+}
+.w-sound[data-at='away'] .w-buttons s,
+.w-foot s:last-child {
+  border-color: #cfcfcf;
+  background: #ececec;
+  color: #9b9b9b;
+}
+.w-dev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 66px;
+  padding: 0 12px;
+  transition: background-color 0.18s ease;
+}
+.w-sound:not([data-at='away']) [data-dev='headphones'] {
+  background: #cce8ff;
+}
+.w-dev > svg {
+  width: 38px;
+  height: 38px;
+  stroke: #4b5563;
+  stroke-width: 1.5;
+}
+.w-dev span b {
+  display: block;
+  font-weight: 400;
+}
+.w-dev span {
+  color: #6d6d6d;
+}
+.w-dev span b {
+  color: #111111;
+}
+.w-dev em {
+  color: inherit;
+}
+.w-ok {
+  position: absolute;
+  bottom: 9px;
+  left: 37px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2f9e44;
+  box-shadow: 0 0 0 1.5px #ffffff;
+  transition:
+    opacity 0.2s ease,
+    transform 0.45s var(--spring);
+}
+.w-dev[data-is='Ready'] .w-ok {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.w-dev:not([data-is='Default Communications Device']) .w-phone,
+.w-dev[data-is='Default Communications Device'] .w-tick {
+  display: none;
+}
+.w-ok svg {
+  width: 11px;
+  height: 11px;
+  stroke: #ffffff;
+  stroke-width: 3.4;
+}
+.w-menu {
+  position: absolute;
+  top: 98px;
+  left: 103px;
+  width: 252px;
+  padding: 3px 2px;
+  background: #f2f2f2;
+  box-shadow:
+    0 0 0 1px #a0a0a0,
+    5px 6px 12px rgba(17, 20, 27, 0.24);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+.w-sound[data-menu] .w-menu {
+  opacity: 1;
+}
+.w-menu span {
+  position: relative;
+  display: block;
+  padding: 3px 12px 4px 34px;
+}
+.w-menu u {
+  display: block;
+  height: 1px;
+  margin: 4px 3px 4px 32px;
+  background: #d7d7d7;
+  text-decoration: none;
+}
+.w-menu [data-pick] {
+  white-space: nowrap;
+  transition: background-color 0.12s ease 0.34s;
+}
+.w-sound[data-at='device'] [data-pick='device'],
+.w-sound[data-at='calls'] [data-pick='calls'] {
+  background: #91c9f7;
+}
+.w-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 23px;
+  overflow: visible;
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 1.1;
+  filter: drop-shadow(1px 2px 2px rgba(17, 20, 27, 0.3));
+  translate: var(--x) var(--y);
+  transition: translate 0.72s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.m-access {
+  width: 430px;
+  border-radius: 13px;
+  overflow: clip;
+  background: #ececec;
+  box-shadow:
+    0 0 0 1px rgba(17, 20, 27, 0.16),
+    0 26px 54px -16px rgba(17, 24, 40, 0.42);
+  color: #1c1c1e;
+  font:
+    400 13px/18px -apple-system,
+    system-ui,
+    sans-serif;
+}
+.m-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 18px;
+}
+.m-top i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.m-top i:nth-child(2) {
+  background: #febc2e;
+}
+.m-top i:nth-child(3) {
+  background: #28c840;
+}
+.m-top b {
+  margin-left: 12px;
+  font-weight: 600;
+}
+.m-access > p {
+  padding: 8px 20px 12px;
+  color: #6b6b70;
+}
+.m-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 20px 24px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+}
+.m-row span {
+  flex: 1;
+}
+.m-flip {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: #0a7aff;
+}
+.m-flip::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+.scene-sound[data-platform='darwin'] .w-sound,
+.scene-sound:not([data-platform='darwin']) .m-access {
+  display: none;
+}
+
+/* ---------- Their resume ---------- */
+.scene-paper {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 22px;
+}
+/* As large as the window lets it lie there. */
+.scene-paper .resume-view {
+  width: min(520px, 88%);
+  max-height: calc(100vh - 158px);
+}
+.page-note {
+  color: var(--muted);
+  font-size: 14px;
+}

@@ -1,0 +1,53 @@
+# The free Mac beta: unsigned (ad-hoc), so it is opened once with "Open Anyway". A tag such as
+# mac-beta-v0.2.0 builds both Mac installers, checks them and keeps them for the release.
+# It sets no update feed: an unsigned Mac app cannot update itself, so Mac users download again.
+name: Mac beta
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: code
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    env:
+      # Build machines have no sound device.
+      SMOKE_NO_SOUND: '1'
+      ACED_BUILD_API_BASE: ${{ vars.ACED_BUILD_API_BASE }}
+      ACED_BUILD_FIREBASE_API_KEY: ${{ vars.ACED_BUILD_FIREBASE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.5.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+          cache-dependency-path: code/pnpm-lock.yaml
+      - name: The app knows its server, so that people can sign in
+        run: test -n "$ACED_BUILD_API_BASE" && test -n "$ACED_BUILD_FIREBASE_API_KEY"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm package
+      - name: The ad-hoc signature is whole, so macOS offers "Open Anyway", not "damaged"
+        run: |
+          for app in apps/desktop/release/mac*/Aced.app; do
+            codesign --verify --deep --strict --verbose=2 "$app"
+            lipo -archs "$app/Contents/MacOS/Aced"
+          done
+      - run: pnpm smoke:package
+      - name: Checksums
+        working-directory: code/apps/desktop/release
+        run: shasum -a 256 Aced-mac-*.dmg | tee SHA256SUMS-mac.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aced-mac-beta
+          path: |
+            code/apps/desktop/release/Aced-mac-*.dmg
+            code/apps/desktop/release/SHA256SUMS-mac.txt
+          if-no-files-found: error
+          retention-days: 2

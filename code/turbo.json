@@ -1,0 +1,13 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "packages/core/src/**",
+    "scripts/brand/**",
+    "apps/desktop/src/renderer/fonts/**",
+    "apps/desktop/src/renderer/media/**"
+  ],
+  "tasks": {
+    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "typecheck": { "dependsOn": ["^build"] }
+  }
+}

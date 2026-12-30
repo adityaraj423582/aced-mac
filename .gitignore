@@ -1,0 +1,31 @@
+node_modules/
+dist/
+release/
+.turbo/
+coverage/
+test-results/
+.local/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+.DS_Store
+Thumbs.db
+.vscode/
+.firebase/
+.secret*
+
+# Attachments from other tools
+.codex-attachments/
+
+# Yours alone, never uploaded: notes, a profile
+/private/
+# The icon that opens the dashboard holds the paths of one computer
+/*.lnk
+.claude/settings.local.json

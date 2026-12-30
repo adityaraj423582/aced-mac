@@ -1,0 +1,7 @@
+{
+  "name": "@aced/dashboard",
+  "description": "The owner's dashboard: the customers, the money, the keys and the models of ACED's server.",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs"
+}

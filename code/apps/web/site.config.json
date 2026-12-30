@@ -1,0 +1,15 @@
+{
+  "operator": "ACED",
+  "address": "Mumbai, Maharashtra, India",
+  "country": "India",
+  "courts": "Mumbai, Maharashtra",
+  "email": "support@aced.co.in",
+  "domain": "aced.co.in",
+  "effectiveDate": "30 December 2026",
+  "releaseRepo": "adityaraj423582/aced-releases",
+  "macAvailable": true,
+  "accountsOpen": true,
+  "interviewPacksOpen": true,
+  "managedWindowsRelease": "v0.2.5",
+  "managedMacRelease": "v0.2.4"
+}

@@ -1,0 +1,142 @@
+/* What every screen of the app shares: type, motion, and how controls behave. */
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/geist.woff2') format('woff2');
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+}
+:root {
+  --sans: 'Geist', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Geist Mono', Consolas, monospace;
+  /* Things that move across the window glide; things that are pressed or picked spring. */
+  --glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: linear(
+    0,
+    0.036,
+    0.122,
+    0.235,
+    0.357,
+    0.477,
+    0.588,
+    0.687,
+    0.772,
+    0.842,
+    0.898,
+    0.941,
+    0.973,
+    0.995,
+    1.009,
+    1.018,
+    1.022,
+    1.023,
+    1.022,
+    1.02,
+    1.017,
+    1.014,
+    1.011,
+    1.008,
+    1
+  );
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+body {
+  font: 400 15px/1.5 var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+:is(button, input, textarea) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-app-region: no-drag;
+}
+:is(h1, h2, p, ul, ol, dl, dd, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+:is(ul, ol) {
+  list-style: none;
+}
+:is(input, textarea) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+svg.solid,
+svg .fill {
+  fill: currentColor;
+  stroke: none;
+}
+.lockup,
+.g-lockup,
+.g-mark {
+  fill: currentColor;
+  stroke: none;
+}
+[hidden] {
+  display: none !important;
+}
+:focus {
+  outline: none;
+}
+kbd {
+  font-family: var(--sans);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+/* It shows while the pointer is over what scrolls. */
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 5px;
+}
+:hover::-webkit-scrollbar-thumb {
+  background: var(--thumb, rgba(120, 130, 150, 0.4)) padding-box;
+}
+/* Nothing of the app shows until it is known which screen comes first. */
+.booting .shell {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

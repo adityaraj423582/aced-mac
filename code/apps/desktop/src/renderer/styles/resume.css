@@ -1,0 +1,264 @@
+/* A resume as the paper it is (resume-sheet.ts), in setup and on the app's own page, and in a size to be
+   read (resume-viewer.ts). The view is the room it may take; the sheet has the shape of the page. */
+.resume-view {
+  display: grid;
+  justify-items: center;
+}
+.resume-paper {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+}
+.sheet-page {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 9.4% 9.2%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--sheet);
+  color: #2b303a;
+  font-size: 2.3cqw;
+  line-height: 1.5;
+}
+/* The page of its own file, point for point */
+.sheet-page canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+@property --shown {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+.sheet-page .is-arriving {
+  background: #ffffff;
+  mask-image: linear-gradient(#000 calc(var(--shown) - 22%), transparent var(--shown));
+  animation: lay-out 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes lay-out {
+  to {
+    --shown: 122%;
+  }
+}
+/* Longer than what is seen: it runs out at the foot. */
+.sheet-page[data-runs-on]::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 14%;
+  background: linear-gradient(rgba(255, 255, 255, 0), #ffffff 82%);
+}
+/* The whole sheet opens it. */
+.sheet-open {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+.sheet-open:disabled {
+  cursor: default;
+}
+[data-shows='nothing'] .sheet-open {
+  cursor: pointer;
+}
+.sheet-open svg {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  padding: 9px;
+  border-radius: 50%;
+  background: rgba(17, 20, 27, 0.78);
+  stroke: #ffffff;
+  opacity: 0;
+  transform: scale(0.86);
+  transition:
+    opacity 0.2s ease,
+    transform 0.45s var(--spring);
+}
+:is([data-shows='page'], [data-shows='words']) .sheet-open:is(:hover, :focus-visible) svg {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Words that came without a file, set as a page ---------- */
+.sheet-page h3 {
+  margin: 0;
+  color: #11141b;
+  font-size: 2.5em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.sheet-page h4 {
+  margin: 1.5em 0 0.5em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgba(17, 20, 27, 0.14);
+  color: #11141b;
+  font-size: 1.08em;
+  font-weight: 650;
+}
+.sheet-page p {
+  margin: 0.22em 0 0;
+}
+.sheet-page h3 + p {
+  margin-top: 0.5em;
+  color: #6c727e;
+}
+.sheet-page li {
+  position: relative;
+  margin-top: 0.22em;
+  padding-left: 1.3em;
+}
+.sheet-page li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0.35em;
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 50%;
+  background: #6c727e;
+}
+.sheet-page.is-new > * {
+  animation: rise 0.6s var(--glide) backwards;
+  animation-delay: calc(min(var(--i, 0), 18) * 34ms);
+}
+.ghost,
+.ghost-gap {
+  display: block;
+  width: var(--w);
+  height: 0.8em;
+  margin-top: 1.05em;
+  border-radius: 0.3em;
+  background: rgba(24, 54, 108, 0.1);
+}
+.ghost:first-child {
+  height: 1.7em;
+  margin: 0 0 0.4em;
+}
+.ghost-gap {
+  height: 1.1em;
+  background: none;
+}
+/* No resume yet: the page waits for one like a sheet of frosted glass. */
+[data-shows='nothing'] .sheet-page {
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 0 0 1px rgba(24, 54, 108, 0.06),
+    0 26px 50px -24px rgba(24, 54, 108, 0.42);
+  backdrop-filter: blur(22px) saturate(1.2);
+}
+/* One is being opened: the lines catch the light, unless it is there at once. */
+[data-shows='opening'] .ghost {
+  background: linear-gradient(
+      100deg,
+      rgba(24, 54, 108, 0.08) 40%,
+      rgba(47, 98, 192, 0.26) 50%,
+      rgba(24, 54, 108, 0.08) 60%
+    )
+    0 0 / 300% 100%;
+  animation:
+    fade-in 0.25s 0.16s backwards,
+    being-read 1.5s linear infinite;
+}
+@keyframes being-read {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- In a size to be read ---------- */
+.reading {
+  position: fixed;
+  inset: 22px 28px 34px;
+  box-sizing: border-box;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: clip;
+  background: rgba(214, 226, 243, 0.74);
+  backdrop-filter: blur(36px) saturate(1.3);
+  color: var(--text);
+  animation: fade-in 0.28s ease;
+  -webkit-app-region: no-drag;
+}
+.reading::backdrop {
+  background: none;
+}
+.reading header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  padding: 21px 64px 26px 28px;
+  background: linear-gradient(rgba(214, 226, 243, 0.96) 38%, rgba(214, 226, 243, 0));
+  -webkit-app-region: drag;
+}
+.reading header b {
+  display: block;
+  font-size: 15px;
+  font-weight: 580;
+  letter-spacing: -0.013em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reading .wide-close {
+  -webkit-app-region: no-drag;
+}
+.reading .wide-close:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.reading-room {
+  display: grid;
+  align-content: start;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 66px 0 44px;
+  overflow-y: auto;
+  scrollbar-gutter: stable both-edges;
+}
+.paper .reading-room:focus-visible {
+  outline: none;
+}
+.reading-page {
+  position: relative;
+  box-sizing: border-box;
+  width: min(780px, 100vw - 220px);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: var(--sheet);
+  transform-origin: 0 0;
+}
+.reading-page canvas {
+  display: block;
+}
+/* The words, set as a page, are as long as they are. */
+.reading-page.sheet-page {
+  height: auto;
+  min-height: 1103px;
+  padding: 72px 76px;
+  font-size: 15.5px;
+}

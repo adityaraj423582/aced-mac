@@ -1,0 +1,191 @@
+/* The card of frosted glass that everything on the light screens lies on, and the light that glides to
+   one of its lines. First come the ways to sign in (scripts/brand/marks.mjs) and the row for an email; the
+   page that opens in the browser carries this file too. */
+.ways {
+  --rim: 5px;
+  --cool: 24, 54, 108;
+  position: relative;
+  isolation: isolate;
+  padding: var(--rim);
+  border-radius: 21px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(26px) saturate(1.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 0 0 1px rgba(var(--cool), 0.07),
+    0 2px 4px rgba(var(--cool), 0.05),
+    0 26px 50px -24px rgba(var(--cool), 0.42);
+}
+/* The first one is lit. The light glides to whichever is pointed at, and back again. */
+.ways::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: anchor(top) var(--rim) anchor(bottom);
+  position-anchor: --lit;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(var(--cool), 0.12),
+    0 1px 2px rgba(var(--cool), 0.08),
+    0 10px 20px -12px rgba(var(--cool), 0.36);
+  transition:
+    top 0.42s var(--glide),
+    bottom 0.42s var(--glide),
+    opacity 0.3s ease;
+}
+.ways:not(:has(.way:is(:hover, :focus-visible), .way-mail:focus-within)) .way:first-child,
+.ways:not(:has(.way:hover)) .way:focus-visible,
+.ways:not(:has(.way:hover)) .way-mail:focus-within,
+.way:hover {
+  anchor-name: --lit;
+}
+.way,
+.way-mail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 54px;
+  padding: 0 16px 0 18px;
+  gap: 15px;
+  border-radius: 16px;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 540;
+  letter-spacing: -0.014em;
+  text-align: left;
+  white-space: nowrap;
+}
+.way-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  stroke: none;
+}
+/* Four full squares look larger than a letter of the same size. */
+[data-way='microsoft'] .way-mark {
+  width: 18px;
+  height: 18px;
+  margin-inline: 1px;
+}
+.way-on {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  fill: none;
+  stroke: rgb(var(--cool));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0.38;
+  transition:
+    opacity 0.2s ease,
+    transform 0.45s var(--spring);
+}
+.way:is(:hover, :focus-visible) .way-on {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+.way:active {
+  opacity: 0.62;
+}
+.ways .way:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+/* A browser that cannot move the light puts one on each. */
+@supports not (anchor-name: --lit) {
+  .ways::before {
+    display: none;
+  }
+  .way:first-child,
+  .way:hover,
+  .way-mail:focus-within {
+    background: #ffffff;
+  }
+}
+
+/* Email, below a line */
+.way-apart {
+  margin-top: calc(2 * var(--rim) + 1px);
+}
+.way-apart::before {
+  content: '';
+  position: absolute;
+  top: calc(-1px - var(--rim));
+  right: 13px;
+  left: 13px;
+  height: 1px;
+  background: rgba(var(--cool), 0.1);
+}
+.way-letter {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.way-mail {
+  padding-right: 9px;
+}
+.way-mail input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+}
+.way-mail input::placeholder {
+  color: var(--ink);
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+.way-mail input:focus {
+  outline: none;
+  box-shadow: none;
+}
+.way-mail input:focus::placeholder {
+  opacity: 0.45;
+}
+.way-mail button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -2px;
+  border-radius: 11px;
+  color: rgb(var(--cool));
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.45s var(--spring);
+}
+.way-mail button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0.38;
+}
+.way-mail:has(input:not(:placeholder-shown)) button {
+  background: var(--ink);
+  color: #ffffff;
+}
+.way-mail:has(input:not(:placeholder-shown)) button svg {
+  opacity: 1;
+}
+.way-mail button:active {
+  transform: scale(0.94);
+}

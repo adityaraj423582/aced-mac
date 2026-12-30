@@ -1,0 +1,338 @@
+<!-- ACED for Mac. The laptop is computer-drawn; its screen is part of the page and shows each step. -->
+<section id="mac" class="section mac" data-mac-part data-step="3" data-chip="arm">
+  <div class="wrap mac-grid">
+    <div class="mac-side">
+      <header class="section-head">
+        <h2>ACED <em>for Mac.</em></h2>
+        <p class="sub">The same ACED, for macOS 14.2 or later.</p>
+      </header>
+      <div class="switch mac-chip" role="group" aria-label="The chip in your Mac">
+        <button type="button" aria-pressed="true" data-mac-chip="arm">Apple silicon</button>
+        <button type="button" aria-pressed="false" data-mac-chip="intel">Intel</button>
+      </div>
+      <div class="mac-get">{{macDownloads}}</div>
+      <p class="mac-first">
+        macOS may ask you to confirm the first time. <a href="#install-help">See how</a>
+      </p>
+    </div>
+
+    <div class="mac-stage" aria-hidden="true">
+      <div class="mac-laptop">
+        <picture class="mac-day"
+          ><source
+            type="image/avif"
+            srcset="/media/laptop/mac-day-1000.avif 1000w, /media/laptop/mac-day-2000.avif 2000w"
+            sizes="(min-width: 921px) 980px, 120vw" />
+          <img
+            src="/media/laptop/mac-day-1000.webp"
+            srcset="/media/laptop/mac-day-1000.webp 1000w, /media/laptop/mac-day-2000.webp 2000w"
+            sizes="(min-width: 921px) 980px, 120vw"
+            alt=""
+            width="1000"
+            height="750"
+            loading="lazy"
+        /></picture>
+        <picture class="mac-night"
+          ><source
+            type="image/avif"
+            srcset="
+              /media/laptop/mac-night-1000.avif 1000w,
+              /media/laptop/mac-night-2000.avif 2000w
+            "
+            sizes="(min-width: 921px) 980px, 120vw" />
+          <img
+            src="/media/laptop/mac-night-1000.webp"
+            srcset="
+              /media/laptop/mac-night-1000.webp 1000w,
+              /media/laptop/mac-night-2000.webp 2000w
+            "
+            sizes="(min-width: 921px) 980px, 120vw"
+            alt=""
+            width="1000"
+            height="750"
+            loading="lazy"
+        /></picture>
+
+        <div class="mac-screen" data-mac-screen>
+          <svg hidden>
+            <symbol id="mac-apple" viewBox="0 0 256 315"><path d="{{appleMark}}" /></symbol>
+          </svg>
+          <picture class="mac-wall mac-day"
+            ><source type="image/avif" srcset="/media/plans/k2.avif" />
+            <img src="/media/plans/k2.webp" alt="" width="840" height="691" loading="lazy"
+          /></picture>
+          <picture class="mac-wall mac-night"
+            ><source type="image/avif" srcset="/media/plans/everest.avif" />
+            <img src="/media/plans/everest.webp" alt="" width="840" height="691" loading="lazy"
+          /></picture>
+
+          <div class="mac-menubar">
+            <svg class="mac-apple"><use href="#mac-apple" /></svg><b>Finder</b><span>File</span
+            ><span>Edit</span><span>View</span><span>Window</span><span>Help</span><i></i
+            ><svg viewBox="0 0 28 14">
+              <rect x="1" y="1.5" width="22" height="11" rx="3.4" />
+              <path
+                class="fill"
+                d="M3.2 5.4a1.7 1.7 0 0 1 1.7-1.7h11.6v6.6H4.9a1.7 1.7 0 0 1-1.7-1.7z"
+              />
+              <path d="M25.6 5.4v3.2" /></svg
+            ><svg viewBox="0 0 20 14">
+              <path d="M2 5.2a11.5 11.5 0 0 1 16 0M4.9 8.2a7.3 7.3 0 0 1 10.2 0" />
+              <path class="fill" d="M7.6 10.6a3.6 3.6 0 0 1 4.8 0L10 13z" /></svg
+            ><span>Tue 10:41</span>
+          </div>
+
+          <!-- 1. The Apple menu, and what it says about this Mac -->
+          <div class="mac-scene">
+            <div class="mac-menu">
+              <span>About This Mac</span><i></i><span>System Settings…</span><span>App Store…</span
+              ><i></i><span>Sleep</span><span>Restart…</span>
+            </div>
+            <div class="mac-win mac-about">
+              <p class="mac-dots"><i></i><i></i><i></i></p>
+              <img
+                class="mac-day"
+                src="/media/laptop/mac-day-1000.webp"
+                alt=""
+                width="1000"
+                height="750"
+                loading="lazy"
+              />
+              <img
+                class="mac-night"
+                src="/media/laptop/mac-night-1000.webp"
+                alt=""
+                width="1000"
+                height="750"
+                loading="lazy"
+              />
+              <b>MacBook Air</b>
+              <dl>
+                <div class="mac-row is-arm">
+                  <dt>Chip</dt>
+                  <dd>Apple M3</dd>
+                </div>
+                <div class="mac-row is-intel">
+                  <dt>Processor</dt>
+                  <dd>Intel Core i5</dd>
+                </div>
+                <div>
+                  <dt>Memory</dt>
+                  <dd>16 GB</dd>
+                </div>
+                <div>
+                  <dt>macOS</dt>
+                  <dd>Sonoma 14.6</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- 2. The downloaded file, open: the app goes into the folder -->
+          <div class="mac-scene">
+            <div class="mac-win mac-disk">
+              <div class="mac-bar">
+                <p class="mac-dots"><i></i><i></i><i></i></p>
+                <b>Aced</b>
+              </div>
+              <p class="mac-app" data-name="Aced">
+                <img src="/media/app-icon.svg" alt="" width="64" height="64" />
+              </p>
+              <svg class="mac-arrow" viewBox="0 0 60 20">
+                <path d="M2 10h53M47 2.5 55.5 10 47 17.5" />
+              </svg>
+              <p class="mac-app mac-folder" data-name="Applications">
+                <svg viewBox="0 0 64 54">
+                  <defs>
+                    <linearGradient id="mac-folder-back" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#5db1ec" />
+                      <stop offset="1" stop-color="#3385cd" />
+                    </linearGradient>
+                    <linearGradient id="mac-folder-front" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#9bd7fc" />
+                      <stop offset="1" stop-color="#58aeee" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="url(#mac-folder-back)"
+                    d="M3 9.5A5.5 5.5 0 0 1 8.5 4h13.2c1.6 0 3.1.7 4.2 1.9l2.3 2.6c.6.6 1.4 1 2.3 1h25A5.5 5.5 0 0 1 61 15v29H3z"
+                  />
+                  <path
+                    fill="url(#mac-folder-front)"
+                    d="M3 19a4.5 4.5 0 0 1 4.5-4.5h49A4.5 4.5 0 0 1 61 19v25.5a5.5 5.5 0 0 1-5.5 5.5h-47A5.5 5.5 0 0 1 3 44.5z"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#e4f5ff"
+                    stroke-opacity="0.75"
+                    d="M3.6 19.2a4 4 0 0 1 4-4.1h48.8a4 4 0 0 1 4 4.1"
+                  />
+                  <path
+                    fill="none"
+                    stroke="#2f86d2"
+                    stroke-opacity="0.72"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    d="m33.4 24.5-8.2 14.2M30.6 24.5l8.2 14.2M21.5 35.2h12.3M37.6 35.2h4.9"
+                  />
+                </svg>
+              </p>
+              <p class="mac-app mac-carried">
+                <img src="/media/app-icon.svg" alt="" width="64" height="64" />
+              </p>
+            </div>
+          </div>
+
+          <!-- 3. The one permission, then a fresh start -->
+          <div class="mac-scene">
+            <div class="mac-win mac-privacy">
+              <div class="mac-bar">
+                <p class="mac-dots"><i></i><i></i><i></i></p>
+                <b>Privacy &amp; Security</b>
+              </div>
+              <p class="mac-what">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2.5" y="4" width="19" height="13" rx="2.6" />
+                  <path d="M8.5 20.5h7M9.2 10.5v0M12 8v5M14.8 9.5v2" /></svg
+                ><b>Screen &amp; System Audio Recording</b>
+              </p>
+              <ul>
+                <li>
+                  <img
+                    src="/media/calls/zoom-icon.webp"
+                    alt=""
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                  />Zoom<i class="mac-toggle is-on"></i>
+                </li>
+                <li>
+                  <img src="/media/app-icon.svg" alt="" width="44" height="44" />Aced<i
+                    class="mac-toggle"
+                  ></i>
+                </li>
+              </ul>
+            </div>
+            <div class="mac-win mac-ask">
+              <img src="/media/app-icon.svg" alt="" width="64" height="64" />
+              <b>“Aced” starts to hear the call once it is reopened.</b>
+              <p><span>Later</span><span class="is-main">Quit &amp; Reopen</span></p>
+            </div>
+          </div>
+
+          <!-- 4. The interview, with ACED over it -->
+          <div class="mac-scene mac-meet">
+            <div class="mac-win mac-call">
+              <img src="/media/calls/teams.webp" alt="" width="1280" height="720" loading="lazy" />
+              <video
+                width="960"
+                height="540"
+                preload="none"
+                muted
+                playsinline
+                loop
+                disablepictureinpicture
+                disableremoteplayback
+                tabindex="-1"
+                data-mac-film
+              >
+                <source
+                  src="/media/calls/teams-small-av1.mp4"
+                  type="video/mp4; codecs=av01.0.08M.1"
+                />
+                <source src="/media/calls/teams-small.mp4" type="video/mp4" />
+              </video>
+              <p class="mac-dots"><i></i><i></i><i></i></p>
+            </div>
+            <p class="mac-sharing">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="4.5" width="18" height="13" rx="2.6" />
+                <path d="M12 14V8.2M9.3 10.7 12 8l2.7 2.7M8.5 20.5h7" /></svg
+              >You are sharing one window<b>Stop</b>
+            </p>
+            <div class="mac-aced ov" data-mac-window>
+              {{macBar}}
+              <div class="ov-body">
+                <p class="ov-q" data-mac-ask>How do you handle a tight deadline?</p>
+                <div class="mac-answer">
+                  <div>
+                    {{windowWriting}}
+                    <div data-mac-say>
+                      <p class="ov-say">I cut scope first and protect what people need most.</p>
+                      <p class="ov-ln ov-pt">Agree on what must ship, the same day.</p>
+                      <p class="ov-ln ov-pt">Show progress daily, with no surprises.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {{windowDock}}
+            </div>
+          </div>
+
+          <div class="mac-dock">
+            <span
+              ><img
+                src="/media/calls/meet-icon.webp"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy" /></span
+            ><span
+              ><img
+                src="/media/calls/zoom-icon.webp"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy" /></span
+            ><span
+              ><img
+                src="/media/calls/teams-icon.webp"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy" /></span
+            ><span
+              ><img
+                src="/media/calls/slack-icon.webp"
+                alt=""
+                width="44"
+                height="44"
+                loading="lazy" /></span
+            ><i></i
+            ><span class="mac-mine"
+              ><img src="/media/app-icon.svg" alt="" width="44" height="44"
+            /></span>
+          </div>
+          <svg class="mac-pointer" viewBox="0 0 20 24">
+            <path d="M3 1.8v17.4l4.3-4 2.9 6.7 3.1-1.3-2.9-6.6h5.9z" />
+          </svg>
+          <i class="mac-glass"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="mac-row-steps">
+      <ol class="mac-steps">
+        <li>
+          <h3 data-mac-go>Check your chip</h3>
+          <p>Apple menu › About This Mac.</p>
+        </li>
+        <li>
+          <h3 data-mac-go>Drag it in</h3>
+          <p>Aced goes into Applications. Then open it.</p>
+        </li>
+        <li>
+          <h3 data-mac-go>Let it hear the call</h3>
+          <p>Allow Screen &amp; System Audio Recording. The microphone is never opened.</p>
+        </li>
+        <li>
+          <h3 data-mac-go>Share one window</h3>
+          <p>Or one tab. If you share the whole screen, macOS can show ACED.</p>
+        </li>
+      </ol>
+      <button class="round-pause" type="button" aria-label="Pause" data-mac-pause hidden>
+        {{pauseIcons}}
+      </button>
+    </div>
+  </div>
+</section>

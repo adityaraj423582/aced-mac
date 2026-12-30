@@ -1,0 +1,453 @@
+/* Setup: one step at a time. The bars on top say how far along it is, and go back when pressed. What
+   there is to do stands in the same card of frosted glass as the ways to sign in (ways.css). */
+.setup {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 20px;
+}
+.steps-line {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  align-items: center;
+}
+.steps-line .kicker {
+  color: var(--high);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.steps {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+}
+.steps li {
+  flex: 1;
+}
+.steps button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 20px;
+}
+.steps button::before,
+.steps button::after {
+  content: '';
+  position: absolute;
+  top: 8.5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.62);
+}
+.steps button::after {
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.7s var(--glide);
+}
+.steps :is(.done, .now) button::after {
+  transform: none;
+}
+.steps button:not(:disabled):hover::before {
+  background: #ffffff;
+}
+/* The name of a step shows when the pointer rests on its bar. */
+.wl-step-name {
+  position: absolute;
+  z-index: 4;
+  top: 22px;
+  left: 50%;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 26px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50%;
+  transition: opacity 0.15s ease;
+}
+.steps li:first-child .wl-step-name {
+  left: 0;
+  translate: none;
+}
+.steps button:hover .wl-step-name {
+  opacity: 1;
+}
+.setup .title {
+  margin-top: 20px;
+}
+.setup > .lede {
+  margin-top: 13px;
+  font-size: 15.5px;
+  white-space: pre-line;
+}
+
+/* ---------- The card, as tall as what it holds ---------- */
+.setup-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 20px;
+  overflow: hidden auto;
+}
+.setup-body.is-gliding {
+  overflow: hidden;
+}
+/* The light lies on what comes next, and goes to whatever is pointed at or filled in. */
+.setup-body:not(:has(.row:is(:hover, :focus-within))) .pane:not([hidden]) .row[data-next],
+.setup-body:not(:has(.row:hover)) .row:focus-within,
+.setup-body .row:hover {
+  anchor-name: --lit;
+}
+.setup-body::before {
+  transition:
+    top 0.5s var(--glide),
+    bottom 0.5s var(--glide),
+    opacity 0.3s ease;
+}
+.setup-body:has([data-full]:not([hidden])):not(:has(.row:is(:hover, :focus-within)))::before,
+.setup-body:has(#pane-keys:not([hidden]))::before {
+  opacity: 0;
+}
+.row-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(var(--cool), 0.09);
+  color: rgb(var(--cool));
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.row[data-next] .row-n {
+  background: var(--ink);
+  color: #ffffff;
+}
+.row[data-done] {
+  opacity: 0.6;
+}
+.setup-foot {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+.setup-foot .btn-ink {
+  flex: 1;
+}
+#setup-error {
+  flex: none;
+  margin-top: 10px;
+}
+#setup-next.is-quiet {
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(24, 54, 108, 0.14);
+  color: var(--text);
+}
+/* A low window gives its height to the card. */
+@media (max-height: 720px) {
+  .setup {
+    margin-top: 14px;
+  }
+  .setup .title {
+    margin-top: 12px;
+  }
+  .setup > .lede {
+    margin-top: 9px;
+  }
+  .setup-body {
+    margin-top: 14px;
+  }
+}
+/* A step comes in from the side it is on. */
+.setup.is-on > :is(.title, .lede),
+.setup.is-on .pane {
+  animation: step-in 0.62s var(--glide) backwards;
+}
+.setup.is-on > .lede {
+  animation-delay: 0.03s;
+}
+.setup.is-on .pane {
+  animation-delay: 0.06s;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+}
+.setup.is-back > :is(.title, .lede),
+.setup.is-back .pane {
+  animation-name: step-back;
+}
+@keyframes step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+.reveal {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  height: 34px;
+  color: var(--accent);
+  font-size: 14.5px;
+  font-weight: 550;
+}
+.reveal svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+.reveal:hover {
+  color: var(--accent-strong);
+}
+
+/* ---------- Keys ---------- */
+.keys-form {
+  display: grid;
+  gap: 18px;
+}
+.key-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 24px;
+}
+.key-head label {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+.key-head .quiet-link {
+  margin-left: auto;
+  font-size: 13.5px;
+}
+.key-state {
+  color: var(--faint);
+  font-size: 13.5px;
+}
+.key-state[data-set='true'] {
+  color: var(--good);
+}
+.key-line {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.key-line .field {
+  flex: 1;
+  min-width: 0;
+}
+.key-line .btn {
+  height: 46px;
+  padding: 0 17px;
+  border-radius: 13px;
+}
+.key-choice > div {
+  flex: 1;
+}
+.key-card > .field {
+  margin-top: 8px;
+}
+.key-status {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.key-status:empty {
+  display: none;
+}
+.key-status[data-tone='ok'] {
+  color: var(--good);
+}
+.key-status[data-tone='warn'] {
+  color: var(--warn);
+}
+.key-status[data-tone='bad'] {
+  color: var(--bad);
+}
+/* In setup the button below saves, and what is saved shows on each key. */
+#pane-keys .keys-foot > .btn,
+#pane-keys .key-state,
+#pane-keys:not([data-backup]) [data-slot='backup'] {
+  display: none;
+}
+#pane-keys .key-choice {
+  margin-top: 8px;
+}
+#pane-keys {
+  display: grid;
+  gap: 5px;
+  padding: 12px 17px 7px;
+}
+#pane-keys[hidden] {
+  display: none;
+}
+#pane-keys .keys-form {
+  gap: 0;
+}
+#pane-keys .key-card + .key-card {
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(var(--cool), 0.1);
+}
+#pane-keys .key-line :is(.btn, .field) {
+  height: 42px;
+  min-height: 0;
+}
+#pane-keys .key-line .btn {
+  padding: 0 13px;
+}
+
+/* ---------- Your interview ---------- */
+.row .quiet-link {
+  font-size: inherit;
+}
+#resume-meta::after {
+  content: ' · ';
+}
+#resume-text {
+  width: calc(100% - 34px);
+  margin: 4px 17px 12px;
+}
+.pane-more {
+  display: grid;
+  gap: 14px;
+  padding: 8px 17px 12px;
+}
+
+/* ---------- Practice ---------- */
+.asks {
+  display: block;
+  padding: 17px;
+}
+.asks p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.face {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: clip;
+}
+/* Her face in the first picture of the film. */
+.face img {
+  display: block;
+  width: 118px;
+  margin: -3px 0 0 -41px;
+}
+.asks blockquote {
+  margin: 13px 0 18px;
+  font-size: 20px;
+  font-weight: 520;
+  line-height: 1.32;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+#practice-note {
+  padding: 8px 17px 10px;
+}
+
+/* ---------- The payment for interviews with own keys ---------- */
+.asks .pay-price {
+  color: var(--ink);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 56px;
+  letter-spacing: -0.05em;
+}
+.pay .plan-gives {
+  gap: 6px;
+  margin: 10px 0 16px;
+}
+.pay .plan-gives :is(span, b) {
+  display: inline;
+}
+.pay .btn {
+  width: 100%;
+}
+#pay-other {
+  margin: 10px auto 0;
+}
+#pay-status {
+  margin: 6px;
+}
+#pay-check {
+  flex: none;
+}
+
+/* ---------- Ready: press a shortcut and see what it does ---------- */
+.moves button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+  padding: 0 17px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -0.013em;
+  text-align: left;
+}
+.setup-body:not(:has(.moves button:hover)) .pane:not([hidden]) .moves [data-next],
+.moves button:hover {
+  anchor-name: --lit;
+}
+.keys {
+  display: flex;
+  gap: 4px;
+}
+.moves button[data-on] kbd {
+  background: var(--accent);
+  box-shadow: none;
+  color: #ffffff;
+  transform: translateY(1.5px);
+}
+/* The free trial: these come with a plan. */
+.moves .g-planlock {
+  width: 17px;
+  height: 17px;
+  margin-right: -3px;
+  color: var(--faint);
+  stroke-width: 1.8;
+}
+.moves[data-trial] [data-with-plan] .g-planlock {
+  display: block;
+}
+.moves[data-trial] [data-with-plan] .keys {
+  display: none;
+}
+.moves kbd {
+  transition:
+    transform 0.2s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+#ready-sound {
+  margin: 6px;
+}

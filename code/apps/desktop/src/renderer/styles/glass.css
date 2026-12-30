@@ -1,0 +1,1401 @@
+/* The interview window: one flat pane of black titanium with an edge as thin as the screen can draw,
+   and the call shows through it. Everything stands on a grid of four pixels, every control is as tall as the
+   next, and there are four sizes of type: 12 for keys, 13 for controls, 15 to read and 21 for the
+   line to say first. */
+@property --tint {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.82;
+}
+.glass {
+  /* One pixel of the screen. */
+  --line: 1px;
+  --radius: 14px;
+  /* Every control. With 8 around it, its corners run along with those of the pane. */
+  --tall: 28px;
+  --round: 7px;
+  /* What is read starts here. */
+  --left: 16px;
+  --fs: 1;
+  --t1: #f3f4f6;
+  --t2: rgba(238, 240, 244, 0.86);
+  --t3: rgba(232, 235, 241, 0.72);
+  --acc: #a8c6f0;
+  --acc-ink: #14181f;
+  --hair: rgba(255, 255, 255, 0.11);
+  --fill: rgba(255, 255, 255, 0.075);
+  --fill-2: rgba(255, 255, 255, 0.13);
+  --paper: #eceef1;
+  --ink: #15171a;
+  --solid: #232326;
+  --warm: #ecca98;
+  --thumb: rgba(255, 255, 255, 0.24);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius);
+  /* Satin, not shiny: a shade lighter where the light falls on it. */
+  background: linear-gradient(
+    rgb(50 50 53 / var(--tint)),
+    rgb(34 34 36 / var(--tint)) 72px,
+    rgb(27 27 29 / var(--tint))
+  );
+  box-shadow: inset 0 0 0 var(--line) rgba(0, 0, 0, 0.62);
+  color: var(--t1);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+}
+@media (min-resolution: 1.75dppx) {
+  .glass {
+    --line: 0.5px;
+  }
+}
+/* Its edge: a line of light inside a dark one, so that it is sharp over any picture. */
+.glass::before,
+.g-menu::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--line);
+  padding: var(--line);
+  border-radius: calc(var(--radius) - var(--line));
+  background: linear-gradient(
+    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0.17) 30px,
+    rgba(255, 255, 255, 0.13)
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* The same line in blue, for a moment, when an answer arrives. */
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: var(--line);
+  border-radius: calc(var(--radius) - var(--line));
+  box-shadow: inset 0 0 0 1px var(--acc);
+  opacity: 0;
+  pointer-events: none;
+}
+.glass[data-lit]::after {
+  animation: lit 1.1s ease-out;
+}
+@keyframes lit {
+  12% {
+    opacity: 0.8;
+  }
+}
+
+/* ---------- The window: its glass takes the height the page gives it ---------- */
+.shell {
+  position: fixed;
+  top: var(--y, 0);
+  left: var(--x, var(--clear, 0px));
+  display: flex;
+  flex-direction: column;
+  width: var(--w, calc(100vw - var(--clear, 0px)));
+  height: min(var(--h, 100vh), 100vh);
+  overflow: clip;
+  container: glass / inline-size;
+  transition: height 0.32s var(--glide);
+}
+.shell[data-still] {
+  transition: none;
+}
+/* The edges the window is pulled by, on Windows. Elsewhere the system has its own. */
+.g-edges {
+  display: none;
+}
+body[data-own-edges] .g-edges {
+  display: block;
+}
+.g-edges i {
+  position: absolute;
+  z-index: 6;
+  -webkit-app-region: no-drag;
+}
+.g-edges [data-edge='n'],
+.g-edges [data-edge='s'] {
+  right: 14px;
+  left: 14px;
+  height: 7px;
+}
+.g-edges [data-edge='e'],
+.g-edges [data-edge='w'] {
+  top: 14px;
+  bottom: 14px;
+  width: 7px;
+}
+.g-edges [data-edge*='n'] {
+  top: 0;
+}
+.g-edges [data-edge*='s'] {
+  bottom: 0;
+}
+.g-edges [data-edge*='e'] {
+  right: 0;
+}
+.g-edges [data-edge*='w'] {
+  left: 0;
+}
+.g-edges :is([data-edge='ne'], [data-edge='se'], [data-edge='sw'], [data-edge='nw']) {
+  width: 14px;
+  height: 14px;
+}
+/* The mouse pointer is part of a shared screen, and what it points at in here is not. So over the
+   glass it stays a plain arrow, and the edge that can be pulled lights up instead. */
+.shell,
+.shell input {
+  cursor: default;
+}
+.g-edges i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 0 solid var(--acc);
+  opacity: 0;
+  transition: opacity 0.14s;
+}
+.g-edges i:hover::after {
+  opacity: 0.85;
+}
+.g-edges [data-edge*='n']::after {
+  border-top-width: 2px;
+}
+.g-edges [data-edge*='s']::after {
+  border-bottom-width: 2px;
+}
+.g-edges [data-edge*='e']::after {
+  border-right-width: 2px;
+}
+.g-edges [data-edge*='w']::after {
+  border-left-width: 2px;
+}
+.g-edges [data-edge='ne']::after {
+  border-top-right-radius: var(--radius);
+}
+.g-edges [data-edge='se']::after {
+  border-bottom-right-radius: var(--radius);
+}
+.g-edges [data-edge='sw']::after {
+  border-bottom-left-radius: var(--radius);
+}
+.g-edges [data-edge='nw']::after {
+  border-top-left-radius: var(--radius);
+}
+.shell[data-pulled],
+.shell[data-pulled] :is(.g-bar, .home, .g-wait) {
+  -webkit-app-region: no-drag;
+}
+.shell[data-pulled='held'] :is(.g-bar, .home, .g-view, .dock, .home-foot) {
+  pointer-events: none;
+}
+/* The glass a second time, while its window moves under it (pull.ts). */
+.shell[data-twin] {
+  pointer-events: none;
+}
+.shell[data-twin],
+.shell[data-twin] *,
+.shell[data-twin] *::before,
+.shell[data-twin] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+/* The page is told when this dot is on the screen, and with it the second drawing. */
+.g-sign {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  color: rgb(255 255 255 / 0.02);
+  font-size: 2px;
+}
+.shell[data-state='idle'] .live-only,
+.shell[data-state='live'] .idle-only,
+.shell:not([data-view='summary']) .summary-only,
+.shell:not([data-view='warn']) .warn-only,
+.shell[data-view='warn'] .home:not(.warn-only),
+.shell[data-view='summary'] .home,
+.shell:is([data-view='summary'], [data-view='warn']) .home-foot.idle-only {
+  display: none;
+}
+/* It comes up where the user left it, and says so once. */
+.shell.is-up {
+  animation: glass-up 0.36s var(--glide);
+}
+@keyframes glass-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- The bar ---------- */
+.g-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px 0 var(--left);
+  -webkit-app-region: drag;
+}
+.g-mark {
+  flex: none;
+  width: 18px;
+  height: 15.9px;
+  margin-right: 14px;
+}
+.g-lockup {
+  flex: none;
+  width: 79px;
+  height: 20px;
+}
+.g-space {
+  flex: 1;
+}
+.g-state {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  color: var(--t2);
+  white-space: nowrap;
+}
+.g-clock {
+  color: var(--t3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.g-clock:empty {
+  display: none;
+}
+/* What ACED hears: bars that move with the real sound of the call (ear.ts). In silence they are a
+   row of dots. */
+.g-ear,
+.g-wave {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  color: var(--t3);
+}
+.g-ear {
+  height: 12px;
+}
+.g-wave {
+  height: 18px;
+}
+:is(.g-ear, .g-wave)[data-sounding] {
+  color: var(--acc);
+}
+:is(.g-ear, .g-wave) i {
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+}
+.g-ear i {
+  transform: scaleY(calc(2 / 12));
+}
+.g-wave i {
+  transform: scaleY(calc(2 / 18));
+}
+/* Writing: a wave runs through them. */
+:is(.shell[data-writing], .demo[data-phase='write'], .demo[data-phase='think']) .g-ear,
+.shell:is([data-phase='starting'], [data-phase='stopping']) :is(.g-ear, .g-wave) {
+  color: var(--acc);
+}
+:is(.shell[data-writing], .demo[data-phase='write'], .demo[data-phase='think']) .g-ear i,
+.shell:is([data-phase='starting'], [data-phase='stopping']) :is(.g-ear, .g-wave) i {
+  animation: run 1s ease-in-out infinite;
+  animation-delay: calc(var(--at, 0) * 0.09s - 1s);
+}
+@keyframes run {
+  0%,
+  60%,
+  100% {
+    transform: scaleY(0.2);
+  }
+  28% {
+    transform: scaleY(0.84);
+  }
+}
+.demo:is([data-phase='wait'], [data-phase='idle']) .g-ear {
+  color: var(--acc);
+}
+.demo:is([data-phase='wait'], [data-phase='idle']) .g-ear i {
+  animation: hear 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--at, 0) * -0.41s);
+}
+@keyframes hear {
+  40% {
+    transform: scaleY(0.86);
+  }
+  70% {
+    transform: scaleY(0.4);
+  }
+}
+.g-ear i:nth-child(2) {
+  --at: 1;
+}
+.g-ear i:nth-child(3) {
+  --at: 2;
+}
+.g-ear i:nth-child(4) {
+  --at: 3;
+}
+.g-ear i:nth-child(5) {
+  --at: 4;
+}
+
+/* ---------- Controls ---------- */
+.glass button {
+  border-radius: var(--round);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease,
+    opacity 0.12s ease;
+}
+.glass button:disabled {
+  opacity: 0.4;
+}
+.glass :is(button, input):focus-visible {
+  outline: 1.5px solid var(--acc);
+  outline-offset: 1px;
+}
+.glass kbd {
+  color: var(--t3);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+.g-tools {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+.g-tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tall);
+  height: var(--tall);
+  border-radius: var(--round);
+  color: var(--t2);
+}
+.g-tool svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+.g-text {
+  flex: none;
+  height: var(--tall);
+  padding: 0 8px;
+  color: var(--t2);
+}
+.glass :is(.g-tool, .g-text, .g-turns button):not(:disabled):hover {
+  background: var(--fill-2);
+  color: var(--t1);
+}
+.glass :is(.g-tool, .g-text, .g-turns button):not(:disabled):active,
+.glass .g-text[aria-expanded='true'] {
+  background: var(--fill);
+  color: var(--t1);
+}
+[aria-pressed='true'] > .when-off,
+[aria-pressed='false'] > .when-on {
+  display: none;
+}
+.glass #lock[aria-pressed='true'] {
+  background: rgba(168, 198, 240, 0.16);
+  color: var(--acc);
+}
+.glass .g-end {
+  flex: none;
+  height: var(--tall);
+  margin-left: 8px;
+  padding: 0 12px;
+  background: #b3372c;
+  color: #ffffff;
+}
+.glass .g-end:not(:disabled):hover,
+.glass .g-end[data-sure] {
+  background: #cf4538;
+}
+.shell[data-settling] .g-bar {
+  pointer-events: none;
+}
+.glass .g-flag {
+  flex: none;
+  height: 24px;
+  margin-left: 12px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(168, 198, 240, 0.16);
+  color: var(--acc);
+  line-height: 24px;
+  white-space: nowrap;
+  animation: come 0.16s ease-out;
+}
+.glass #flag-paused {
+  background: rgba(236, 202, 152, 0.15);
+  color: var(--warm);
+}
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+.g-turns {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-right: 8px;
+  color: var(--t3);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  -webkit-app-region: no-drag;
+}
+.g-turns button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: var(--tall);
+  color: var(--t2);
+}
+.g-turns svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.9;
+}
+.g-credit {
+  margin-right: 8px;
+  color: var(--t3);
+  font-weight: 400;
+  white-space: nowrap;
+}
+/* A plan's usage: a small bar, and how full it is. */
+.g-credit[data-bar] {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.g-credit[data-bar]::before {
+  content: '';
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--t2) var(--used), var(--fill-2) var(--used));
+}
+/* The free trial: others see this window. */
+.g-seen {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: var(--tall);
+  margin-left: 8px;
+  color: var(--warm);
+  -webkit-app-region: no-drag;
+}
+.g-seen svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.g-seen[data-tip]::after {
+  right: auto;
+  left: -8px;
+  width: max-content;
+}
+.g-main,
+.g-second {
+  display: inline-flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  height: var(--tall);
+  padding: 0 12px;
+}
+.glass .g-main {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+.glass .g-main:not(:disabled):hover {
+  background: #ffffff;
+}
+.glass .g-main:not(:disabled):active {
+  background: #d3d7dd;
+}
+.glass .g-main kbd {
+  color: rgba(21, 23, 26, 0.62);
+}
+.glass .g-second {
+  background: var(--fill);
+}
+.glass .g-second:not(:disabled):hover {
+  background: var(--fill-2);
+}
+.g-tall {
+  height: 32px;
+  padding: 0 14px;
+}
+/* A tip is drawn inside the window: a native one is a window of its own that a shared screen would
+   show. */
+[data-tip] {
+  position: relative;
+}
+[data-tip]::after {
+  content: attr(data-tip) '  ' attr(data-keys);
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #2a2c31;
+  box-shadow: inset 0 0 0 var(--line) rgba(255, 255, 255, 0.16);
+  color: var(--t1);
+  font: 400 12px/20px var(--sans);
+  white-space: pre;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+[data-tip-up]::after {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  translate: -50%;
+}
+[data-tip]:not(:disabled, :active):hover::after {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.shell[data-menu] [data-tip]::after {
+  display: none;
+}
+/* The free trial: what comes with a plan stands there with a lock on it. */
+.g-planlock {
+  display: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--t3);
+  stroke-width: 2.1;
+}
+.shell[data-trial] [data-with-plan] {
+  color: var(--t3);
+}
+.shell[data-trial] [data-with-plan] .g-planlock {
+  display: block;
+}
+.shell[data-trial] [data-with-plan] :is(.g-flip, .g-step, kbd),
+.shell[data-trial] .split #code-more {
+  display: none;
+}
+.shell[data-trial] [data-with-plan][data-tip]::after {
+  content: 'Comes with Starter and Pro';
+}
+.shell[data-trial] .g-tool[data-with-plan] > svg:not(.g-planlock) {
+  opacity: 0.5;
+}
+.shell[data-trial] .g-tool[data-with-plan] > .g-planlock {
+  position: absolute;
+  right: 1px;
+  bottom: 2px;
+  width: 12px;
+  height: 12px;
+  padding: 1px;
+  border-radius: 4px;
+  background: #2f2f32;
+  color: var(--t2);
+  stroke-width: 2.8;
+}
+.shell[data-trial] .split #code {
+  padding-right: 9px;
+  border-radius: var(--round);
+}
+
+/* ---------- Messages ---------- */
+.g-notice {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  margin: 0 8px 8px;
+  padding: 4px 4px 4px 8px;
+  border-radius: var(--round);
+  background: rgba(168, 198, 240, 0.13);
+  font-weight: 400;
+  animation: come 0.16s ease-out;
+}
+.g-notice > span {
+  flex: 1;
+  padding: 4px 0;
+  text-wrap: pretty;
+}
+/* Its words end where those of the other lines do. */
+.g-notice .g-text {
+  padding: 0 4px;
+}
+.g-notice[data-tone='bad'] {
+  background: rgba(255, 110, 92, 0.16);
+}
+.g-note {
+  margin: 0 var(--left) 12px;
+  color: var(--t3);
+  font-weight: 400;
+}
+.g-note[data-tone='warn'] {
+  color: var(--warm);
+}
+
+/* ---------- What scrolls: the launcher, or a question and its answer ---------- */
+.g-view {
+  flex: 1 1 0;
+  min-height: 0;
+  /* Its bar stands beside the edge, not on it. */
+  margin-right: 2px;
+  overflow: hidden;
+  /* Room for the bar is always there, so that no word moves when it comes. */
+  scrollbar-gutter: stable;
+}
+.shell[data-full] .g-view {
+  overflow: hidden auto;
+  mask-image: linear-gradient(#000 calc(100% - 20px), rgba(0, 0, 0, 0.12));
+}
+.shell[data-full] .g-view[data-end] {
+  mask-image: none;
+}
+.g-flow {
+  display: flow-root;
+}
+
+/* ---------- Before the call ---------- */
+.home {
+  padding: 8px 4px 20px var(--left);
+  -webkit-app-region: drag;
+}
+.home-over {
+  color: var(--t3);
+  font-weight: 400;
+}
+.home-title {
+  margin: 2px 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.home-sub {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 28px;
+  color: var(--t2);
+  font-size: 15px;
+  font-weight: 400;
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+/* The one thing said in large words: in the free trial, others see this window. */
+#warn-title {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 6px;
+  color: var(--warm);
+  font-size: 26px;
+  line-height: 32px;
+}
+/* The drawing is smaller than its square: the eye begins where the words do. */
+#warn-title svg {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-left: -3px;
+  stroke-width: 1.7;
+}
+.home-say {
+  max-width: 500px;
+  color: var(--t1);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  text-wrap: pretty;
+}
+.home-foot {
+  position: relative;
+  flex: none;
+  padding: 0 8px 0 var(--left);
+}
+.home-foot::before,
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--line);
+  background: var(--hair);
+  pointer-events: none;
+}
+.home-facts {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  color: var(--t3);
+  font-weight: 400;
+}
+.home-facts > span {
+  padding: 8px 0;
+  text-wrap: pretty;
+}
+.g-keys {
+  padding: 12px 8px 0 0;
+  color: var(--t2);
+  font-weight: 400;
+}
+.g-keys li {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  height: 28px;
+}
+.g-keys span {
+  flex: 1;
+}
+.g-keys kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 var(--line) rgba(255, 255, 255, 0.16);
+  color: var(--t2);
+}
+/* Once an interview is over, the next thing is its summary. */
+.shell[data-view='done']:not([data-trial]) #start {
+  order: 2;
+}
+
+/* ---------- A question and its answer ---------- */
+.g-body {
+  padding: 0 var(--left);
+}
+.g-view .g-body {
+  padding-right: 4px;
+}
+/* The answer before the one that is being written: still there, but no longer the one to say. */
+.g-answer {
+  transition: opacity 0.2s ease;
+}
+.g-answer[data-old] {
+  opacity: 0.42;
+}
+.shell[data-state='idle']:not([data-view='summary']) .g-body {
+  display: none;
+}
+.g-q {
+  margin: 2px 0 8px;
+  color: var(--t3);
+  font-size: calc(13px * var(--fs));
+  font-weight: 400;
+  line-height: 1.5385;
+  text-wrap: pretty;
+}
+.turn {
+  padding-bottom: 8px;
+  animation: come 0.2s ease-out;
+}
+.ln {
+  position: relative;
+  margin-bottom: 8px;
+  color: var(--t2);
+  font-size: calc(15px * var(--fs));
+  font-weight: 400;
+  line-height: 1.4667;
+  overflow-wrap: break-word;
+}
+.say-first {
+  margin-bottom: 12px;
+  padding-left: 14px;
+  color: var(--t1);
+  font-size: calc(21px * var(--fs));
+  font-weight: 600;
+  line-height: 1.3334;
+  letter-spacing: -0.018em;
+}
+.say-first::before {
+  content: '';
+  position: absolute;
+  top: 0.22em;
+  bottom: 0.2em;
+  left: 0;
+  width: 2px;
+  background: var(--acc);
+}
+.pt {
+  padding-left: 14px;
+}
+.pt::before {
+  content: '';
+  position: absolute;
+  top: calc(0.7334em - 2px);
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--t3);
+}
+.hd {
+  margin: 16px 0 4px;
+  color: var(--t1);
+  font-weight: 600;
+}
+.turn > .hd:first-child {
+  margin-top: 0;
+}
+.lb b {
+  margin-right: 0.25em;
+  color: var(--t1);
+  font-weight: 600;
+}
+/* What the second look said of a line: put right, or not in the resume. */
+.mk {
+  margin-right: 0.25em;
+  color: var(--acc);
+  font-weight: 600;
+}
+.mk.is-doubt {
+  color: var(--warm);
+}
+.say-first .mk {
+  display: block;
+  margin: 0;
+  font-size: calc(13px * var(--fs));
+  line-height: 1.5385;
+  letter-spacing: 0;
+}
+/* Each word comes in where it stays. */
+.w {
+  animation: come 0.2s ease-out;
+}
+.w.is-here {
+  animation: none;
+}
+/* Figures and key words are looked for while speaking. */
+.figure,
+.key {
+  color: #ffffff;
+  font-weight: 600;
+}
+/* What only the user knows: a blank to fill in. */
+.blank {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(168, 198, 240, 0.18);
+  color: #cfe0f8;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.code {
+  margin: 4px 0 12px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.32);
+  box-shadow: inset 0 0 0 var(--line) var(--hair);
+  color: #dfe3ea;
+  font: 400 calc(13px * var(--fs)) / 1.6154 var(--mono);
+  font-variant-ligatures: none;
+}
+.cl {
+  --step: calc((var(--in, 0) + 2) * 1ch);
+  padding-left: var(--step);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* A line that was not there before the check. */
+.cl.is-new {
+  margin: 0 -12px;
+  padding-right: 12px;
+  padding-left: calc(var(--step) + 12px);
+  background: rgba(168, 198, 240, 0.14);
+  box-shadow: inset 2px 0 0 var(--acc);
+}
+.kw {
+  color: var(--acc);
+}
+.fn {
+  color: #ffffff;
+}
+.str {
+  color: #b3d6bf;
+}
+.num {
+  color: #e8cb9f;
+}
+.cm {
+  color: rgba(226, 229, 235, 0.6);
+}
+/* They asked for nothing: the answer stays, and under it stands one line the user could say. */
+.g-beside {
+  margin-bottom: 12px;
+  padding: 10px 0 0;
+  border-top: var(--line) solid var(--hair);
+}
+.g-beside > p {
+  color: var(--t3);
+  font-size: calc(13px * var(--fs));
+  font-weight: 400;
+  line-height: 1.5385;
+}
+.g-beside .turn {
+  padding: 0;
+}
+.g-beside .say-first {
+  margin: 0;
+  padding: 0;
+  font-size: calc(15px * var(--fs));
+  font-weight: 500;
+  line-height: 1.4667;
+  letter-spacing: 0;
+}
+.g-beside .say-first::before {
+  display: none;
+}
+/* While the first words are on their way */
+.g-writing {
+  display: grid;
+  gap: 10px;
+  padding: 6px 0 16px 14px;
+}
+.g-writing i {
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  animation: wait 1.3s ease-in-out infinite;
+}
+.g-writing i:last-child {
+  width: 62%;
+  animation-delay: 0.16s;
+}
+@keyframes wait {
+  50% {
+    opacity: 0.45;
+  }
+}
+.g-wait {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  padding-bottom: 12px;
+  color: var(--t2);
+  font-size: calc(15px * var(--fs));
+  font-weight: 400;
+  -webkit-app-region: drag;
+}
+#wait-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- The composer ---------- */
+.dock {
+  position: relative;
+  flex: none;
+}
+.dock:is(:focus-within, [data-focus])::before {
+  background: rgba(168, 198, 240, 0.6);
+}
+.composer {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 44px;
+  padding-right: 8px;
+}
+#typed {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 8px 0 var(--left);
+  border: 0;
+  background: none;
+  font-size: 15px;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.glass #typed:focus-visible {
+  outline: none;
+}
+#typed::placeholder {
+  color: var(--t3);
+}
+#typed:placeholder-shown ~ #send,
+#typed:not(:placeholder-shown) ~ #ask {
+  display: none;
+}
+.split {
+  display: flex;
+  flex: none;
+  height: var(--tall);
+  border-radius: var(--round);
+  background: var(--fill);
+}
+.split button {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.split button:not(:disabled):hover {
+  background: var(--fill-2);
+}
+.glass #code {
+  gap: 6px;
+  padding: 0 8px 0 9px;
+  border-radius: var(--round) 0 0 var(--round);
+}
+#code svg {
+  width: 16px;
+  height: 16px;
+  color: var(--t2);
+  stroke-width: 1.9;
+}
+.glass #code-more {
+  justify-content: center;
+  width: 24px;
+  border-left: var(--line) solid rgba(255, 255, 255, 0.16);
+  border-radius: 0 var(--round) var(--round) 0;
+  color: var(--t2);
+}
+#code-more svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.1;
+}
+.count {
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+.heard {
+  max-height: 100px;
+  padding: 10px var(--left) 2px;
+  overflow: hidden auto;
+  color: var(--t3);
+  font-weight: 400;
+}
+.heard p {
+  margin-bottom: 4px;
+}
+#interim {
+  color: var(--t2);
+}
+#interim:empty {
+  display: none;
+}
+
+/* ---------- Menus: they hang from their button and may reach below the glass ---------- */
+.g-menu {
+  --radius: 11px;
+  position: fixed;
+  inset: var(--my, 40px) auto auto var(--mx, 8px);
+  isolation: isolate;
+  width: 236px;
+  max-height: calc(100vh - 16px);
+  margin: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: var(--radius);
+  overflow: hidden auto;
+  -webkit-app-region: no-drag;
+  background: var(--solid);
+  box-shadow: inset 0 0 0 var(--line) rgba(0, 0, 0, 0.62);
+  color: var(--t1);
+}
+.g-menu-wide {
+  width: 272px;
+}
+.g-menu:not([data-placed]) {
+  visibility: hidden;
+}
+.g-menu[data-placed] {
+  animation: come 0.12s ease-out;
+}
+.g-menu hr {
+  height: var(--line);
+  margin: 5px 8px;
+  border: 0;
+  background: var(--hair);
+}
+.g-item,
+.g-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 8px;
+  text-align: left;
+}
+.glass .g-item {
+  border-radius: 6px;
+}
+.g-row {
+  min-height: 34px;
+}
+.g-item:not(:disabled):hover {
+  background: var(--fill-2);
+}
+.g-row:has(.g-spots) {
+  min-height: 48px;
+}
+.g-row > span > kbd {
+  margin-left: 8px;
+}
+.g-label {
+  padding: 4px 8px;
+  color: var(--t3);
+  font-weight: 400;
+}
+.g-shots:not(:has(#shots:not(:empty))) {
+  display: none;
+}
+.g-shots .g-text {
+  margin-right: -8px;
+  color: var(--acc);
+}
+#displays-sec:not(:has(#displays > button)) {
+  display: none;
+}
+.g-seg {
+  display: flex;
+  padding: 2px;
+  border-radius: var(--round);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 0 var(--line) var(--hair);
+}
+.g-seg button {
+  min-width: 28px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 5px;
+  color: var(--t3);
+}
+.g-seg button:hover {
+  color: var(--t1);
+}
+.g-seg button:is([aria-checked='true'], [aria-pressed='true']) {
+  background: rgba(255, 255, 255, 0.17);
+  color: var(--t1);
+}
+.glass .g-sizes button:nth-child(1) {
+  font-size: 12px;
+}
+.glass .g-sizes button:nth-child(2) {
+  font-size: 14px;
+}
+.glass .g-sizes button:nth-child(3) {
+  font-size: 16px;
+}
+.g-step {
+  display: flex;
+  align-items: center;
+}
+.g-step button {
+  width: 26px;
+  height: 26px;
+  background: var(--fill);
+}
+.g-step button:not(:disabled):hover {
+  background: var(--fill-2);
+}
+.g-step output {
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.g-flip {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.16s ease;
+}
+.g-flip::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.16s ease;
+}
+[aria-checked='true'] > .g-flip {
+  background: #6f9ce0;
+}
+[aria-checked='true'] > .g-flip::after {
+  transform: translateX(12px);
+}
+/* A small screen: press where the window should go. */
+.g-spots {
+  display: grid;
+  grid-template: repeat(2, 16px) / repeat(3, 24px);
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--round);
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 0 0 var(--line) var(--hair);
+}
+.glass .g-spots button {
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.13);
+}
+.glass .g-spots button:hover {
+  background: var(--acc);
+}
+
+/* ---------- Dim: the answer alone, faint enough to be hard to read from the side ---------- */
+.shell.is-dim {
+  background: rgba(27, 27, 29, 0.16);
+  box-shadow: none;
+}
+.shell.is-dim::before {
+  display: none;
+}
+.shell.is-dim .g-view {
+  margin-right: 0;
+}
+.shell.is-dim .g-edges :is([data-edge='ne'], [data-edge='se'], [data-edge='sw'], [data-edge='nw']) {
+  width: 10px;
+  height: 10px;
+}
+.shell.is-dim .g-edges :is([data-edge='n'], [data-edge='s']) {
+  height: 6px;
+}
+.shell.is-dim :is(.g-mark, .g-state, .g-flag, .g-space, #more, .g-end, .g-q, .g-notice, .g-note) {
+  display: none;
+}
+.shell.is-dim .dock {
+  display: none;
+}
+.shell.is-dim .g-view {
+  opacity: var(--dim);
+}
+.shell.is-dim .g-body {
+  padding: 10px 14px 0;
+  /* With hardly any ground of its own, the text carries a dark edge: it reads over bright pictures. */
+  text-shadow:
+    0 0 2px rgba(6, 7, 9, 0.95),
+    0 0 7px rgba(6, 7, 9, 0.75),
+    0 1px 3px rgba(6, 7, 9, 0.7);
+}
+.shell.is-dim .turn {
+  padding-bottom: 2px;
+}
+.shell.is-dim .say-first {
+  margin-bottom: 8px;
+  font-size: calc(18px * var(--fs));
+  text-wrap: balance;
+}
+.shell.is-dim .g-beside .say-first {
+  margin: 0;
+  font-size: calc(15px * var(--fs));
+  text-wrap: wrap;
+}
+.shell.is-dim .ln:not(.say-first) {
+  color: var(--t1);
+  font-weight: 500;
+}
+.shell.is-dim .code {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.shell.is-dim .g-bar {
+  order: 3;
+  justify-content: flex-end;
+  height: 32px;
+  padding: 0 8px 4px;
+  opacity: max(var(--dim), 0.34);
+}
+.shell.is-dim .g-bar:hover {
+  opacity: 1;
+}
+.shell.is-dim [data-tip]::after {
+  display: none;
+}
+.shell[data-dim='1'] {
+  --dim: 0.16;
+}
+.shell[data-dim='2'] {
+  --dim: 0.25;
+}
+.shell[data-dim='3'] {
+  --dim: 0.37;
+}
+.shell[data-dim='4'] {
+  --dim: 0.52;
+}
+.shell[data-dim='5'] {
+  --dim: 0.7;
+}
+.shell[data-dim='6'] {
+  --dim: 0.85;
+}
+.shell[data-dim='7'] {
+  --dim: 1;
+}
+
+/* One bar holds either the time or what is out of the ordinary. */
+.shell .g-state:has(~ .g-flag:not([hidden])) .g-clock {
+  display: none;
+}
+/* "End now?" takes the room of the arrows. */
+.shell .g-turns:has(~ .g-end[data-sure]) {
+  display: none;
+}
+/* A narrow window keeps what matters. */
+@container glass (max-width: 479px) {
+  .shell .g-turns span,
+  .shell #ask kbd {
+    display: none;
+  }
+}

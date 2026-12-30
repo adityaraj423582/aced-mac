@@ -1,0 +1,1620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ACED</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/glass.css" />
+    <link rel="stylesheet" href="styles/paper.css" />
+    <link rel="stylesheet" href="styles/ways.css" />
+    <link rel="stylesheet" href="styles/resume.css" />
+    <link rel="stylesheet" href="styles/welcome.css" />
+    <link rel="stylesheet" href="styles/setup.css" />
+    <link rel="stylesheet" href="styles/manage.css" />
+  </head>
+  <body class="booting">
+    <!-- The wide window, for everything that is not the interview itself. It is one landscape with snow
+         in the wind, and what stands in it changes. -->
+    <div id="wide" class="paper" hidden>
+      <div class="land" aria-hidden="true">
+        <img src="media/field.webp" alt="" /><canvas id="snow"></canvas>
+      </div>
+      <!-- The sign-in, how ACED answers, and setup. The form is on the left; the stage on the right shows
+         what it is about. -->
+      <div id="welcome" class="wide" data-stage="signin" data-step="signin" hidden>
+        <button id="welcome-quit" class="wide-close" aria-label="Quit ACED">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+        </button>
+        <div class="wide-form">
+          <header class="wide-head">
+            <svg class="lockup" viewBox="{{lockupBox}}" role="img" aria-label="ACED">
+              <path transform="translate(.125) scale(.5)" d="{{symbol}}" />
+              <path transform="translate(38.5 6) scale(.14)" d="{{name}}" />
+            </svg>
+            <button id="setup-later" class="quiet-link" type="button">Finish later</button>
+          </header>
+
+          <section id="welcome-signin" class="sheet">
+            <h1 class="display">Let’s get<br />you ready.</h1>
+            <div id="welcome-buttons" class="ways">
+              {{ways}}
+              <form id="welcome-email" class="way-mail way-apart" novalidate>
+                {{letter}}
+                <input
+                  id="welcome-address"
+                  type="email"
+                  aria-label="Your email address"
+                  placeholder="Continue with email"
+                  maxlength="254"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <button type="submit" aria-label="Continue with email">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9.5 6.5 5.5 5.5-5.5 5.5" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+            <div id="welcome-wait" class="waiting" role="status" hidden>
+              <span class="waiting-bar" aria-hidden="true"><i></i></span>
+              <p><b>Continue in your browser</b>ACED carries on here by itself.</p>
+              <button id="welcome-cancel" class="btn">Cancel</button>
+            </div>
+          </section>
+
+          <section id="welcome-choice" class="sheet" hidden>
+            <p class="signed">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg
+              ><span id="welcome-account"></span>
+            </p>
+            <h1 class="display">How should<br />ACED answer?</h1>
+            <div class="picks ways" role="radiogroup" aria-label="How ACED answers">
+              <button class="pick" data-mode="managed" role="radio" aria-checked="true">
+                <svg class="way-mark" viewBox="{{symbolBox}}" aria-hidden="true">
+                  <path d="{{symbol}}" />
+                </svg>
+                <span class="pick-text"
+                  ><b>ACED’s AI</b><small>30 free minutes. Nothing to set up.</small></span
+                >
+                <span class="pick-dot" aria-hidden="true"></span>
+              </button>
+              <button class="pick" data-mode="byok" role="radio" aria-checked="false">
+                <svg class="way-mark way-letter" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="7.4" cy="16.6" r="5.4" />
+                  <path d="M11.3 12.7 21.6 2.4M16.4 7.6l3.5 3.5" />
+                </svg>
+                <span class="pick-text"
+                  ><b>Your own keys</b
+                  ><small id="choice-byok-note"
+                    >Claude, ChatGPT, Gemini and more. You pay them directly.</small
+                  ></span
+                >
+                <span class="pick-dot" aria-hidden="true"></span>
+              </button>
+            </div>
+            <button id="welcome-continue" class="btn btn-ink btn-tall">Continue</button>
+            <button id="welcome-switch" class="quiet-link">Not you? Use another account</button>
+          </section>
+
+          <section id="setup-column" class="sheet setup" aria-labelledby="setup-title">
+            <div class="steps-line">
+              <ol id="setup-steps" class="steps" aria-label="Setup"></ol>
+              <p id="setup-eyebrow" class="kicker"></p>
+            </div>
+            <h1 id="setup-title" class="title" tabindex="-1"></h1>
+            <p id="setup-sub" class="lede"></p>
+            <div class="wl-step-body setup-body ways">
+              <div id="pane-keys" class="pane" hidden>
+                <!-- The Keys page's form moves in here while this step shows. -->
+                <button id="keys-backup" class="reveal" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add
+                  a backup AI <em>Optional</em>
+                </button>
+              </div>
+              <div id="pane-sound" class="pane" hidden>
+                <ol id="sound-win">
+                  <li class="row" data-next>
+                    <span class="row-n">1</span>
+                    <p><b>Open Windows Sound</b></p>
+                    <button
+                      id="sound-open"
+                      class="btn btn-small btn-ink"
+                      type="button"
+                      aria-label="Open Windows Sound"
+                    >
+                      Open
+                    </button>
+                  </li>
+                  <li class="row">
+                    <span class="row-n">2</span>
+                    <p>
+                      <b>Right-click what you use for calls</b
+                      ><small>Speakers or headphones.</small>
+                    </p>
+                  </li>
+                  <li class="row">
+                    <span class="row-n">3</span>
+                    <p>
+                      <b>Choose both, one after the other</b
+                      ><small>Set as Default Device<br />Set as Default Communication Device</small>
+                    </p>
+                  </li>
+                </ol>
+                <ol id="sound-mac">
+                  <li id="sound-row-allow" class="row">
+                    <span class="row-n">1</span>
+                    <p><b>Allow the meeting’s sound</b><small>macOS asks you once.</small></p>
+                    <button id="sound-allow" class="btn btn-ink btn-small" type="button">
+                      Allow
+                    </button>
+                  </li>
+                  <li id="sound-row-on" class="row">
+                    <span class="row-n">2</span>
+                    <p>
+                      <b>Turn ACED on</b
+                      ><small>System Settings, Screen &amp; System Audio Recording.</small>
+                    </p>
+                    <button id="sound-settings" class="btn btn-ink btn-small" type="button" hidden>
+                      Open
+                    </button>
+                  </li>
+                  <li id="sound-row-restart" class="row">
+                    <span class="row-n">3</span>
+                    <p><b>Restart ACED</b><small>macOS applies it after a restart.</small></p>
+                    <button id="sound-restart" class="btn btn-small" type="button" disabled>
+                      Restart
+                    </button>
+                  </li>
+                </ol>
+                <div id="sound-problem" class="notice" data-tone="warn" role="status" hidden>
+                  <p id="sound-problem-text"></p>
+                </div>
+              </div>
+              <div id="pane-interview" class="pane" hidden>
+                <div id="resume-card" class="row" data-state="empty">
+                  <p>
+                    <b id="resume-name">Your resume</b
+                    ><small
+                      ><span id="resume-meta">PDF, Word or TXT</span
+                      ><button
+                        id="resume-edit"
+                        class="quiet-link"
+                        type="button"
+                        aria-controls="resume-text"
+                      >
+                        Paste it
+                      </button></small
+                    >
+                  </p>
+                  <button id="resume-import" class="btn btn-small btn-ink" type="button">
+                    Choose file
+                  </button>
+                </div>
+                <textarea
+                  id="resume-text"
+                  class="field"
+                  rows="5"
+                  maxlength="8000"
+                  spellcheck="false"
+                  aria-label="Resume text"
+                  placeholder="Paste your resume here"
+                  hidden
+                ></textarea>
+                <label class="labelled row"
+                  ><span>Role</span
+                  ><input
+                    id="job-role"
+                    class="field"
+                    maxlength="160"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Software Engineer"
+                /></label>
+                <label class="labelled row"
+                  ><span>Company</span
+                  ><input
+                    id="job-company"
+                    class="field"
+                    maxlength="160"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Company name"
+                /></label>
+                <button id="job-more" class="row row-link" type="button" aria-controls="job-extra">
+                  <b>Job advert and names</b><em>Optional</em>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+                <div id="job-extra" class="pane-more" hidden>
+                  <label class="labelled"
+                    ><span>Job advert</span
+                    ><textarea
+                      id="job-advert"
+                      class="field"
+                      rows="3"
+                      maxlength="3000"
+                      placeholder="Paste it, and answers speak to what this job asks for"
+                    ></textarea>
+                  </label>
+                  <label class="labelled"
+                    ><span>Names and terms, one on each line</span
+                    ><textarea
+                      id="job-words"
+                      class="field"
+                      rows="2"
+                      maxlength="3000"
+                      spellcheck="false"
+                      placeholder="The interviewer’s name, products, tools"
+                    ></textarea>
+                  </label>
+                </div>
+                <div class="toggle row">
+                  <p>
+                    <b id="job-english-label">Only in English</b
+                    ><small>The interview is heard more accurately.</small>
+                  </p>
+                  <button
+                    id="job-english"
+                    class="flip"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    aria-labelledby="job-english-label"
+                  ></button>
+                </div>
+              </div>
+              <div id="pane-practice" class="pane" hidden>
+                <div class="asks row" data-next>
+                  <p>
+                    <span class="face"><img src="media/interview.webp" alt="" /></span>The
+                    interviewer asks
+                  </p>
+                  <blockquote id="practice-question">
+                    Tell me about yourself and why you want this job.
+                  </blockquote>
+                  <button id="practice-ask" class="btn btn-ink" type="button">Ask me this</button>
+                  <button id="practice-again" class="btn" type="button" hidden>Ask again</button>
+                </div>
+                <p id="practice-note" class="fine" hidden>
+                  Practice opens once the steps before it are done.
+                </p>
+              </div>
+              <div id="pane-pay" class="pane" hidden>
+                <div class="asks row pay" data-next>
+                  <p id="pay-kind">One payment, for good</p>
+                  <p id="pay-price" class="pay-price"></p>
+                  <ul id="pay-gives" class="plan-gives"></ul>
+                  <button id="pay-buy" class="btn btn-ink" type="button"></button>
+                  <button id="pay-other" class="quiet-link" type="button" hidden></button>
+                </div>
+                <div id="pay-status" class="notice" hidden>
+                  <span id="pay-says" role="status" aria-live="polite"></span>
+                  <button id="pay-check" class="quiet-link" type="button">Check again</button>
+                </div>
+              </div>
+              <div id="pane-ready" class="pane" hidden>
+                <ul id="ready-keys" class="moves" aria-label="Shortcuts">
+                  <li>
+                    <button type="button" data-move="ask" data-next>
+                      <span>Answer now</span
+                      ><span class="keys"><kbd>Ctrl</kbd><kbd>Enter</kbd></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-move="code" data-with-plan>
+                      <span>Solve the code on screen</span
+                      ><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-move="lock" data-with-plan>
+                      <span>Hold the answer</span
+                      ><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-move="dim" data-with-plan>
+                      <span>Dim the window</span
+                      ><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></span>
+                    </button>
+                  </li>
+                  <li>
+                    <button type="button" data-move="hide">
+                      <span>Hide or show ACED</span
+                      ><span class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></span>
+                    </button>
+                  </li>
+                </ul>
+                <p id="ready-sound" class="notice" data-tone="warn" hidden>
+                  ACED cannot hear meetings yet.
+                  <button id="ready-sound-go" class="quiet-link" type="button">
+                    Allow the meeting’s sound
+                  </button>
+                </p>
+              </div>
+            </div>
+            <p id="setup-error" class="problem" role="alert" hidden></p>
+            <div class="setup-foot">
+              <button id="setup-prev" class="btn btn-round" type="button" aria-label="Back">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <button id="setup-next" class="btn btn-ink btn-tall" type="button">
+                <span id="setup-next-label">Continue</span>
+              </button>
+            </div>
+          </section>
+
+          <p id="welcome-error" class="problem" role="alert" hidden></p>
+          <p id="welcome-legal" class="legal">
+            By continuing, you agree to the
+            <button id="welcome-terms" class="quiet-link">Terms</button> and
+            <button id="welcome-privacy" class="quiet-link">Privacy Policy</button>.
+          </p>
+        </div>
+
+        <aside class="stage" data-scene="mac">
+          <!-- A MacBook Pro with ACED on its screen: the interview window itself, a second time (mac.ts). -->
+          <div class="scene scene-mac" data-is="mac" aria-hidden="true">
+            <div class="mac">
+              <img src="media/macbook.webp" alt="" width="1600" height="1160" />
+              <div class="mac-screen">
+                <div class="mac-desk">
+                  <img src="media/macbook-wall.webp" alt="" width="1360" height="883" />
+                  <div class="mac-bar">
+                    <svg viewBox="{{appleBox}}">{{apple}}</svg><b>Finder</b><span>File</span
+                    ><span>Edit</span><span>View</span><span>Go</span><span>Window</span
+                    ><span>Help</span><i></i
+                    ><svg class="mac-wifi" viewBox="0 0 20 15">
+                      <path
+                        d="M10 14.6 6.9 11a4.6 4.6 0 0 1 6.2 0zM4.7 8.6a8 8 0 0 1 10.6 0l1.9-2.2a10.9 10.9 0 0 0-14.4 0zM.9 4.2a14 14 0 0 1 18.2 0L21 2A17 17 0 0 0-1 2z"
+                      /></svg
+                    ><svg class="mac-cell" viewBox="0 0 27 13">
+                      <rect x=".6" y=".6" width="22.8" height="11.8" rx="3.6" />
+                      <rect class="fill" x="2.3" y="2.3" width="17" height="8.4" rx="2.1" />
+                      <path d="M25.4 4.6v3.8" /></svg
+                    ><span>Wed 9:41 AM</span>
+                  </div>
+                  <div id="mac-aced" class="mac-aced"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- A call on the MacBook, with ACED's own window over it. -->
+          <div class="scene scene-call" data-is="call">
+            <div class="mac">
+              <img src="media/macbook.webp" alt="" width="1600" height="1160" />
+              <div class="mac-screen">
+                <div class="mac-desk mac-call">
+                  <div class="film" aria-hidden="true">
+                    <img src="media/interview.webp" alt="" width="1600" height="900" />
+                    <video
+                      id="film"
+                      src="media/interview.mp4"
+                      width="1600"
+                      height="900"
+                      muted
+                      loop
+                      playsinline
+                      disablepictureinpicture
+                      tabindex="-1"
+                    ></video>
+                  </div>
+                  <div id="scene-glass" class="glass demo" data-phase="wait" aria-hidden="true">
+                    <div class="g-bar">
+                      <svg class="g-mark" viewBox="{{symbolBox}}"><path d="{{symbol}}" /></svg>
+                      <span class="g-state"
+                        ><span class="g-ear"><i></i><i></i><i></i><i></i><i></i></span
+                        ><span id="scene-state">Listening</span
+                        ><span id="scene-clock" class="g-clock">12:48</span></span
+                      ><span class="g-flag" data-flag="locked">Held</span
+                      ><span class="g-space"></span>
+                      <span class="g-tool"
+                        ><svg viewBox="0 0 24 24">
+                          <circle cx="12" cy="12" r="7.5" />
+                          <path class="fill" d="M12 4.5a7.5 7.5 0 0 1 0 15z" /></svg
+                      ></span>
+                    </div>
+                    <div class="g-body">
+                      <p class="g-q"></p>
+                      <div class="g-answer"></div>
+                    </div>
+                  </div>
+                  <div id="practice-card" class="glass demo" data-phase="idle" hidden>
+                    <div class="g-bar">
+                      <svg class="g-mark" viewBox="{{symbolBox}}" aria-hidden="true">
+                        <path d="{{symbol}}" />
+                      </svg>
+                      <span class="g-state"
+                        ><span class="g-ear" aria-hidden="true"
+                          ><i></i><i></i><i></i><i></i><i></i></span
+                        ><span id="practice-state" role="status">Listening</span></span
+                      ><span class="g-space"></span>
+                    </div>
+                    <div class="g-body">
+                      <p id="practice-shown" class="g-q"></p>
+                      <div id="practice-answer" class="g-answer" aria-live="polite"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Who can write the answers, when the user brings a key. -->
+          <div class="scene scene-makers" data-is="makers">
+            <p aria-hidden="true">Bring any of these.</p>
+            <ul class="ways" aria-hidden="true">
+              <li data-maker="openai"><img src="media/maker-openai.svg" alt="" /></li>
+              <li data-maker="anthropic"><img src="media/maker-claude.svg" alt="" /></li>
+              <li data-maker="gemini"><img src="media/maker-gemini.svg" alt="" /></li>
+              <li data-maker="xai"><img src="media/maker-grok.svg" alt="" /></li>
+              <li data-maker="groq"><img src="media/maker-groq.svg" alt="" /></li>
+              <li data-maker="mistral"><img src="media/maker-mistral.svg" alt="" /></li>
+              <li data-maker="deepseek"><img src="media/maker-deepseek.svg" alt="" /></li>
+              <li data-maker="openrouter"><img src="media/maker-openrouter.svg" alt="" /></li>
+            </ul>
+            <p class="fine"><span id="setup-encryption"></span></p>
+          </div>
+          <!-- What to choose in Windows, drawn like the window it opens. -->
+          <div class="scene scene-sound" data-is="sound" aria-hidden="true">
+            <div class="w-sound">
+              <div class="w-top">
+                <svg viewBox="0 0 16 16"><path d="M2 6h2.6L8 3v10L4.6 10H2z" /></svg>Sound
+                <span>✕</span>
+              </div>
+              <div class="w-tabs">
+                <b>Playback</b><i>Recording</i><i>Sounds</i><i>Communications</i>
+              </div>
+              <div class="w-page">
+                <p>Select a playback device below to modify its settings:</p>
+                <div class="w-list">
+                  <div class="w-dev" data-dev="speakers">
+                    <svg viewBox="0 0 32 32">
+                      <rect x="9" y="3" width="14" height="25" rx="1.5" />
+                      <circle cx="16" cy="19" r="4.6" />
+                      <circle cx="16" cy="9" r="2" /></svg
+                    ><i class="w-ok"
+                      ><svg viewBox="0 0 24 24">
+                        <path class="w-tick" d="m5 12.5 4.5 4.5L19 7.5" />
+                        <path
+                          class="w-phone"
+                          d="M7.4 5.2c-1 .9-1.6 2-1.3 3.4 1 4.400 5 8.400 9.300 9.300 1.400.300 2.500-.300 3.400-1.300l-3-3-1.900 1.300c-1.800-.8-3.500-2.500-4.300-4.300l1.300-1.900z"
+                        /></svg></i
+                    ><span><b>Speakers</b>Realtek(R) Audio<br /><em></em></span>
+                  </div>
+                  <div class="w-dev" data-dev="headphones">
+                    <svg viewBox="0 0 32 32">
+                      <path d="M5 19v-3a11 11 0 0 1 22 0v3" />
+                      <rect x="4" y="18" width="6" height="10" rx="2" />
+                      <rect x="22" y="18" width="6" height="10" rx="2" /></svg
+                    ><i class="w-ok"
+                      ><svg viewBox="0 0 24 24">
+                        <path class="w-tick" d="m5 12.5 4.5 4.5L19 7.5" /></svg></i
+                    ><span><b>Headphones</b>USB Audio<br /><em></em></span>
+                  </div>
+                  <div class="w-menu">
+                    <span>Test</span><span>Disable</span><u></u>
+                    <span data-pick="device">Set as Default Device</span>
+                    <span data-pick="calls">Set as Default Communication Device</span><u></u>
+                    <span>Properties</span>
+                  </div>
+                </div>
+                <div class="w-buttons"><s>Configure</s><s>Set Default</s><s>Properties</s></div>
+              </div>
+              <div class="w-foot"><s>OK</s><s>Cancel</s><s>Apply</s></div>
+              <svg class="w-pointer" viewBox="0 0 13 20">
+                <path d="M1 1v15.500l3.700-3.500 2.300 5.600 2.300-1-2.300-5.400H12z" />
+              </svg>
+            </div>
+            <div class="m-access">
+              <div class="m-top">
+                <i></i><i></i><i></i><b>Screen &amp; System Audio Recording</b>
+              </div>
+              <p>Allow the apps below to record the content of your screen and audio.</p>
+              <div class="m-row">
+                <img src="icon.svg" alt="" width="30" height="30" /><span>Aced</span
+                ><i class="m-flip"></i>
+              </div>
+            </div>
+          </div>
+          <!-- Their resume, as the paper it is. -->
+          <div class="scene scene-paper" data-is="paper">
+            <div id="setup-page" class="resume-view"></div>
+            <p id="setup-page-note" class="page-note" role="status"></p>
+          </div>
+        </aside>
+      </div>
+      <!-- The app's own pages, in the same wide window. -->
+      <div id="manage" class="manage" hidden>
+        <template id="mg-anon"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.8" />
+            <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></svg
+        ></template>
+        <template id="mg-x"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg
+        ></template>
+        <aside class="mg-side">
+          <svg class="lockup" viewBox="{{lockupBox}}" role="img" aria-label="ACED">
+            <path transform="translate(.125) scale(.5)" d="{{symbol}}" />
+            <path transform="translate(38.5 6) scale(.14)" d="{{name}}" />
+          </svg>
+          <div class="mg-next">
+            <span class="kicker">Next interview</span>
+            <b id="next-role"></b>
+            <small id="next-company"></small>
+            <button id="manage-start" class="btn btn-ink" type="button">Start interview</button>
+          </div>
+          <nav class="mg-nav ways" aria-label="ACED">
+            <button class="mg-item" type="button" data-view="profile">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3.5V8h4.5M9 12.5h6M9 16h4" /></svg
+              ><span>Your interview</span>
+            </button>
+            <button class="mg-item" type="button" data-view="keys-view">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="8" cy="15.5" r="4" />
+                <path d="M11 12.5 19.5 4M16 7.5l2.5 2.5" /></svg
+              ><span>Keys</span>
+            </button>
+            <button class="mg-item" type="button" data-view="settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7.5h9M17.5 7.5H20M4 16.5h2.5M11 16.5h9" />
+                <circle cx="15.2" cy="7.5" r="2.2" />
+                <circle cx="8.8" cy="16.5" r="2.2" /></svg
+              ><span>Settings</span>
+            </button>
+            <button class="mg-item" type="button" data-view="usage">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5.1 17.3a8 8 0 1 1 13.8 0" />
+                <path d="m12 13.3 3.3-4.1" /></svg
+              ><span>Usage</span>
+            </button>
+            <button class="mg-item" type="button" data-view="account">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8.5" r="3.8" />
+                <path d="M4.5 20.5a7.5 7.5 0 0 1 15 0" /></svg
+              ><span>Account</span>
+            </button>
+          </nav>
+          <div class="mg-side-foot ways">
+            <button id="setup-open" class="mg-item" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4" />
+                <path d="M4.5 4.2v4h4" /></svg
+              ><span>Run setup again</span>
+            </button>
+            <button id="manage-me" class="mg-item" type="button">
+              <span id="me-avatar" class="avatar" aria-hidden="true"></span>
+              <span class="mg-me"><span id="me-name"></span><i id="me-type"></i></span>
+            </button>
+          </div>
+        </aside>
+        <main class="mg-main">
+          <button
+            id="manage-close"
+            class="wide-close"
+            type="button"
+            aria-label="Back to the interview window"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+          </button>
+          <div id="manage-scroll" class="mg-scroll">
+            <div id="manage-error" class="notice" data-tone="bad" role="alert" hidden>
+              <p id="manage-error-text"></p>
+              <button id="manage-dismiss" class="quiet-link" type="button">Close</button>
+            </div>
+
+            <section id="profile" class="mg-page" aria-labelledby="profile-title" hidden>
+              <header class="mg-head">
+                <h1 id="profile-title" class="title" tabindex="-1">Your interview</h1>
+                <p class="lede">What ACED reads before every answer.</p>
+              </header>
+              <form id="profile-form" class="job" novalidate>
+                <div class="ways lines">
+                  <label class="labelled row"
+                    ><span>Role</span
+                    ><input
+                      id="role"
+                      class="field"
+                      required
+                      minlength="2"
+                      maxlength="160"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="Software Engineer"
+                  /></label>
+                  <label class="labelled row"
+                    ><span>Company</span
+                    ><input
+                      id="company"
+                      class="field"
+                      required
+                      minlength="2"
+                      maxlength="160"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="Company name"
+                  /></label>
+                  <label class="labelled row row-tall"
+                    ><span>Job advert <em>Optional</em></span
+                    ><textarea
+                      id="advert"
+                      class="field"
+                      rows="4"
+                      maxlength="3000"
+                      placeholder="Paste it, and answers speak to what this job asks for"
+                    ></textarea>
+                  </label>
+                  <div class="labelled row row-tall">
+                    <span id="words-label">Names and terms <em>Optional</em></span>
+                    <div id="words-box" class="chips" role="group" aria-labelledby="words-label">
+                      <input
+                        id="words-add"
+                        class="chip-add"
+                        maxlength="50"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Add a name or term"
+                        placeholder="Add a name or term"
+                      />
+                    </div>
+                    <textarea
+                      id="words"
+                      maxlength="3000"
+                      tabindex="-1"
+                      aria-hidden="true"
+                      hidden
+                    ></textarea>
+                    <p id="words-hint" class="fine" role="status"></p>
+                  </div>
+                </div>
+                <div id="mg-resume-card" class="job-resume" data-state="empty">
+                  <div id="mg-page" class="resume-view"></div>
+                  <textarea
+                    id="resume"
+                    class="field"
+                    minlength="30"
+                    maxlength="8000"
+                    required
+                    aria-label="Resume text"
+                    placeholder="Paste your resume here"
+                    hidden
+                  ></textarea>
+                  <div class="job-file">
+                    <p><b id="mg-resume-name"></b> <small id="mg-resume-meta"></small></p>
+                    <button
+                      id="mg-resume-edit"
+                      class="btn btn-small"
+                      type="button"
+                      aria-controls="resume"
+                      aria-expanded="false"
+                    ></button
+                    ><button id="import" class="btn btn-small" type="button">Choose file</button>
+                    <p id="mg-page-note" class="fine" role="status" hidden></p>
+                  </div>
+                </div>
+              </form>
+            </section>
+
+            <section id="keys-view" class="mg-page" aria-labelledby="keys-title" hidden>
+              <header class="mg-head">
+                <h1 id="keys-title" class="title" tabindex="-1">Your keys</h1>
+                <p class="lede">For answers from your own AI. You pay its maker directly.</p>
+              </header>
+              <div id="keys-mode" class="notice" hidden>
+                <p>ACED’s AI writes your answers now, so these keys are not in use.</p>
+                <button id="keys-switch" class="btn btn-small" type="button">Use my keys</button>
+              </div>
+              <div id="keys-card" class="ways lines">
+                <form id="keys-form" class="keys-form" autocomplete="off">
+                  <section class="key-card">
+                    <header class="key-head">
+                      <label for="key-deepgram">Deepgram</label
+                      ><span id="state-deepgram" class="key-state"></span
+                      ><button id="remove-deepgram" type="button" class="quiet-link" hidden>
+                        Remove
+                      </button>
+                    </header>
+                    <p class="fine">
+                      Hears the meeting.<span class="hint-more">
+                        Make a key at console.deepgram.com, with the role Member.</span
+                      >
+                    </p>
+                    <div class="key-line">
+                      <input
+                        id="key-deepgram"
+                        class="field"
+                        type="password"
+                        spellcheck="false"
+                        autocomplete="off"
+                      />
+                      <button id="copied-deepgram" class="btn" type="button">Use copied key</button>
+                    </div>
+                    <span id="status-deepgram" class="key-status" role="status"></span>
+                  </section>
+                  <section class="key-card" data-slot="main">
+                    <header class="key-head">
+                      <label for="key-main">Main AI</label
+                      ><span id="state-main" class="key-state"></span
+                      ><button id="remove-main" type="button" class="quiet-link" hidden>
+                        Remove
+                      </button>
+                    </header>
+                    <p class="fine">
+                      Writes every answer.<span class="hint-more">
+                        Any AI company’s key works, and ACED sees whose it is.</span
+                      >
+                    </p>
+                    <div class="key-line">
+                      <input
+                        id="key-main"
+                        class="field"
+                        type="password"
+                        spellcheck="false"
+                        autocomplete="off"
+                      />
+                      <button id="copied-main" class="btn" type="button">Use copied key</button>
+                    </div>
+                    <div class="key-line key-choice">
+                      <div id="vendor-main"></div>
+                      <div id="model-main"></div>
+                    </div>
+                    <input
+                      id="url-main"
+                      class="field"
+                      placeholder="https://address/v1"
+                      aria-label="Service address"
+                      spellcheck="false"
+                      hidden
+                    />
+                    <input
+                      id="modelname-main"
+                      class="field"
+                      placeholder="Model name (optional)"
+                      aria-label="Model name"
+                      spellcheck="false"
+                      hidden
+                    />
+                    <span id="status-main" class="key-status" role="status"></span>
+                  </section>
+                  <section class="key-card" data-slot="backup">
+                    <header class="key-head">
+                      <label for="key-backup">Backup AI</label
+                      ><span id="state-backup" class="key-state"></span
+                      ><button id="remove-backup" type="button" class="quiet-link" hidden>
+                        Remove
+                      </button>
+                    </header>
+                    <p class="fine">
+                      Answers if the main one fails.<span class="hint-more">
+                        Best from another company.</span
+                      >
+                    </p>
+                    <div class="key-line">
+                      <input
+                        id="key-backup"
+                        class="field"
+                        type="password"
+                        spellcheck="false"
+                        autocomplete="off"
+                      />
+                      <button id="copied-backup" class="btn" type="button">Use copied key</button>
+                    </div>
+                    <div class="key-line key-choice">
+                      <div id="vendor-backup"></div>
+                      <div id="model-backup"></div>
+                    </div>
+                    <input
+                      id="url-backup"
+                      class="field"
+                      placeholder="https://address/v1"
+                      aria-label="Service address"
+                      spellcheck="false"
+                      hidden
+                    />
+                    <input
+                      id="modelname-backup"
+                      class="field"
+                      placeholder="Model name (optional)"
+                      aria-label="Model name"
+                      spellcheck="false"
+                      hidden
+                    />
+                    <span id="status-backup" class="key-status" role="status"></span>
+                  </section>
+                  <div class="keys-foot">
+                    <button id="keys-save" class="btn btn-ink" type="submit">Test and save</button
+                    ><span id="keys-message" class="key-status" role="status"></span>
+                  </div>
+                </form>
+              </div>
+              <p class="fine mg-foot">
+                <span id="encryption"></span> A typed key is sent to the app once and its field
+                clears. “Use copied key” reads the clipboard directly, then clears it; clipboard
+                history may keep earlier copies.
+              </p>
+            </section>
+
+            <section id="settings" class="mg-page" aria-labelledby="settings-title" hidden>
+              <header class="mg-head">
+                <h1 id="settings-title" class="title" tabindex="-1">Settings</h1>
+              </header>
+              <section class="mg-sec">
+                <h2>Answers</h2>
+                <div class="ways lines">
+                  <div class="row">
+                    <span class="row-text"
+                      ><b id="language-label">Language</b
+                      ><small>Multilingual hears English and Hindi in the same call.</small></span
+                    >
+                    <div class="seg" role="radiogroup" aria-labelledby="language-label">
+                      <label
+                        ><input type="radio" name="language" value="en" checked /><span
+                          >English</span
+                        ></label
+                      >
+                      <label
+                        ><input type="radio" name="language" value="multi" /><span
+                          >Multilingual</span
+                        ></label
+                      >
+                    </div>
+                  </div>
+                  <div class="row">
+                    <span class="row-text"
+                      ><b id="length-label">Length</b
+                      ><small>How much ACED writes for you to say.</small></span
+                    >
+                    <div class="seg" role="radiogroup" aria-labelledby="length-label">
+                      <label
+                        ><input type="radio" name="length" value="short" /><span>Short</span></label
+                      >
+                      <label
+                        ><input type="radio" name="length" value="normal" checked /><span
+                          >Normal</span
+                        ></label
+                      >
+                      <label
+                        ><input type="radio" name="length" value="long" /><span>Long</span></label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="mg-sec">
+                <h2>Meeting notes</h2>
+                <div class="ways lines">
+                  <div class="row">
+                    <span class="row-text"
+                      ><b>Latest interview</b
+                      ><small>What was asked and answered, as text on this computer.</small></span
+                    >
+                    <button id="export" class="btn btn-small" type="button">Export</button>
+                  </div>
+                  <div class="row">
+                    <span class="row-text"
+                      ><b>Delete all notes</b><small>Copies you exported stay.</small></span
+                    >
+                    <button id="delete-notes" class="btn btn-small btn-bad" type="button">
+                      Delete
+                    </button>
+                  </div>
+                  <div id="delete-confirm" class="row confirm" hidden>
+                    <span class="row-text"
+                      ><b>Delete every note on this computer?</b
+                      ><small>This cannot be undone.</small></span
+                    >
+                    <button id="delete-cancel" class="btn btn-small" type="button">Keep them</button
+                    ><button id="delete-confirm-yes" class="btn btn-small btn-red" type="button">
+                      Delete notes
+                    </button>
+                  </div>
+                </div>
+                <p id="notes-status" class="fine" role="status"></p>
+              </section>
+              <section class="mg-sec">
+                <h2>Shortcuts</h2>
+                <p class="fine">
+                  They work in any window during a call. On a Mac, use Control, not Command.
+                </p>
+                <dl class="caps ways">
+                  <div>
+                    <dt>Answer now</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Enter</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Hold the answer</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Solve the code</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Dim the window</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Explain the code</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>E</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>See-through</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>↑</kbd><kbd>↓</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Pseudocode</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Window height</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>=</kbd><kbd>−</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Add this screen</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>1</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Hide or show ACED</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Add an area</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>2</kbd></dd>
+                  </div>
+                  <div>
+                    <dt>Quit ACED</dt>
+                    <dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Q</kbd></dd>
+                  </div>
+                </dl>
+              </section>
+              <section class="mg-sec">
+                <h2>Privacy and help</h2>
+                <div class="ways lines">
+                  <details class="row-more">
+                    <summary>
+                      <span class="row-text"
+                        ><b>What leaves this computer</b
+                        ><small>What is sent, to whom, and when.</small></span
+                      ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                    </summary>
+                    <p>
+                      The app never opens the microphone. During an interview, the sound this
+                      computer plays goes directly to Deepgram. Questions, recent answers and, when
+                      relevant, your resume go to the AI you chose, or to your backup AI if the
+                      first fails. Code and Explain send screenshots of the display you chose to it
+                      only when you ask. Summary sends what the other side said in your last
+                      interview, only when you ask. With ACED’s AI, text and screenshots pass
+                      through ACED’s service, which stores account and usage data; the sound still
+                      goes directly to Deepgram. Your resume, transcripts and notes are kept on this
+                      computer only. With your own keys, ACED’s service only knows your account and
+                      your payment. Each company’s own rules on keeping data apply. Use ACED only
+                      where it is allowed.
+                    </p>
+                  </details>
+                  <div class="row">
+                    <span class="row-text"
+                      ><b>Report a problem</b
+                      ><small
+                        >A file with timings and error codes only: no sound, questions, answers,
+                        keys or resume. You send it yourself.</small
+                      ></span
+                    >
+                    <button id="diagnostics" class="btn btn-small" type="button">Export</button>
+                  </div>
+                </div>
+                <p id="help-status" class="fine" role="status"></p>
+                <p id="version" class="fine"></p>
+                <p class="fine credits">
+                  The mountains are produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and ©
+                  Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+                  Union and ESA; all rights reserved.
+                </p>
+              </section>
+            </section>
+
+            <section id="usage" class="mg-page" aria-labelledby="usage-title" hidden>
+              <header class="mg-head">
+                <h1 id="usage-title" class="title" tabindex="-1">Usage</h1>
+                <p id="usage-lede" class="lede"></p>
+              </header>
+              <section id="account-minutes" class="meter ways" aria-label="How much is used">
+                <div class="meter-view" aria-hidden="true"></div>
+                <p id="minutes-kind" class="meter-kind"></p>
+                <p class="meter-num"><b id="minutes-left"></b><span id="minutes-unit"></span></p>
+                <div id="minutes-bar" class="meter-bar" hidden><i></i></div>
+                <p id="minutes-used" class="meter-foot"></p>
+                <button id="account-refresh" class="btn btn-small" type="button">Refresh</button>
+              </section>
+              <section id="usage-more" class="mg-sec">
+                <div class="ways lines">
+                  <div class="row">
+                    <span class="row-text"
+                      ><b id="usage-title-more"></b><small id="usage-say"></small
+                    ></span>
+                    <button id="usage-go" class="btn btn-small" type="button"></button>
+                  </div>
+                </div>
+              </section>
+            </section>
+
+            <section id="account" class="mg-page" aria-labelledby="account-title" hidden>
+              <header class="mg-head mg-who">
+                <span id="account-avatar" class="avatar avatar-big" aria-hidden="true"></span>
+                <div>
+                  <h1 id="account-title" class="title" tabindex="-1">Your account</h1>
+                  <p class="lede"><span id="account-email"></span><i id="account-type"></i></p>
+                </div>
+                <button id="sign-in" class="btn btn-ink" type="button">Sign in</button
+                ><button id="sign-out" class="btn btn-small" type="button">Sign out</button>
+              </header>
+              <p id="account-info" class="fine"></p>
+              <p id="managed-config" class="fine"></p>
+              <section id="account-packs" class="mg-sec">
+                <div class="mg-line">
+                  <h2>Plans</h2>
+                  <div id="pay-in" class="seg" role="radiogroup" aria-label="Pay in" hidden>
+                    <label
+                      ><input
+                        type="radio"
+                        name="currency"
+                        value="INR"
+                        aria-label="Pay in rupees, from India"
+                      /><span>INR <i>₹</i></span></label
+                    >
+                    <label
+                      ><input
+                        type="radio"
+                        name="currency"
+                        value="USD"
+                        aria-label="Pay in dollars, with a card from outside India"
+                      /><span>USD <i>$</i></span></label
+                    >
+                  </div>
+                </div>
+                <p id="checkout-paused" class="notice" hidden>
+                  Paid plans are invite-only for now.
+                </p>
+                <div id="hour-packs" class="plans"></div>
+                <div id="purchase-status" class="notice" role="status" aria-live="polite" hidden>
+                  <p id="purchase-say"></p>
+                  <button id="purchase-check" class="btn btn-small" type="button">
+                    Check again
+                  </button>
+                </div>
+                <p id="packs-note" class="fine"></p>
+              </section>
+              <section id="account-mode" class="mg-sec">
+                <h2 id="mode-label">How ACED answers</h2>
+                <div class="ways" role="group" aria-labelledby="mode-label">
+                  <button id="mode-managed" class="pick" type="button">
+                    <svg class="way-mark" viewBox="{{symbolBox}}" aria-hidden="true">
+                      <path d="{{symbol}}" />
+                    </svg>
+                    <span class="pick-text"><b>ACED’s AI</b><small>Nothing to set up.</small></span>
+                    <span class="pick-dot" aria-hidden="true"></span>
+                  </button>
+                  <button id="mode-byok" class="pick" type="button">
+                    <svg class="way-mark way-letter" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="8" cy="15.5" r="4" />
+                      <path d="M11 12.5 19.5 4M16 7.5l2.5 2.5" />
+                    </svg>
+                    <span class="pick-text"
+                      ><b>Your own keys</b><small id="mode-byok-note"></small
+                    ></span>
+                    <span class="pick-dot" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </section>
+              <section id="account-orders" class="mg-sec">
+                <h2>Orders</h2>
+                <div class="ways lines">
+                  <div id="order-history" class="orders"></div>
+                  <div class="row">
+                    <span class="row-text"
+                      ><b>Receipts and refunds</b
+                      ><small
+                        >Razorpay confirms each payment. For a refund, write to support@aced.co.in
+                        within 14 days, with the order ID shown here.</small
+                      ></span
+                    >
+                    <button id="refund-terms" class="btn btn-small" type="button">
+                      Refund terms
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section id="account-billing" class="mg-sec" hidden>
+                <h2>Billing</h2>
+                <div class="ways lines">
+                  <div class="row">
+                    <span class="row-text" role="status"
+                      ><b id="billing-plan"></b><small id="billing-date"></small
+                    ></span>
+                    <button
+                      id="billing-manage"
+                      class="btn btn-small"
+                      type="button"
+                      aria-controls="billing-actions"
+                      aria-expanded="false"
+                    >
+                      Manage
+                    </button>
+                  </div>
+                  <div class="row" id="billing-actions" hidden>
+                    <span class="row-text"
+                      ><span id="billing-until"></span
+                      ><small role="status" id="billing-error"></small
+                    ></span>
+                    <button id="billing-cancel" class="btn btn-small" type="button">
+                      Cancel subscription
+                    </button>
+                    <button id="billing-close" class="btn btn-small" type="button">Close</button>
+                  </div>
+                </div>
+              </section>
+              <section id="account-data" class="mg-sec">
+                <h2>Your data</h2>
+                <div class="ways lines">
+                  <div class="row">
+                    <span class="row-text"
+                      ><b>Delete your account</b
+                      ><small
+                        >Removes it with everything stored online. What is on this computer stays.
+                        Payment companies keep their own records.</small
+                      ></span
+                    >
+                    <button id="account-delete" class="btn btn-small btn-bad" type="button">
+                      Delete
+                    </button>
+                  </div>
+                  <div id="account-delete-confirm" class="row confirm" hidden>
+                    <span class="row-text"
+                      ><b>Delete this account and what is left on it?</b
+                      ><small>This cannot be undone.</small></span
+                    >
+                    <button id="account-delete-cancel" class="btn btn-small" type="button">
+                      Keep it</button
+                    ><button id="account-delete-yes" class="btn btn-small btn-red" type="button">
+                      Delete for good
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </section>
+          </div>
+          <div id="profile-bar" class="savebar" role="status" hidden>
+            <span id="profile-saved"></span
+            ><button id="profile-discard" class="btn btn-small" type="button">Discard</button
+            ><button
+              id="save-profile"
+              class="btn btn-small btn-ink"
+              type="submit"
+              form="profile-form"
+            >
+              Save changes
+            </button>
+          </div>
+        </main>
+      </div>
+      <!-- A resume as the paper it is, wherever it lies (resume-sheet.ts). -->
+      <template id="sheet-parts"
+        ><div class="resume-paper">
+          <div class="sheet-page" aria-hidden="true"></div>
+          <button class="sheet-open" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.5 5H19v5.5M19 5l-6 6M10.5 19H5v-5.5M5 19l6-6" />
+            </svg>
+          </button></div
+      ></template>
+      <!-- And in a size to be read, over the screen it was opened from. -->
+      <dialog id="reading" class="reading" aria-labelledby="reading-name">
+        <header>
+          <b id="reading-name"></b>
+          <button id="reading-close" class="wide-close" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+          </button>
+        </header>
+        <div id="reading-room" class="reading-room" tabindex="0"></div>
+      </dialog>
+    </div>
+    <!-- The interview window: titanium in a chrome edge over the call, as tall as what it shows
+         (fit.ts). Its metal is drawn in the canvas behind the text (light/light.ts). -->
+    <main class="shell glass" data-state="idle" data-phase="idle" data-view="next">
+      <header class="g-bar">
+        <svg class="g-lockup idle-only" viewBox="{{lockupBox}}" role="img" aria-label="ACED">
+          <path transform="translate(.125) scale(.5)" d="{{symbol}}" />
+          <path transform="translate(38.5 6) scale(.14)" d="{{name}}" />
+        </svg>
+        <svg class="g-mark live-only" viewBox="{{symbolBox}}" role="img" aria-label="ACED">
+          <path d="{{symbol}}" />
+        </svg>
+        <span class="g-state live-only"
+          ><span id="ear" class="g-ear" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span
+          ><span id="state-word">Listening</span
+          ><span id="clock" class="g-clock" aria-label="Time in this interview"></span
+        ></span>
+        <button id="flag-locked" class="g-flag" type="button" data-tip="Let new answers in" hidden>
+          Held
+        </button>
+        <button
+          id="flag-paused"
+          class="g-flag"
+          type="button"
+          data-tip="Answer by itself again"
+          hidden
+        >
+          Auto off
+        </button>
+        <span
+          id="seen"
+          class="g-seen live-only"
+          role="img"
+          aria-label="Others see this window when you share your screen"
+          data-tip="Others see this window when you share your screen"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12z" />
+            <circle cx="12" cy="12" r="2.8" />
+          </svg>
+        </span>
+        <span class="g-space"></span>
+        <div id="turns" class="g-turns" role="group" aria-label="Answers" hidden>
+          <button id="turn-back" type="button" aria-label="The answer before">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" /></svg>
+          </button>
+          <span id="turn-at"></span>
+          <button id="turn-on" type="button" aria-label="The next answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+          </button>
+        </div>
+        <span id="credit" class="g-credit idle-only"></span>
+        <div class="g-tools">
+          <button
+            id="manage-open"
+            class="g-text idle-only"
+            type="button"
+            aria-label="Manage your interview, keys, settings and account"
+          >
+            Manage
+          </button>
+          <button
+            id="lock"
+            class="g-tool live-only"
+            type="button"
+            disabled
+            aria-pressed="false"
+            aria-label="Hold this answer"
+            data-tip="Hold this answer"
+            data-keys="Ctrl ⇧ L"
+            data-with-plan="Holding an answer"
+          >
+            <svg class="when-off" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4" />
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.7-1.4" /></svg
+            ><svg class="when-on" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5.5" y="10.5" width="13" height="9.5" rx="2.4" />
+              <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+            </svg>
+          </button>
+          <button
+            id="dim"
+            class="g-tool live-only"
+            type="button"
+            aria-pressed="false"
+            aria-label="Dim the window"
+            data-tip="Dim"
+            data-keys="Ctrl ⇧ D"
+            data-with-plan="Dimming"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="7.5" />
+              <path class="fill" d="M12 4.5a7.5 7.5 0 0 1 0 15z" />
+            </svg>
+          </button>
+          <button
+            id="more"
+            class="g-tool"
+            type="button"
+            popovertarget="more-menu"
+            aria-label="More"
+            data-tip="More"
+          >
+            <svg class="solid" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="6" cy="12" r="1.6" />
+              <circle cx="12" cy="12" r="1.6" />
+              <circle cx="18" cy="12" r="1.6" />
+            </svg>
+          </button>
+          <button
+            id="quit"
+            class="g-tool idle-only"
+            type="button"
+            aria-label="Quit ACED"
+            data-tip="Quit"
+            data-keys="Ctrl ⇧ Q"
+            data-tip-end
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+          </button>
+        </div>
+        <button id="stop" class="g-end live-only" type="button" disabled>End</button>
+      </header>
+      <div id="error" class="g-notice" data-tone="bad" role="alert" hidden>
+        <span id="error-text"></span
+        ><button id="dismiss" class="g-tool" type="button" aria-label="Close this message">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg>
+        </button>
+      </div>
+      <div id="update" class="g-notice" role="status" hidden>
+        <span id="update-text"></span
+        ><button id="update-install" class="g-text" type="button">Restart now</button>
+      </div>
+      <section id="overlay" class="g-view">
+        <div class="g-flow">
+          <div class="home idle-only">
+            <p id="home-over" class="home-over">Next interview</p>
+            <h1 id="ready-title" class="home-title"></h1>
+            <p class="home-sub">
+              <span id="profile-summary"></span
+              ><button id="profile-edit" class="g-text" type="button">Edit</button>
+            </p>
+            <div class="home-actions">
+              <button id="start" class="g-main g-tall" type="button">Start interview</button
+              ><button
+                id="summary"
+                class="g-second g-tall"
+                type="button"
+                disabled
+                aria-label="Summarize the last interview and save it with its notes"
+                data-with-plan="The summary"
+              >
+                <span id="summary-word">Summarize last interview</span>
+              </button>
+            </div>
+          </div>
+          <div class="home warn-only">
+            <p class="home-over">Free trial</p>
+            <h1 id="warn-title" class="home-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.8 12S6 5.8 12 5.8 21.2 12 21.2 12 18 18.2 12 18.2 2.8 12 2.8 12z" />
+                <circle cx="12" cy="12" r="2.8" /></svg
+              >The interviewer can see ACED
+            </h1>
+            <p id="warn-text" class="home-say"></p>
+            <div class="home-actions">
+              <button id="warn-plans" class="g-main g-tall" type="button">See plans</button
+              ><button id="warn-start" class="g-second g-tall" type="button">Start anyway</button
+              ><button id="warn-back" class="g-text g-tall" type="button">Back</button>
+            </div>
+          </div>
+          <div class="g-body">
+            <p id="question" class="g-q" hidden></p>
+            <div
+              id="answer"
+              class="g-answer"
+              aria-live="polite"
+              aria-label="Suggested answer"
+            ></div>
+            <div id="beside" class="g-beside" hidden>
+              <p>You could say</p>
+              <div id="beside-text" aria-live="polite" aria-label="What you could say"></div>
+            </div>
+            <p id="writing" class="g-writing" aria-hidden="true" hidden><i></i><i></i></p>
+            <p id="wait" class="g-wait live-only">
+              <span id="wave" class="g-wave" aria-hidden="true"></span
+              ><span id="wait-text">Waiting for the next question</span>
+            </p>
+          </div>
+          <p id="note" class="g-note" role="status" hidden></p>
+          <p id="status" class="g-note" role="status" hidden></p>
+        </div>
+      </section>
+      <div class="home-foot idle-only">
+        <ul id="home-keys" class="g-keys" hidden>
+          <li><span>Answer now</span><kbd>Ctrl</kbd><kbd>Enter</kbd></li>
+          <li data-with-plan>
+            <span>Solve the code on screen</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd>
+          </li>
+          <li data-with-plan>
+            <span>Hold the answer</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd>
+          </li>
+          <li data-with-plan>
+            <span>Dim the window</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>D</kbd>
+          </li>
+          <li><span>Hide or show ACED</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>H</kbd></li>
+        </ul>
+        <p class="home-facts">
+          <span id="visibility" data-visibility></span
+          ><button id="keys-toggle" class="g-text" type="button" aria-expanded="false">
+            Shortcuts
+          </button>
+        </p>
+      </div>
+      <div id="summary-foot" class="home-foot summary-only">
+        <p class="home-facts">
+          <span id="summary-saved"></span
+          ><button id="summary-close" class="g-second" type="button">Done</button>
+        </p>
+      </div>
+      <div class="dock live-only">
+        <div id="tx" class="heard" hidden>
+          <div id="transcript"></div>
+          <p id="interim"></p>
+        </div>
+        <form id="quick-ask" class="composer">
+          <input
+            id="typed"
+            aria-label="Type a question"
+            placeholder="Ask anything"
+            maxlength="4000"
+            autocomplete="off"
+            disabled
+          /><span class="split"
+            ><button
+              id="code"
+              type="button"
+              disabled
+              aria-label="Solve the code on screen"
+              data-tip="Solve the code on screen"
+              data-keys="Ctrl ⇧ C"
+              data-tip-up
+              data-with-plan="Solving code"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 7.5 4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5" /></svg
+              >Code<span id="code-count" class="count" hidden></span></button
+            ><button
+              id="code-more"
+              type="button"
+              popovertarget="code-menu"
+              aria-label="More code tools"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 10.5 4 4 4-4" />
+              </svg></button></span
+          ><button
+            id="ask"
+            class="g-main"
+            type="button"
+            disabled
+            aria-label="Answer the last question now"
+          >
+            Answer<kbd>Ctrl ↵</kbd></button
+          ><button id="send" class="g-main" type="submit" disabled aria-label="Ask what you typed">
+            Ask<kbd>↵</kbd>
+          </button>
+        </form>
+      </div>
+      <template id="plan-lock"
+        ><svg class="g-planlock" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="10.5" width="14" height="10" rx="2.6" />
+          <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg
+      ></template>
+      <!-- Its edges, to pull it by (pull.ts). -->
+      <div class="g-edges" aria-hidden="true">
+        <i data-edge="n"></i><i data-edge="e"></i><i data-edge="s"></i><i data-edge="w"></i
+        ><i data-edge="ne"></i><i data-edge="se"></i><i data-edge="sw"></i><i data-edge="nw"></i>
+      </div>
+      <div id="code-menu" class="g-menu" popover aria-label="Code tools">
+        <button id="explain" class="g-item" type="button" disabled>
+          Explain<kbd>Ctrl ⇧ E</kbd></button
+        ><button id="pseudocode" class="g-item" type="button" disabled>
+          Pseudocode<kbd>Ctrl ⇧ P</kbd>
+        </button>
+        <hr />
+        <p class="g-label">Long question? Add each part first.</p>
+        <button id="add-screen" class="g-item" type="button" disabled>
+          Add screen<kbd>Ctrl ⇧ 1</kbd></button
+        ><button id="add-area" class="g-item" type="button" disabled>
+          Add area<kbd>Ctrl ⇧ 2</kbd>
+        </button>
+        <p class="g-row g-shots">
+          <span id="shots" role="status"></span
+          ><button id="shots-clear" class="g-text" type="button" hidden>Clear</button>
+        </p>
+        <div id="displays-sec" class="g-row">
+          <span>Screen</span>
+          <div id="displays" class="g-seg" role="group" aria-label="Screen to read"></div>
+        </div>
+      </div>
+      <div id="more-menu" class="g-menu g-menu-wide" popover aria-label="More">
+        <button
+          id="pause"
+          class="g-item live-only"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          disabled
+        >
+          Auto answer<span class="g-flip"></span></button
+        ><button
+          id="transcript-toggle"
+          class="g-item live-only"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          data-with-plan="The transcript"
+        >
+          Transcript<span class="g-flip"></span></button
+        ><button id="clear" class="g-item live-only" type="button" disabled>New topic</button
+        ><button id="hide-window" class="g-item" type="button">Hide ACED<kbd>Ctrl ⇧ H</kbd></button>
+        <hr />
+        <div class="g-row">
+          <span id="length-name">Answers</span>
+          <div id="length" class="g-seg" role="radiogroup" aria-labelledby="length-name">
+            <button type="button" role="radio" data-length="short" aria-checked="false">
+              Short</button
+            ><button type="button" role="radio" data-length="normal" aria-checked="true">
+              Normal</button
+            ><button type="button" role="radio" data-length="long" aria-checked="false">
+              Long
+            </button>
+          </div>
+        </div>
+        <div class="g-row">
+          <span id="size-name">Text</span>
+          <div id="text-size" class="g-seg g-sizes" role="radiogroup" aria-labelledby="size-name">
+            <button type="button" role="radio" data-size="1" aria-checked="true" aria-label="Small">
+              A</button
+            ><button
+              type="button"
+              role="radio"
+              data-size="2"
+              aria-checked="false"
+              aria-label="Medium"
+            >
+              A</button
+            ><button
+              type="button"
+              role="radio"
+              data-size="3"
+              aria-checked="false"
+              aria-label="Large"
+            >
+              A
+            </button>
+          </div>
+        </div>
+        <div class="g-row" data-with-plan="See-through">
+          <span>See-through</span>
+          <div class="g-step">
+            <button id="tint-less" type="button" aria-label="Less see-through">−</button
+            ><output id="tint-value"></output
+            ><button id="tint-more" type="button" aria-label="More see-through">+</button>
+          </div>
+        </div>
+        <div class="g-row">
+          <span>Height</span>
+          <div class="g-step">
+            <button id="height-less" type="button" aria-label="Less height for answers">−</button
+            ><output id="height-value"></output
+            ><button id="height-more" type="button" aria-label="More height for answers">+</button>
+          </div>
+        </div>
+        <div class="g-row">
+          <span id="spots-name">Position</span>
+          <div id="spots" class="g-spots" role="group" aria-labelledby="spots-name">
+            <button type="button" data-spot="top-left" aria-label="Upper left"></button
+            ><button type="button" data-spot="top-center" aria-label="Upper middle"></button
+            ><button type="button" data-spot="top-right" aria-label="Upper right"></button
+            ><button type="button" data-spot="bottom-left" aria-label="Lower left"></button
+            ><button type="button" data-spot="bottom-center" aria-label="Lower middle"></button
+            ><button type="button" data-spot="bottom-right" aria-label="Lower right"></button>
+          </div>
+        </div>
+        <p id="served" class="g-label live-only" hidden></p>
+      </div>
+    </main>
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

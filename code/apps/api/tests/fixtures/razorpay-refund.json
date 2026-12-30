@@ -1,0 +1,19 @@
+{
+  "entity": "event",
+  "account_id": "acc_fixture",
+  "event": "refund.processed",
+  "created_at": 1700000001,
+  "contains": ["refund"],
+  "payload": {
+    "refund": {
+      "entity": {
+        "id": "rfnd_fixture",
+        "entity": "refund",
+        "amount": 99900,
+        "currency": "INR",
+        "payment_id": "pay_fixture",
+        "status": "processed"
+      }
+    }
+  }
+}

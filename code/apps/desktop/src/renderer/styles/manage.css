@@ -1,0 +1,917 @@
+/* The app's own pages: the interview, keys, settings and account. On the left stands what comes next
+   and where to go; on the right the page, whose cards (ways.css) pass over the landscape. */
+.manage {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+}
+.mg-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 30px 0 28px 28px;
+  -webkit-app-region: drag;
+}
+.mg-side .lockup {
+  flex: none;
+}
+.mg-next {
+  display: grid;
+  margin: 36px 0 24px;
+}
+/* What stands on the sky itself */
+.mg-next :is(.kicker, small),
+.mg-page :is(.mg-head .lede, .fine) {
+  color: var(--high);
+}
+.mg-page .ways .fine {
+  color: var(--muted);
+}
+.mg-next .kicker {
+  font-size: 13px;
+}
+.mg-next :is(b, small) {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.mg-next b {
+  margin-top: 2px;
+  padding-bottom: 1px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.mg-next small {
+  margin-top: 4px;
+  font-size: 14.5px;
+  -webkit-line-clamp: 2;
+}
+.mg-next .btn {
+  height: 44px;
+  margin-top: 17px;
+}
+/* The light lies on the page that is open. */
+.mg-item {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  width: 100%;
+  height: 43px;
+  padding: 0 14px;
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 520;
+  letter-spacing: -0.011em;
+  text-align: left;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.mg-item svg {
+  width: 19px;
+  height: 19px;
+  stroke: rgb(24, 54, 108);
+  stroke-width: 1.6;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+.mg-item[aria-current] {
+  anchor-name: --lit;
+}
+.mg-item:is(:hover, [aria-current]) {
+  color: var(--ink);
+}
+.mg-item:is(:hover, [aria-current]) svg {
+  opacity: 1;
+}
+.mg-item:not([aria-current]):hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+.mg-side .mg-item:focus-visible {
+  outline-offset: -2px;
+}
+/* A card like the one above, with rows like the ones in it: the drawings on one axis, the words on
+   one edge. The last row is the account: its initial, its name and, quieter, with what it runs. */
+.mg-side-foot {
+  margin-top: auto;
+}
+.mg-side-foot::before {
+  display: none;
+}
+#manage-me .avatar {
+  width: 25px;
+  height: 25px;
+  margin: 0 -3px;
+  font-size: 12px;
+}
+.mg-me {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+#me-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#me-type,
+#account-type {
+  flex: none;
+  color: rgba(59, 68, 84, 0.78);
+  font-style: normal;
+  font-weight: 450;
+}
+:is(#me-type, #account-type):not(:empty)::before {
+  content: '·';
+  margin: 0 5px;
+}
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.5px rgba(24, 54, 108, 0.14),
+    0 4px 10px -5px rgba(24, 54, 108, 0.4);
+  color: var(--accent-strong);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.avatar svg {
+  width: 19px;
+  height: 19px;
+}
+.avatar-big {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+}
+.avatar-big svg {
+  width: 28px;
+  height: 28px;
+}
+/* A low window has the same column, closer together. */
+@media (max-height: 720px) {
+  .mg-side {
+    padding: 22px 0 20px 28px;
+  }
+  .mg-next {
+    margin: 22px 0 18px;
+  }
+  .mg-next b {
+    -webkit-line-clamp: 2;
+  }
+  .mg-item {
+    height: 40px;
+  }
+}
+@media (max-height: 640px) {
+  .mg-side {
+    padding: 18px 0 16px 28px;
+  }
+  .mg-next {
+    margin: 16px 0 14px;
+  }
+  .mg-next :is(b, small) {
+    -webkit-line-clamp: 1;
+  }
+  .mg-next .btn {
+    height: 40px;
+    margin-top: 13px;
+  }
+  .mg-item {
+    height: 37px;
+  }
+}
+
+/* ---------- A page ---------- */
+.mg-main {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.mg-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  scrollbar-gutter: stable;
+}
+.mg-page {
+  max-width: 826px;
+  margin: 0 auto;
+  padding: 58px 50px 64px 40px;
+}
+/* The parts come in one after the other. It is the cards themselves that do: one that is faded in
+   by something around it would lose the landscape behind its glass. */
+.mg-enter
+  :is(.mg-head, .notice, .job > *, #keys-card, .meter, .mg-foot, .mg-sec > :not(.plans), .plan) {
+  animation: rise 0.7s var(--glide) backwards;
+}
+.mg-enter > .mg-head ~ :is(*, .job > *) {
+  animation-delay: 0.05s;
+}
+.mg-enter > .mg-head ~ .mg-sec > *,
+.mg-enter .plan {
+  animation-delay: 0.1s;
+}
+.mg-head {
+  margin-bottom: 28px;
+}
+.mg-head .lede {
+  margin-top: 9px;
+  font-size: 15.5px;
+}
+#manage-error {
+  position: sticky;
+  z-index: 5;
+  top: 14px;
+  /* As wide as the cards, also in the middle of a large window */
+  margin: 14px max(50px, 50% - 363px) 0 max(40px, 50% - 373px);
+  box-shadow: 0 14px 30px -14px rgba(120, 30, 20, 0.4);
+}
+.mg-sec {
+  margin-top: 34px;
+}
+.mg-head + .mg-sec {
+  margin-top: 0;
+}
+.mg-sec h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.026em;
+}
+/* A heading with a choice for what is under it. */
+.mg-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  margin-bottom: 12px;
+}
+.mg-line h2 {
+  margin: 0;
+}
+#billing-date:empty,
+#billing-error:empty {
+  display: none;
+}
+.mg-sec h2 + .fine {
+  margin: -8px 0 12px;
+}
+.mg-foot {
+  margin: 14px 0 0;
+}
+
+/* ---------- Lines of settings ---------- */
+.mg-page :is(.row:not(.labelled), .row-more > summary) {
+  min-height: 66px;
+  padding: 11px 17px;
+}
+.mg-page .notice,
+#manage-error {
+  padding-inline: 22px;
+}
+.mg-page .pick-text b {
+  font-size: 15px;
+}
+.mg-page .row > .row-text {
+  margin-right: 10px;
+  text-wrap: pretty;
+}
+.row.confirm {
+  background: var(--bad-soft);
+  animation: note-in 0.45s var(--glide);
+}
+.row-more > summary {
+  list-style: none;
+}
+.row-more > summary svg {
+  width: 18px;
+  height: 18px;
+  margin-right: -6px;
+  stroke: rgb(var(--cool));
+  stroke-width: 1.8;
+  opacity: 0.5;
+  transition: transform 0.45s var(--spring);
+}
+.row-more[open] > summary svg {
+  transform: rotate(90deg);
+}
+.row-more > p {
+  padding: 0 60px 18px 17px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mg-page .ways + .fine {
+  margin: 12px 0 0;
+}
+.fine:empty {
+  display: none;
+}
+#version {
+  margin: 16px 0 0;
+}
+.credits {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+}
+.caps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 44px;
+  padding: 8px 22px;
+}
+.caps::before {
+  display: none;
+}
+.caps > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+}
+.caps > div:nth-last-child(n + 3) {
+  border-bottom: 1px solid rgba(var(--cool), 0.1);
+}
+.caps dt {
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -0.013em;
+}
+.caps dd {
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------- Your interview ---------- */
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 244px;
+  gap: 34px;
+}
+/* The card is as tall as the resume beside it: the job advert takes the room. */
+.job > .ways,
+.job .row:has(#advert) {
+  display: flex;
+  flex-direction: column;
+}
+.job .row:has(#advert) {
+  align-items: stretch;
+  flex: 1;
+  gap: 0;
+}
+#advert {
+  flex: 1;
+}
+.job .row.labelled:not(.row-tall) {
+  min-height: 58px;
+}
+.job-resume {
+  display: grid;
+  gap: 15px;
+}
+.job-resume .resume-view {
+  max-height: 345px;
+}
+/* Its text is written on the same sheet. */
+.paper .job-resume textarea {
+  aspect-ratio: 1 / 1.414;
+  padding: 17px 18px;
+  border-radius: 5px;
+  box-shadow: var(--sheet);
+  font-size: 13.5px;
+}
+.paper .job-resume textarea:focus {
+  box-shadow:
+    0 0 0 1.5px var(--accent),
+    var(--sheet);
+}
+.job-resume:has(textarea:not([hidden])) .resume-view {
+  display: none;
+}
+.paper .job-resume textarea[aria-invalid='true'] {
+  box-shadow:
+    0 0 0 1.5px #c23a2c,
+    var(--sheet);
+}
+.job-file {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.job-file p {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 1px;
+}
+.job-file b {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 560;
+  letter-spacing: -0.013em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.job-file small {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.job-file .btn {
+  padding: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 34px;
+  margin: 8px 0 2px;
+}
+.mg-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 4px 0 12px;
+  border-radius: 10px;
+  background: rgba(var(--cool), 0.075);
+  font-size: 14px;
+  animation: pop 0.45s var(--spring);
+}
+.mg-chip button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  color: var(--faint);
+}
+.mg-chip button:hover {
+  background: rgba(var(--cool), 0.1);
+  color: var(--text);
+}
+.mg-chip svg {
+  width: 14px;
+  height: 14px;
+}
+.chip-add {
+  flex: 1;
+  min-width: 84px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+}
+.mg-chip + .chip-add {
+  padding-left: 4px;
+}
+.paper .chip-add:focus-visible {
+  outline: none;
+}
+.chip-add::placeholder {
+  color: #566172;
+}
+.labelled > .fine {
+  margin-top: 6px;
+}
+.savebar {
+  position: absolute;
+  z-index: 6;
+  right: 0;
+  bottom: 22px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 9px 9px 9px 22px;
+  border-radius: 27px;
+  background: var(--ink);
+  box-shadow: 0 18px 36px -12px rgba(17, 24, 40, 0.55);
+  color: #ffffff;
+  font-size: 14px;
+  animation: bar-up 0.62s var(--spring);
+}
+@keyframes bar-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+.savebar span {
+  margin-right: 14px;
+}
+.savebar .btn {
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  color: #ffffff;
+}
+.savebar .btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+.savebar .btn-ink {
+  background: #ffffff;
+  color: var(--ink);
+}
+.savebar .btn-ink:not(:disabled):hover {
+  background: #e6ebf4;
+}
+.savebar[data-state='saved'] {
+  padding: 15px 24px;
+}
+.savebar[data-state='saved'] span {
+  margin: 0;
+}
+.savebar[data-state='saved'] .btn {
+  display: none;
+}
+
+/* ---------- Keys ---------- */
+#keys-mode {
+  margin-bottom: 14px;
+  padding-block: 11px;
+}
+#keys-view .keys-form {
+  gap: 0;
+}
+#keys-view .key-card,
+#keys-view .keys-foot {
+  position: relative;
+  padding: 19px 17px 20px;
+}
+#keys-view .key-line {
+  margin-top: 11px;
+}
+#keys-view .key-choice {
+  margin-top: 8px;
+}
+/* What is saved is said by the state beside the name. */
+#keys-view .key-status[data-kind='saved'] {
+  display: none;
+}
+#keys-view .keys-foot {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding-block: 14px 12px;
+}
+#keys-view .keys-foot .key-status {
+  margin: 0;
+}
+
+/* ---------- Account ---------- */
+.mg-who {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.mg-who > div {
+  flex: 1;
+  min-width: 0;
+}
+.mg-who .lede {
+  margin-top: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* ---------- Usage ---------- */
+/* How much is used. A paid plan has it in front of its mountain. */
+.meter {
+  --soft: var(--muted);
+  display: grid;
+  align-content: space-between;
+  min-height: 248px;
+  padding: 22px 22px 24px;
+}
+.meter::before {
+  display: none;
+}
+.meter-view {
+  display: none;
+}
+.meter-kind {
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 34px;
+}
+.meter-num {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin-top: auto;
+  font-size: 21px;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+}
+.meter-num b {
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+.meter-bar {
+  height: 8px;
+  margin: 15px 0 13px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(var(--cool), 0.12);
+}
+.meter-bar i {
+  display: block;
+  width: var(--fill, 0%);
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.meter-foot {
+  color: var(--soft);
+  font-size: 14.5px;
+}
+.meter .btn {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+.meter:is([data-plan='starter'], [data-plan='pro']) {
+  --soft: rgba(255, 255, 255, 0.86);
+  overflow: clip;
+  background: linear-gradient(#081430, #112650);
+  backdrop-filter: none;
+  color: #ffffff;
+}
+.meter[data-plan='starter'] {
+  background: linear-gradient(#2151a8, #2f60ba);
+}
+/* The mountain stands on the right, out of the sky the words are on. */
+.meter:is([data-plan='starter'], [data-plan='pro']) .meter-view {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 38%;
+  display: block;
+  background: url('../media/everest.webp') 70% 43% / 105% auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 46%);
+}
+.meter[data-plan='starter'] .meter-view {
+  background-image: url('../media/kanchenjunga.webp');
+  background-position: 70% 75%;
+}
+.meter:is([data-plan='starter'], [data-plan='pro']) .meter-bar {
+  background: rgba(255, 255, 255, 0.26);
+}
+.meter:is([data-plan='starter'], [data-plan='pro']) .meter-bar i {
+  background: #ffffff;
+}
+.meter:is([data-plan='starter'], [data-plan='pro']) .btn {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+  color: inherit;
+}
+.meter:is([data-plan='starter'], [data-plan='pro']) .btn:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+#usage-more {
+  margin-top: 14px;
+}
+#usage-say:empty {
+  display: none;
+}
+
+/* The plans, as they stand on the website */
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.74);
+}
+.plan::before {
+  display: none;
+}
+.plan-top {
+  --soft: rgba(255, 255, 255, 0.84);
+  position: relative;
+  height: 240px;
+  padding: 16px;
+  border-radius: 19px;
+  background: #2757b2 url('../media/kanchenjunga.webp') 70% 0 / 120% auto no-repeat;
+  color: #ffffff;
+}
+.plan[data-kind='pro'] .plan-top {
+  --soft: #b3c3de;
+  background: #0c1c3e url('../media/everest.webp') 70% 0 / 120% auto no-repeat;
+}
+.plan h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 27px;
+  letter-spacing: -0.015em;
+}
+.plan-tag {
+  padding: 0 11px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1c4696;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 26px;
+  letter-spacing: 0;
+}
+.plan-price {
+  margin-top: 8px;
+  white-space: nowrap;
+}
+.plan-price b {
+  font-size: 58px;
+  font-weight: 600;
+  line-height: 58px;
+  letter-spacing: -0.052em;
+}
+.plan-price s {
+  margin-right: 3px;
+  color: var(--soft);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-decoration-thickness: 1.5px;
+}
+.plan-price small {
+  margin-left: 4px;
+  color: var(--soft);
+  font-size: 15.5px;
+}
+.plan-note {
+  color: var(--soft);
+  font-size: 14.5px;
+}
+.plan-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px 16px 14px;
+}
+.plan-models {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.plan-models li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.plan-models img {
+  width: 18px;
+  height: 18px;
+}
+#account-packs {
+  scroll-margin-top: 24px;
+}
+.plan-gives {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0 20px;
+}
+.plan-gives li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  gap: 11px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 21px;
+}
+.plan-gives span {
+  text-wrap: pretty;
+}
+.plan-gives b {
+  color: var(--text);
+  font-weight: 550;
+}
+.plan-gives svg {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  color: var(--accent);
+  stroke-width: 2;
+}
+.plan .btn {
+  width: 100%;
+  margin-top: auto;
+}
+.plan-pays {
+  margin-top: 9px;
+  color: var(--faint);
+  font-size: 13px;
+  text-align: center;
+}
+.plan[data-currency='INR'] .plan-price s {
+  margin-right: 0;
+  font-size: 19px;
+}
+.plan[data-currency='INR'] .plan-price small {
+  font-size: 14px;
+}
+.plan[data-currency='INR'] .plan-price b {
+  font-size: 50px;
+}
+#checkout-paused,
+#purchase-status {
+  margin-bottom: 14px;
+}
+#purchase-status {
+  margin: 14px 0 0;
+}
+#purchase-status[data-state='paid'] {
+  background: #e7f4ec;
+  color: var(--good);
+}
+#packs-note {
+  margin: 14px 0 0;
+}
+.orders:empty {
+  display: none;
+}
+.orders:empty + .row::after {
+  display: none;
+}
+.order {
+  position: relative;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  min-height: 66px;
+  padding: 11px 17px;
+}
+.order + .order::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 17px;
+  left: 17px;
+  height: 1px;
+  background: rgba(var(--cool), 0.1);
+}
+.order > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.order b {
+  display: block;
+  font-size: 15px;
+  font-weight: 540;
+  letter-spacing: -0.013em;
+}
+.order small {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.order-amount {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.order-state {
+  min-width: 74px;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: right;
+}
+.order-state[data-status='paid'] {
+  color: var(--good);
+}

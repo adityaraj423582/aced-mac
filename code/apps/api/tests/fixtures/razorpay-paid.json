@@ -1,0 +1,30 @@
+{
+  "entity": "event",
+  "account_id": "acc_fixture",
+  "event": "payment_link.paid",
+  "created_at": 1700000000,
+  "contains": ["payment_link", "payment"],
+  "payload": {
+    "payment_link": {
+      "entity": {
+        "id": "plink_fixture",
+        "reference_id": "fixture_order",
+        "amount": 99900,
+        "amount_paid": 99900,
+        "currency": "INR",
+        "status": "paid",
+        "accept_partial": false
+      }
+    },
+    "payment": {
+      "entity": {
+        "id": "pay_fixture",
+        "entity": "payment",
+        "amount": 99900,
+        "currency": "INR",
+        "status": "captured",
+        "captured": true
+      }
+    }
+  }
+}

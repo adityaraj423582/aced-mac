@@ -1,0 +1,37 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* A shared screen shows the pointer, not this window: the cross is drawn here instead. */
+  cursor: default;
+  user-select: none;
+}
+
+/* Almost nothing, but not quite: a fully transparent spot lets the mouse through to what is below. */
+body {
+  background: rgba(10, 14, 20, 0.12);
+}
+
+#cross i {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(168, 198, 240, 0.8);
+  box-shadow: 0 0 0 1px rgba(10, 14, 20, 0.22);
+}
+#cross i:first-child {
+  width: 100%;
+  height: 1px;
+}
+#cross i:last-child {
+  width: 1px;
+  height: 100%;
+}
+#box {
+  position: fixed;
+  box-sizing: border-box;
+  border: 2px solid #a8c6f0;
+  background: rgba(168, 198, 240, 0.14);
+}
